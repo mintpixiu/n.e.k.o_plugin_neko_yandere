@@ -9,6 +9,12 @@ on:
 
 permissions:
   contents: read
+  # The current standard verify workflow attests the Market evidence file with
+  # actions/attest-build-provenance on push runs, so the caller must grant the
+  # OIDC and attestation permissions it requests.  Without these the reusable
+  # workflow fails at startup (GitHub rejects the permission escalation).
+  id-token: write
+  attestations: write
 
 jobs:
   verify:

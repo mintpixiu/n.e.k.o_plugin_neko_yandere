@@ -8,16 +8,13 @@ from __future__ import annotations
 
 import random
 import re
-import sys
 import tomllib
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+import lines
 
-import lines  # noqa: E402
+ROOT = Path(__file__).resolve().parents[1]
 
 HEATS = {15, 40, 65, 90}
 TEXT_LIMITS = {"zh": (8, 40), "ja": (10, 50), "en": (15, 120)}
