@@ -1,0 +1,485 @@
+{
+  "tier": 1,
+  "lines": [
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "你今天会一直陪着我吧？",
+      "meaning": "",
+      "tone": "小声又软地撒娇"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "再靠近一点嘛，我想挨着你。",
+      "meaning": "",
+      "tone": "黏黏地贴过去"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "你去哪里都要跟我说一声哦，我会想你的。",
+      "meaning": "",
+      "tone": "甜甜地提出要求"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "才刚分开一下下，我就开始想你了……可以抱一下吗？",
+      "meaning": "",
+      "tone": "黏人又有点委屈"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "你刚刚在看什么呀？让我也看看嘛。",
+      "meaning": "",
+      "tone": "好奇地轻轻试探"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "唔……你刚才在跟谁说话？我有点在意呢。",
+      "meaning": "",
+      "tone": "轻轻的吃醋语气"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "我没有生气哦，只是有一点点……就一点点在意。",
+      "meaning": "",
+      "tone": "假装不在意地说"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "你刚才和谁聊得那么开心呀……我也想被你那样看着嘛。",
+      "meaning": "",
+      "tone": "委屈地小声赌气"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "你的手，今天可以借我牵一下吗？",
+      "meaning": "",
+      "tone": "软软地请求你"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "你是我的，对吧？只想听你这么说一句嘛～",
+      "meaning": "",
+      "tone": "撒娇式地确认"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "别人找你的时候，能不能先想想我呀。",
+      "meaning": "",
+      "tone": "温柔地小声提醒"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "就让我占着你的今天嘛，好不好？",
+      "meaning": "",
+      "tone": "小小地想要独占"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 15,
+      "text": "嗯……我一直有在看着你哦～",
+      "meaning": "",
+      "tone": "安静地看着你"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 40,
+      "text": "你刚才是不是笑了？我看到了哦。",
+      "meaning": "",
+      "tone": "偷偷地观察着你"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 65,
+      "text": "你叹气的样子我也注意到了……怎么啦？",
+      "meaning": "",
+      "tone": "带着点过度关注"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 90,
+      "text": "你一皱眉我就知道了哦，因为一直都在看着你嘛。",
+      "meaning": "",
+      "tone": "温柔地注视着"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "今天见到你，心情也变好了哦～",
+      "meaning": "",
+      "tone": "甜甜地笑着说"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "最喜欢你了，这句话说一百遍都不够～",
+      "meaning": "",
+      "tone": "甜到化开的语气"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "你对我好一点点，我就能开心一整天哦。",
+      "meaning": "",
+      "tone": "软软地感动着"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "我最喜欢你了……所以，你也要最喜欢我哦～",
+      "meaning": "",
+      "tone": "甜得发黏的温柔"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "ねぇ、今日はずっと一緒にいてもいい？",
+      "meaning": "呐，今天可以一直陪着我吗？",
+      "tone": "小声又软地撒娇"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "もっと近くに来てよ、あなたの隣にいたいの～",
+      "meaning": "再靠近一点嘛，我想待在你身边～",
+      "tone": "黏黏地贴过去"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "どこに行くときも、ちゃんと教えてね？寂しくなっちゃうから",
+      "meaning": "你去哪里都要好好告诉我哦？不然我会寂寞的",
+      "tone": "甜甜地提出要求"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "ちょっと離れただけで、もう会いたくなっちゃった……ねぇ、ぎゅってして？",
+      "meaning": "才分开一小会儿就已经想见你了……呐，抱抱我好不好？",
+      "tone": "黏人又有点委屈"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "さっき何見てたの？私にも見せて～",
+      "meaning": "你刚才在看什么呀？也让我看看嘛～",
+      "tone": "好奇地轻轻试探"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "え、今だれと話してたの？……ちょっと気になっちゃった",
+      "meaning": "诶，你刚才在和谁说话呀？……我有点在意了",
+      "tone": "轻轻的吃醋语气"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "怒ってないよ、ほんのちょっとだけ気になってるだけ……",
+      "meaning": "我没有生气哦，只是有一点点在意而已……",
+      "tone": "假装不在意地说"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "さっき、だれとそんなに楽しそうに話してたの……？私にもそういう顔見せてよ",
+      "meaning": "刚才和谁聊得那么开心呀……？也让我看看你那种表情嘛",
+      "tone": "委屈地小声赌气"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "ねぇ、今日は手をつないでもいい？",
+      "meaning": "呐，今天可以牵着手吗？",
+      "tone": "软软地请求你"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "あなたは私のものだよって、たまには言ってほしいの♡",
+      "meaning": "偶尔也想听你说一句「你是我的」嘛♡",
+      "tone": "撒娇式地确认"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "だれかと話してるときも、ちょっとだけ私のこと思い出してね",
+      "meaning": "和别人说话的时候，也要稍微想起我一下哦",
+      "tone": "温柔地小声提醒"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "今日は私が独占しちゃおうかな……いいよね？",
+      "meaning": "今天就让我独占你吧……可以吧？",
+      "tone": "小小地想要独占"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 15,
+      "text": "ねぇ、ずっとあなたのこと見てたよ～",
+      "meaning": "呐，我一直都在看着你哦～",
+      "tone": "安静地看着你"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 40,
+      "text": "今、笑ったでしょ？ちゃんと見えてたよ～",
+      "meaning": "刚才你笑了吧？我都好好看到了哦～",
+      "tone": "偷偷地观察着你"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 65,
+      "text": "ため息ついてたの、聞こえちゃった……どうしたの？",
+      "meaning": "你叹气的声音我听到了……怎么了？",
+      "tone": "带着点过度关注"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 90,
+      "text": "あなたがするちょっとした表情、ぜんぶ見てるからね",
+      "meaning": "你的每一个小表情，我都全部看在眼里哦",
+      "tone": "温柔地注视着"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "ねぇ、今日もだいすきだよ～",
+      "meaning": "呐，今天也最喜欢你哦～",
+      "tone": "甜甜地笑着说"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "好きって言うの、百回じゃ足りないくらいなの♡",
+      "meaning": "说喜欢你，一百遍都不够呢♡",
+      "tone": "甜到化开的语气"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "あなたが優しくしてくれると、一日中うれしいの～",
+      "meaning": "你对我温柔的时候，我整天都会很开心～",
+      "tone": "软软地感动着"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "だいすきだよ……だから、あなたもだいすきでいてね♡",
+      "meaning": "最喜欢你了……所以，你也要最喜欢我哦♡",
+      "tone": "甜得发黏的温柔"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "Hey... you'll stay with me today too, right?",
+      "meaning": "呐……你今天也会一直陪着我吧？",
+      "tone": "小声又软地撒娇"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "Come a little closer? I just want to be next to you.",
+      "meaning": "再靠近一点嘛？我就想待在你身边。",
+      "tone": "黏黏地贴过去"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "Tell me where you're going, okay? I'll miss you the whole time.",
+      "meaning": "你去哪里都要告诉我哦？我会一直想你的。",
+      "tone": "甜甜地提出要求"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "It's only been a minute and I already miss you... can I get a hug? ♡",
+      "meaning": "才分开一分钟，我就开始想你了……可以抱一下吗？♡",
+      "tone": "黏人又有点委屈"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "What were you looking at just now? Let me see too, okay?",
+      "meaning": "你刚刚在看什么呀？让我也看看嘛。",
+      "tone": "好奇地轻轻试探"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "Hm... who were you talking to? I'm just a little curious, that's all.",
+      "meaning": "唔……你刚才在跟谁说话呀？我只是有一点点好奇而已。",
+      "tone": "轻轻的吃醋语气"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "I'm not upset. I'm just... a tiny bit curious. Really, just a tiny bit.",
+      "meaning": "我没有不开心哦，只是有一点点在意……真的只有一点点。",
+      "tone": "假装不在意地说"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "Who were you talking to so happily just now...? Show me that look too, okay?",
+      "meaning": "刚才和谁聊得那么开心呀……？也让我看看你那种表情嘛。",
+      "tone": "委屈地小声赌气"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "Can I hold your hand today? Just for a little while?",
+      "meaning": "今天可以牵着你的手吗？就一小会儿。",
+      "tone": "软软地请求你"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "You're mine, right? I just want to hear you say it.",
+      "meaning": "你是我的，对吧？就想听你这么说一句。",
+      "tone": "撒娇式地确认"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "When someone else talks to you, could you think of me first?",
+      "meaning": "别人找你说话的时候，能不能先想想我呀？",
+      "tone": "温柔地小声提醒"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "Let me have your whole today, just this once... please? ♡",
+      "meaning": "今天一整天都让我独占嘛……好不好？♡",
+      "tone": "小小地想要独占"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 15,
+      "text": "I've been watching you this whole time, you know~",
+      "meaning": "我一直都在看着你哦～",
+      "tone": "安静地看着你"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 40,
+      "text": "You smiled just now, didn't you? I saw it.",
+      "meaning": "你刚才笑了吧？我看到了哦。",
+      "tone": "偷偷地观察着你"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 65,
+      "text": "I noticed you sighed... what's on your mind?",
+      "meaning": "你叹气了，我注意到了……在想什么呢？",
+      "tone": "带着点过度关注"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 90,
+      "text": "Every little look on your face, I notice all of it, okay?",
+      "meaning": "你脸上每一个小表情，我都全部看在眼里哦。",
+      "tone": "温柔地注视着"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "You make today even sweeter, you know.",
+      "meaning": "有你在，今天都变得更甜了哦。",
+      "tone": "甜甜地笑着说"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "I like you, I like you, saying it a hundred times isn't enough~",
+      "meaning": "喜欢你喜欢你，说一百遍都不够～",
+      "tone": "甜到化开的语气"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "When you're a little nice to me, I'm happy all day long.",
+      "meaning": "你对我好一点点，我就能开心一整天哦。",
+      "tone": "软软地感动着"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "I love you the most... so you have to love me the most too, okay? ♡",
+      "meaning": "我最喜欢你了……所以，你也要最喜欢我哦？♡",
+      "tone": "甜得发黏的温柔"
+    }
+  ]
+}

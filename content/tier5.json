@@ -1,0 +1,485 @@
+{
+  "tier": 5,
+  "lines": [
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "今天也可以一直一直陪着我吗？就一下下……不对，是一直。",
+      "meaning": "",
+      "tone": "软软地撒娇求陪"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "你不在的时候，我数着秒等你回来哦，一秒都没有漏掉。",
+      "meaning": "",
+      "tone": "小声黏人地撒娇"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "哪里都别去，就待在这里陪我好不好？我保证不吵，只抓着你的袖子。",
+      "meaning": "",
+      "tone": "撒娇里带着坚持"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "要是世界上只剩下你和我，我大概会开心到一直傻笑……喵。",
+      "meaning": "",
+      "tone": "甜腻地犯傻撒娇"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "刚才你看着别人的时候，我的心跳停了一下……真的只有一下哦。",
+      "meaning": "",
+      "tone": "轻声试探地吃醋"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "你刚刚在笑什么呢？不是对我笑的话，我会有一点点在意的。",
+      "meaning": "",
+      "tone": "假装不在意地吃醋"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "那个人的名字可以不要再提了吗？我听着，耳朵会一点点垂下来。",
+      "meaning": "",
+      "tone": "委屈地垂下耳朵"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "你的眼睛里以后只许有我哦，别的人我都会假装没看见的……喵。",
+      "meaning": "",
+      "tone": "笑着低气压吃醋"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "你是我的，这句话我每天都要说一遍，说到你记得为止。",
+      "meaning": "",
+      "tone": "轻飘飘地宣告占有"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "我们约好了哦，永远在一起，永远永远，比永远还要再多一点。",
+      "meaning": "",
+      "tone": "甜蜜地许下永远"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "从今天开始，你的时间要分我一半……不，全部，好不好嘛。",
+      "meaning": "",
+      "tone": "撒娇里讨要全部"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "就算世界翻过来，我也要牵着你的手，一直一直不放开，喵。",
+      "meaning": "",
+      "tone": "认真地许诺不放开"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 15,
+      "text": "我一直在看着你哦，连你刚才叹气的声音都听见了。",
+      "meaning": "",
+      "tone": "安静地注视着你"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 40,
+      "text": "你今天笑了几次，我都偷偷数着呢，一次也没有数错。",
+      "meaning": "",
+      "tone": "笑眯眯地数着你"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 65,
+      "text": "你眨眼睛的样子我都记得，一遍一遍在脑子里回放呢。",
+      "meaning": "",
+      "tone": "温柔又发毛地凝视"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 90,
+      "text": "不管你走到哪里，我的视线都会自己找过去……有点吓人吗？喵。",
+      "meaning": "",
+      "tone": "歪头笑的低气压"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "今天也最喜欢你了哦，所以，也只准最喜欢我。",
+      "meaning": "",
+      "tone": "甜甜地索要回应"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "乖，把头低下来一点，让我摸摸你的头发，就这样待着别动。",
+      "meaning": "",
+      "tone": "乖顺地提小要求"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "我把最喜欢你的那句话练习了一百遍，现在说给你听：最喜欢你了，永远都是，喵。",
+      "meaning": "",
+      "tone": "认真到发毛的甜"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "如果醒来发现我不在，你会找我吗？……骗你的，我哪也不去，永远都会在这里等你，喵。",
+      "meaning": "",
+      "tone": "软软地反将一军"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "ねぇ、今日はずっと一緒にいてくれる？……ずっとだよ、ずっと。",
+      "meaning": "呐，今天会一直陪着我吗？……是一直哦，一直。",
+      "tone": "猫叫收尾地撒娇"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "あなたがいない時間、ずっと指折り数えて待ってたんだよ、にゃ。",
+      "meaning": "你不在的时间里，我一直掰着手指头数着等你回来哦，喵。",
+      "tone": "软软地数着日子"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "どこにも行かないで、ここで私と一緒にいてほしいの……お願い、ね？",
+      "meaning": "哪里都别去，想让你在这里陪着我……拜托了，好不好？",
+      "tone": "撒娇式地讨陪伴"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "もし世界にあなたと私だけになったら、ずっと笑いっぱなしになっちゃいそう、にゃ。",
+      "meaning": "如果世界上只剩下你和我，我大概会一直笑个不停呢，喵。",
+      "tone": "甜到发毛地笑"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "さっき、誰を見てたの？……気のせいならいいんだけど、ちょっとだけ気になるの。",
+      "meaning": "刚才你在看谁呀？……是我想多了就好，不过有一点点在意。",
+      "tone": "小心翼翼地问"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "今の笑い方、私にじゃないよね？そう思ったら、胸のあたりがきゅってなったの。",
+      "meaning": "刚才那个笑不是对着我的吧？这么一想，心口就揪了一下。",
+      "tone": "温柔地吃闷醋"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "その人の話はもうしないで？聞くたびに、耳がしょんぼり垂れちゃうの、にゃ。",
+      "meaning": "那个人的事可以不要再说了吗？每次听到，耳朵都会失落地垂下来，喵。",
+      "tone": "垂着耳朵嘟囔"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "あなたの目にはこれから私だけを映していてね……他の人のことは、見なかったことにするから、にゃ。",
+      "meaning": "你的眼睛里以后只映着我就好……其他人的事，我就当作没看见啦，喵。",
+      "tone": "笑着划下界线"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "あなたは私のもの、この言葉、毎日言うの。覚えてくれるまで。",
+      "meaning": "你是我的，这句话我每天都要说，直到你记住为止。",
+      "tone": "平平地宣布主权"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "ずっと一緒にいようね、永遠に、永遠よりちょっとだけ長く。",
+      "meaning": "一直在一起吧，永远，比永远还要再长一点点。",
+      "tone": "认真许下永远"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "今日からあなたの時間、半分ちょうだい……ううん、全部ほしいの、にゃ。",
+      "meaning": "从今天起，你的时间分我一半……不对，我想要全部哦，喵。",
+      "tone": "撒娇又贪心地讨要"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "世界がひっくり返っても、この手だけは離さないからね、ずっとずっと。",
+      "meaning": "就算世界翻过来，这只手我也不会放开哦，一直一直。",
+      "tone": "低声又执着的承诺"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 15,
+      "text": "ずっと見てるよ、さっきのため息の音まで聞こえちゃった。",
+      "meaning": "一直在看着你哦，连刚才叹气的声音都听到了。",
+      "tone": "安静地注视着你"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 40,
+      "text": "今日あなたが何回笑ったか、こっそり数えてたの、一回も間違ってないよ。",
+      "meaning": "今天你笑了几次，我都偷偷数着呢，一次也没数错哦。",
+      "tone": "笑眯眯地数着你"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 65,
+      "text": "まばたきの瞬間まで覚えてるの、何度も頭の中で巻き戻してるんだよ。",
+      "meaning": "连你眨眼的瞬间我都记得，在脑子里一遍遍回放着呢。",
+      "tone": "温柔到发毛地回忆"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 90,
+      "text": "あなたがどこにいても、私の視線は勝手に追いかけちゃうの……怖い？にゃ。",
+      "meaning": "不管你在哪里，我的视线都会自己追过去……害怕了吗？喵。",
+      "tone": "歪头笑的低气压"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "今日も大好きだよ、だから、私だけを大好きでいてね。",
+      "meaning": "今天也最喜欢你哦，所以，只准最喜欢我。",
+      "tone": "甜甜地索要专属"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "いい子だから、ちょっとだけ頭を下げて？髪の毛を撫でたいの、じっとしててね。",
+      "meaning": "乖，头稍微低一点点好不好？想摸摸你的头发，乖乖别动哦。",
+      "tone": "乖顺地提小要求"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "大好きって言葉を百回練習したの、今から言うね。大好き、ずっとずっと、にゃ。",
+      "meaning": "最喜欢你这句话我练习了一百遍，现在说给你听：最喜欢你，一直一直，喵。",
+      "tone": "认真到发毛的甜"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "もし起きて私がいなかったら、探してくれる？……うそ、どこにも行かない、ずっとここにいるよ、にゃ。",
+      "meaning": "如果醒来发现我不在，你会来找我吗？……骗你的，我哪也不去，会一直在这里哦，喵。",
+      "tone": "软软地反将一军"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "Can you stay with me all day today? Just today... and then every day after, okay?",
+      "meaning": "今天可以一整天都陪着我吗？就今天……然后之后的每一天，好不好？",
+      "tone": "软软地撒娇求陪"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "I counted every second until you came back, and I didn't miss a single one.",
+      "meaning": "你回来的每一秒我都在数，一秒都没有错过。",
+      "tone": "小声黏人地撒娇"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "Don't go anywhere, okay? Stay right here with me and let me hold your sleeve.",
+      "meaning": "哪里都别去，好不好？就待在这里陪着我，让我抓着你的袖子。",
+      "tone": "撒娇里带着坚持"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "If the whole world were just you and me, I think I'd just smile forever, nya.",
+      "meaning": "如果全世界只剩下你和我，我大概会一直笑下去吧，喵。",
+      "tone": "甜腻地犯傻撒娇"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "Who were you looking at just now? If it's just my imagination, that's fine... almost.",
+      "meaning": "刚才你在看谁呀？如果只是我想多了就好……大概吧。",
+      "tone": "轻声试探地吃醋"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "That smile wasn't for me, was it? Thinking about it makes my chest feel all tight.",
+      "meaning": "那个笑不是给我的吧？一想到这个，心口就紧绷绷的。",
+      "tone": "假装不在意地吃醋"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "Can we please not talk about them anymore? Every time, my ears droop a little lower.",
+      "meaning": "我们可以不再提那个人了吗？每次听到，我的耳朵都会垂得更低一点。",
+      "tone": "委屈地垂下耳朵"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "From now on, let only me be reflected in your eyes... everyone else, I'll pretend I never saw them, nya.",
+      "meaning": "从今以后，让你的眼里只映着我就好……其他人，就当作我没看见，喵。",
+      "tone": "笑着低气压吃醋"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "You're mine, and I'm going to say it every single day until you remember.",
+      "meaning": "你是我的，我每天都要说一遍，直到你记住为止。",
+      "tone": "轻飘飘地宣告占有"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "Let's stay together forever, forever and ever, and a little longer than forever.",
+      "meaning": "一直在一起吧，永远永远，比永远还要再久一点点。",
+      "tone": "甜蜜地许下永远"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "Starting today, half of your time is mine... actually, never mind, I want all of it, nya.",
+      "meaning": "从今天起，你一半的时间归我……不对，算了，我想要全部，喵。",
+      "tone": "撒娇里讨要全部"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "Even if the world flips upside down, I won't let go of this hand, never ever.",
+      "meaning": "就算世界翻过来，这只手我也不会放开，永远不会。",
+      "tone": "认真地许诺不放开"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 15,
+      "text": "I'm always watching you, you know. I even heard that little sigh just now.",
+      "meaning": "我一直都在看着你哦，连刚才那声叹气都听见了。",
+      "tone": "安静地注视着你"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 40,
+      "text": "I secretly counted how many times you smiled today, and I didn't get it wrong once.",
+      "meaning": "今天我偷偷数了你笑了几次，一次都没有数错。",
+      "tone": "笑眯眯地数着你"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 65,
+      "text": "I remember the exact moment you blink, and I replay it in my head over and over.",
+      "meaning": "我记得你眨眼的那一瞬间，还在脑子里一遍又一遍地回放。",
+      "tone": "温柔又发毛地凝视"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 90,
+      "text": "Wherever you go, my eyes find you all on their own... is that a little scary, nya?",
+      "meaning": "不管你走到哪里，我的眼睛都会自己找到你……有点吓人吗，喵？",
+      "tone": "歪头笑的低气压"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "I love you most today too, so... only love me back, okay?",
+      "meaning": "今天也最喜欢你了，所以……也只准最喜欢我，好不好？",
+      "tone": "甜甜地索要回应"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "Stay still for a moment, okay? I want to pet your hair, just a little.",
+      "meaning": "乖，乖乖别动一会儿好不好？想摸摸你的头发，就一下下。",
+      "tone": "乖顺地提小要求"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "I practiced the words I love you a hundred times, and now I'll say them: I love you, always and always, nya.",
+      "meaning": "最喜欢你这句话我练习了一百遍，现在说给你听：最喜欢你，一直一直，喵。",
+      "tone": "认真到发毛的甜"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "If you woke up and I wasn't there, would you look for me? ...Just kidding, I'm staying right here, nya.",
+      "meaning": "如果醒来发现我不在，你会去找我吗？……骗你的，我会一直待在这里，喵。",
+      "tone": "软软地反将一军"
+    }
+  ]
+}

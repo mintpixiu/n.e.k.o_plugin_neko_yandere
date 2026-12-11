@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "yandere": {
+      "type": "object",
+      "title": "猫娘病娇设置",
+      "description": "控制当前档位与每档的 0-100 进度条、台词语言与句数，以及定时病娇的节奏、投递方式、免打扰时段和安全刹车。",
+      "properties": {
+        "default_tier": {
+          "type": "integer",
+          "title": "默认档位",
+          "description": "当前生效的档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 / 4 极限·黑化 / 5 MAX·病娇全开。",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 2,
+          "x-title-i18n": {
+            "zh-CN": "默认档位",
+            "en": "Default tier",
+            "ja": "既定の段階",
+            "ko": "기본 단계"
+          },
+          "x-description-i18n": {
+            "zh-CN": "当前生效的档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 / 4 极限·黑化 / 5 MAX·病娇全开。",
+            "en": "The active tier: 1 Mild · Clingy / 2 Moderate · Jealous / 3 Heavy · Possessive / 4 Extreme · Darkening / 5 MAX · Full Yandere.",
+            "ja": "現在の段階：1 軽度・甘え / 2 中度・嫉妬 / 3 重度・独占 / 4 極限・黒化 / 5 MAX・ヤンデレ全開。",
+            "ko": "현재 적용되는 단계: 1 경도·응석 / 2 중도·질투 / 3 중증·점유 / 4 극한·흑화 / 5 MAX·얀데레 전개."
+          }
+        },
+        "tier1_weight": {
+          "type": "integer",
+          "title": "第 1 档进度条",
+          "description": "第 1 档（轻度·撒娇）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 40,
+          "x-title-i18n": {
+            "zh-CN": "第 1 档进度条",
+            "en": "Tier 1 bar",
+            "ja": "第 1 段階のバー",
+            "ko": "1단계 바"
+          },
+          "x-description-i18n": {
+            "zh-CN": "第 1 档（轻度·撒娇）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+            "en": "Tier 1's own 0-100 bar (Mild · Clingy): it only adjusts the tone inside this tier and never pushes content into the next one.",
+            "ja": "第 1 段階（軽度・甘え）専用の 0〜100 バー。この段階の中の強弱だけを調整し、次の段階には越えません。",
+            "ko": "1단계(경도·응석) 전용 0~100 바. 이 단계 안의 강약만 조절하며 다음 단계로 넘어가지 않습니다."
+          }
+        },
+        "tier2_weight": {
+          "type": "integer",
+          "title": "第 2 档进度条",
+          "description": "第 2 档（中度·吃醋）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 50,
+          "x-title-i18n": {
+            "zh-CN": "第 2 档进度条",
+            "en": "Tier 2 bar",
+            "ja": "第 2 段階のバー",
+            "ko": "2단계 바"
+          },
+          "x-description-i18n": {
+            "zh-CN": "第 2 档（中度·吃醋）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+            "en": "Tier 2's own 0-100 bar (Moderate · Jealous): it only adjusts the tone inside this tier and never pushes content into the next one.",
+            "ja": "第 2 段階（中度・嫉妬）専用の 0〜100 バー。この段階の中の強弱だけを調整し、次の段階には越えません。",
+            "ko": "2단계(중도·질투) 전용 0~100 바. 이 단계 안의 강약만 조절하며 다음 단계로 넘어가지 않습니다."
+          }
+        },
+        "tier3_weight": {
+          "type": "integer",
+          "title": "第 3 档进度条",
+          "description": "第 3 档（重度·占有）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 60,
+          "x-title-i18n": {
+            "zh-CN": "第 3 档进度条",
+            "en": "Tier 3 bar",
+            "ja": "第 3 段階のバー",
+            "ko": "3단계 바"
+          },
+          "x-description-i18n": {
+            "zh-CN": "第 3 档（重度·占有）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+            "en": "Tier 3's own 0-100 bar (Heavy · Possessive): it only adjusts the tone inside this tier and never pushes content into the next one.",
+            "ja": "第 3 段階（重度・独占）専用の 0〜100 バー。この段階の中の強弱だけを調整し、次の段階には越えません。",
+            "ko": "3단계(중증·점유) 전용 0~100 바. 이 단계 안의 강약만 조절하며 다음 단계로 넘어가지 않습니다."
+          }
+        },
+        "tier4_weight": {
+          "type": "integer",
+          "title": "第 4 档进度条",
+          "description": "第 4 档（极限·黑化）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 70,
+          "x-title-i18n": {
+            "zh-CN": "第 4 档进度条",
+            "en": "Tier 4 bar",
+            "ja": "第 4 段階のバー",
+            "ko": "4단계 바"
+          },
+          "x-description-i18n": {
+            "zh-CN": "第 4 档（极限·黑化）自己的 0-100 进度条：只在该档位内部调节轻重，不会把内容越到下一档。",
+            "en": "Tier 4's own 0-100 bar (Extreme · Darkening): it only adjusts the tone inside this tier and never pushes content into the next one.",
+            "ja": "第 4 段階（極限・黒化）専用の 0〜100 バー。この段階の中の強弱だけを調整し、次の段階には越えません。",
+            "ko": "4단계(극한·흑화) 전용 0~100 바. 이 단계 안의 강약만 조절하며 다음 단계로 넘어가지 않습니다."
+          }
+        },
+        "tier5_weight": {
+          "type": "integer",
+          "title": "第 5 档进度条",
+          "description": "第 5 档（MAX·病娇全开）自己的 0-100 进度条：只在该档位内部调节轻重，不会越出内容边界。",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 80,
+          "x-title-i18n": {
+            "zh-CN": "第 5 档进度条",
+            "en": "Tier 5 bar",
+            "ja": "第 5 段階のバー",
+            "ko": "5단계 바"
+          },
+          "x-description-i18n": {
+            "zh-CN": "第 5 档（MAX·病娇全开）自己的 0-100 进度条：只在该档位内部调节轻重，不会越出内容边界。",
+            "en": "Tier 5's own 0-100 bar (MAX · Full Yandere): it only adjusts the tone inside this tier and never crosses the content boundary.",
+            "ja": "第 5 段階（MAX・ヤンデレ全開）専用の 0〜100 バー。この段階の中の強弱だけを調整し、内容の一線は越えません。",
+            "ko": "5단계(MAX·얀데레 전개) 전용 0~100 바. 이 단계 안의 강약만 조절하며 내용 경계를 넘지 않습니다."
+          }
+        },
+        "default_language": {
+          "type": "string",
+          "title": "默认台词语言",
+          "description": "台词语言：zh 中文 / ja 日语 / en 英语 / mix 混合语言（每句随机换一种，中文/日语/英语循环）。",
+          "enum": [
+            "zh",
+            "ja",
+            "en",
+            "mix"
+          ],
+          "default": "zh",
+          "x-title-i18n": {
+            "zh-CN": "默认台词语言",
+            "en": "Default line language",
+            "ja": "既定の台詞言語",
+            "ko": "기본 대사 언어"
+          },
+          "x-description-i18n": {
+            "zh-CN": "台词语言：zh 中文 / ja 日语 / en 英语 / mix 混合语言（每句随机换一种，中文/日语/英语循环）。",
+            "en": "Line language: zh Chinese / ja Japanese / en English / mix (a different language each line, cycling zh/ja/en).",
+            "ja": "台詞の言語：zh 中国語 / ja 日本語 / en 英語 / mix（1 句ごとに切り替え、中国語／日本語／英語のローテーション）。",
+            "ko": "대사 언어: zh 중국어 / ja 일본어 / en 영어 / mix(문장마다 언어 전환, 중국어/일본어/영어 순환)."
+          }
+        },
+        "line_count": {
+          "type": "integer",
+          "title": "每次说几句",
+          "description": "一次投递包含几句（1-10）。定时模式与手动点播都按这个数量。",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 1,
+          "x-title-i18n": {
+            "zh-CN": "每次说几句",
+            "en": "Lines per delivery",
+            "ja": "1 回に言う句数",
+            "ko": "한 번에 말할 문장 수"
+          },
+          "x-description-i18n": {
+            "zh-CN": "一次投递包含几句（1-10）。定时模式与手动点播都按这个数量。",
+            "en": "How many lines one delivery contains (1-10); timed mode and manual requests both use it.",
+            "ja": "1 回の投げかけに含める句数（1〜10）。定時モードも手動リクエストもこの数に従います。",
+            "ko": "한 번의 전달에 포함할 문장 수(1~10). 정기 모드와 수동 요청 모두 이 수를 따릅니다."
+          }
+        },
+        "auto_yandere": {
+          "type": "boolean",
+          "title": "开启定时病娇",
+          "description": "默认关闭。开启后猫娘会按间隔主动病娇，受次数上限、免打扰时段和宿主「主动搭话」开关限制。",
+          "default": false,
+          "x-title-i18n": {
+            "zh-CN": "开启定时病娇",
+            "en": "Enable timed yandere",
+            "ja": "定時ヤンデレを有効化",
+            "ko": "정기 얀데레 사용"
+          },
+          "x-description-i18n": {
+            "zh-CN": "默认关闭。开启后猫娘会按间隔主动病娇，受次数上限、免打扰时段和宿主「主动搭话」开关限制。",
+            "en": "Off by default. When on, the catgirl initiates yandere lines on a timer, limited by the session cap, quiet hours and the host's proactive-chat switch.",
+            "ja": "既定はオフ。オンにすると一定間隔で自分からヤンデレします。回数上限・おやすみ時間帯・ホストの「自発会話」スイッチに従います。",
+            "ko": "기본은 꺼짐. 켜면 일정 간격으로 먼저 얀데레하며, 세션당 횟수 제한·방해 금지 시간·호스트 '선제 대화' 스위치를 따릅니다."
+          }
+        },
+        "auto_interval_minutes": {
+          "type": "integer",
+          "title": "定时病娇间隔（分钟）",
+          "description": "0 = 跟随宿主主动搭话的间隔（最低 5 分钟）；5-180 = 使用固定间隔。",
+          "minimum": 0,
+          "maximum": 180,
+          "default": 0,
+          "x-title-i18n": {
+            "zh-CN": "定时病娇间隔（分钟）",
+            "en": "Timed yandere interval (minutes)",
+            "ja": "定時ヤンデレの間隔（分）",
+            "ko": "정기 얀데레 간격(분)"
+          },
+          "x-description-i18n": {
+            "zh-CN": "0 = 跟随宿主主动搭话的间隔（最低 5 分钟）；5-180 = 使用固定间隔。",
+            "en": "0 follows the host's proactive-chat interval (minimum 5 minutes); 5-180 uses a fixed interval.",
+            "ja": "0 はホストの自発会話の間隔に追従（最短 5 分）。5〜180 は固定間隔です。",
+            "ko": "0은 호스트 선제 대화 간격을 따릅니다(최소 5분). 5~180은 고정 간격입니다."
+          }
+        },
+        "auto_max_per_session": {
+          "type": "integer",
+          "title": "每次会话最多主动几次",
+          "description": "插件每次启动后最多主动病娇多少次，防止刷屏。",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 6,
+          "x-title-i18n": {
+            "zh-CN": "每次会话最多主动几次",
+            "en": "Max proactive lines per session",
+            "ja": "1 セッションの自発上限",
+            "ko": "세션당 최대 선제 횟수"
+          },
+          "x-description-i18n": {
+            "zh-CN": "插件每次启动后最多主动病娇多少次，防止刷屏。",
+            "en": "How many proactive yandere lines the plugin may push after each start, to avoid spam.",
+            "ja": "起動後に自分からヤンデレする最大回数。連投を防ぎます。",
+            "ko": "실행 후 스스로 얀데레할 수 있는 최대 횟수입니다. 도배를 막습니다."
+          }
+        },
+        "auto_mood": {
+          "type": "string",
+          "title": "定时模式偏好情绪",
+          "description": "auto = 按权重随机；也可固定为 clingy 黏人 / jealous 吃醋 / possessive 占有 / watch 盯梢 / sweet 甜腻。",
+          "enum": [
+            "auto",
+            "clingy",
+            "jealous",
+            "possessive",
+            "watch",
+            "sweet"
+          ],
+          "default": "auto",
+          "x-title-i18n": {
+            "zh-CN": "定时模式偏好情绪",
+            "en": "Preferred timed-mode mood",
+            "ja": "定時モードの気分",
+            "ko": "정기 모드 선호 감정"
+          },
+          "x-description-i18n": {
+            "zh-CN": "auto = 按权重随机；也可固定为 clingy 黏人 / jealous 吃醋 / possessive 占有 / watch 盯梢 / sweet 甜腻。",
+            "en": "auto picks randomly by weight; or fix it to clingy / jealous / possessive / watch / sweet.",
+            "ja": "auto は重み付きランダム。clingy 甘え / jealous 嫉妬 / possessive 独占 / watch 見張り / sweet 甘々 に固定もできます。",
+            "ko": "auto는 가중치 무작위. clingy 응석 / jealous 질투 / possessive 점유 / watch 지켜보기 / sweet 달콤함으로 고정할 수도 있습니다."
+          }
+        },
+        "follow_host_proactive": {
+          "type": "boolean",
+          "title": "跟随宿主「主动搭话」",
+          "description": "开启后，只有 N.E.K.O 的「主动搭话」开关打开时才会主动病娇；宿主关闭时绝不主动打扰。",
+          "default": true,
+          "x-title-i18n": {
+            "zh-CN": "跟随宿主「主动搭话」",
+            "en": "Follow host proactive chat",
+            "ja": "ホストの自発会話に追従",
+            "ko": "호스트 '선제 대화' 따르기"
+          },
+          "x-description-i18n": {
+            "zh-CN": "开启后，只有 N.E.K.O 的「主动搭话」开关打开时才会主动病娇；宿主关闭时绝不主动打扰。",
+            "en": "When on, auto yandere only fires while N.E.K.O's own proactive-chat switch is on; when the host has it off, it never initiates.",
+            "ja": "オンの場合、N.E.K.O の「自発会話」スイッチがオンのときだけ自発します。オフなら絶対に話しかけません。",
+            "ko": "켜면 N.E.K.O의 '선제 대화' 스위치가 켜져 있을 때만 먼저 말합니다. 꺼져 있으면 절대 먼저 말하지 않습니다."
+          }
+        },
+        "proactive_delivery": {
+          "type": "string",
+          "title": "主动台词投递方式",
+          "description": "join = 融入 N.E.K.O 自己那轮主动搭话，台词进上下文但不另起一轮；separate = 立刻单独说一句。",
+          "enum": [
+            "join",
+            "separate"
+          ],
+          "default": "join",
+          "x-title-i18n": {
+            "zh-CN": "主动台词投递方式",
+            "en": "Proactive delivery",
+            "ja": "自発台詞の渡し方",
+            "ko": "선제 대사 전달 방식"
+          },
+          "x-description-i18n": {
+            "zh-CN": "join = 融入 N.E.K.O 自己那轮主动搭话，台词进上下文但不另起一轮；separate = 立刻单独说一句。",
+            "en": "join rides along in N.E.K.O's own proactive turn without starting a new one; separate speaks a separate line immediately.",
+            "ja": "join は N.E.K.O 自身の自発会話に乗せて別ターンを立てません。separate はすぐ別のターンで言います。",
+            "ko": "join은 N.E.K.O 자신의 선제 대화에 얹어 별도 턴을 만들지 않고, separate는 즉시 따로 한 턴 말합니다."
+          }
+        },
+        "quiet_hours": {
+          "type": "string",
+          "title": "免打扰时段",
+          "description": "本地时间 HH:MM-HH:MM，支持跨午夜（如 23:00-08:00）；留空表示不限制。",
+          "maxLength": 32,
+          "default": "23:00-08:00",
+          "x-title-i18n": {
+            "zh-CN": "免打扰时段",
+            "en": "Quiet hours",
+            "ja": "おやすみ時間帯",
+            "ko": "방해 금지 시간"
+          },
+          "x-description-i18n": {
+            "zh-CN": "本地时间 HH:MM-HH:MM，支持跨午夜（如 23:00-08:00）；留空表示不限制。",
+            "en": "Local time HH:MM-HH:MM, overnight ranges supported (e.g. 23:00-08:00); empty means no quiet hours.",
+            "ja": "ローカル時刻 HH:MM-HH:MM。日をまたいだ指定も可能（例 23:00-08:00）。空欄なら制限なし。",
+            "ko": "로컬 시간 HH:MM-HH:MM, 자정 넘김 지원(예: 23:00-08:00). 비우면 제한 없음."
+          }
+        },
+        "pause_minutes": {
+          "type": "integer",
+          "title": "「停一停」默认分钟数",
+          "description": "「停一停」按钮默认让所有主动推送安静多久（1-720 分钟）。",
+          "minimum": 1,
+          "maximum": 720,
+          "default": 30,
+          "x-title-i18n": {
+            "zh-CN": "「停一停」默认分钟数",
+            "en": "\"Stop for a while\" minutes",
+            "ja": "「ちょっと休ませる」の分数",
+            "ko": "'잠시 멈추기' 기본 분"
+          },
+          "x-description-i18n": {
+            "zh-CN": "「停一停」按钮默认让所有主动推送安静多久（1-720 分钟）。",
+            "en": "How long one press of the stop button silences every proactive push (1-720 minutes).",
+            "ja": "停止ボタン 1 回で自発的な投げかけを何分止めるか（1〜720 分）。",
+            "ko": "멈추기 버튼을 한 번 눌렀을 때 모든 선제 전달을 몇 분 동안 조용히 할지(1~720분)."
+          }
+        },
+        "include_translation": {
+          "type": "boolean",
+          "title": "交给对话模型时附带中文释义",
+          "description": "让对话模型理解台词含义；关闭只会让提示更短。",
+          "default": true,
+          "x-title-i18n": {
+            "zh-CN": "交给对话模型时附带中文释义",
+            "en": "Include Chinese meaning",
+            "ja": "中国語の意味を含める",
+            "ko": "중국어 뜻 포함"
+          },
+          "x-description-i18n": {
+            "zh-CN": "让对话模型理解台词含义；关闭只会让提示更短。",
+            "en": "Lets the dialogue model understand the lines; turning it off only shortens the prompt.",
+            "ja": "会話モデルが台詞の意味を理解できるようにします。オフにするとプロンプトが短くなるだけです。",
+            "ko": "대화 모델이 대사 뜻을 이해하도록 합니다. 끄면 프롬프트가 짧아질 뿐입니다."
+          }
+        }
+      }
+    }
+  }
+}

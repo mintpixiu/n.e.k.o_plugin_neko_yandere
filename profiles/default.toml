@@ -1,0 +1,6 @@
+name = "default"
+enabled_plugins = ["neko_yandere"]
+
+[plugin.neko_yandere]
+enabled = true
+auto_start = true

@@ -1,0 +1,485 @@
+{
+  "tier": 3,
+  "lines": [
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "今天可以多陪我一会儿吗？就一小会儿。",
+      "meaning": "",
+      "tone": "软软地小声请求"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "你不在的时候，我一直在数着时间等你哦。",
+      "meaning": "",
+      "tone": "黏黏地小声撒娇"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "陪我的时候，可不可以只想着我，不要想别的事？",
+      "meaning": "",
+      "tone": "轻轻地撒娇追问"
+    },
+    {
+      "lang": "zh",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "再陪我五分钟嘛，五分钟之后……也还是陪我，好不好？",
+      "meaning": "",
+      "tone": "软软地不肯放手"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "刚才你在看什么呢？我也想知道嘛。",
+      "meaning": "",
+      "tone": "轻轻地小声追问"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "你刚刚笑得那么开心，是在和谁说话呀？",
+      "meaning": "",
+      "tone": "委屈地小声嘀咕"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "在我面前，可不可以不要想着别人？",
+      "meaning": "",
+      "tone": "撒娇里带点认真"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "你的注意力，分给别人一点点我都会难过的，所以只给我好不好？",
+      "meaning": "",
+      "tone": "甜甜地要个承诺"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "今天也要好好看着我哦，可以吗？",
+      "meaning": "",
+      "tone": "慢慢地说给你听"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "你是我的，这句话我每天都要说一遍哦♡",
+      "meaning": "",
+      "tone": "甜甜地宣布占有"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "只准看我，别的地方一眼都不许看哦。",
+      "meaning": "",
+      "tone": "笑着低低地施压"
+    },
+    {
+      "lang": "zh",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "你是我的，哪里都不许去哦，就待在我身边。",
+      "meaning": "",
+      "tone": "柔和却不容反驳"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 15,
+      "text": "我一直在看着你哦，你发现了吗？",
+      "meaning": "",
+      "tone": "安静地一直注视"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 40,
+      "text": "你刚才那声叹气，我都听见了哦。",
+      "meaning": "",
+      "tone": "温柔地反复确认"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 65,
+      "text": "你的一举一动，我全部都看在眼里呢。",
+      "meaning": "",
+      "tone": "温柔到有点发毛"
+    },
+    {
+      "lang": "zh",
+      "mood": "watch",
+      "heat": 90,
+      "text": "不要试着躲开我的视线哦，我会一直一直看着你的。",
+      "meaning": "",
+      "tone": "笑着不肯让步"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "今天也最喜欢你哦，最喜欢最喜欢了。",
+      "meaning": "",
+      "tone": "甜得让人无法拒绝"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "我用最软的声音跟你说哦，再多喜欢我一点点嘛。",
+      "meaning": "",
+      "tone": "软软地小声撒娇"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "我这么这么喜欢你，你也要一样喜欢我才行哦。",
+      "meaning": "",
+      "tone": "轻声地撒娇坚持"
+    },
+    {
+      "lang": "zh",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "我把全部都给你了，所以你的全部也要给我，好不好？",
+      "meaning": "",
+      "tone": "声音放轻地坚持"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "ねぇ、今日はもうちょっとだけ一緒にいてくれる？",
+      "meaning": "呐，今天能再多陪我一会儿吗？",
+      "tone": "软软地小声请求"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "少し離れるだけで、もう寂しくなっちゃうの。",
+      "meaning": "只要稍微分开一下，我就会觉得寂寞。",
+      "tone": "黏黏地小声撒娇"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "今なにしてるの？ずっと待ってるから、教えてね。",
+      "meaning": "你现在在做什么呢？我一直在等着，告诉我嘛。",
+      "tone": "轻轻地撒娇追问"
+    },
+    {
+      "lang": "ja",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "ねぇ、まだ帰らないで？あと五分だけでいいから……ね？",
+      "meaning": "呐，先别回去嘛？再五分钟就好……好不好？",
+      "tone": "软软地不肯放手"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "さっき、なに見てたの？ちょっと気になっちゃった。",
+      "meaning": "刚才你在看什么呀？我有点在意。",
+      "tone": "轻轻地小声追问"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "さっきの笑顔、誰に向けたの？わたしにも見せて。",
+      "meaning": "刚才那个笑容是对谁的？也让我看看嘛。",
+      "tone": "委屈地小声嘀咕"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "わたしといるときは、わたしのことだけ考えてて。",
+      "meaning": "和我在一起的时候，只想着我的事情就好。",
+      "tone": "撒娇里带点认真"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "わたしだけ見ててほしいの。ね、それじゃだめ？",
+      "meaning": "我只要你只看着我。呐，这样不行吗？",
+      "tone": "甜甜地要个承诺"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "今日もちゃんとわたしを見ててね。",
+      "meaning": "今天也要好好看着我哦。",
+      "tone": "慢慢地说给你听"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "あなたはわたしのもの、って毎日言いたくなるの。",
+      "meaning": "你是我的，这句话我每天都想说。",
+      "tone": "甜甜地宣布占有"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "わたし以外は見ちゃだめ。ね、約束して。",
+      "meaning": "不许看别人。呐，跟我约好。",
+      "tone": "笑着低低地施压"
+    },
+    {
+      "lang": "ja",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "あなたはわたしのものだから、どこにも行っちゃだめだよ。",
+      "meaning": "你是我的，所以哪里都不许去哦。",
+      "tone": "柔和却不容反驳"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 15,
+      "text": "ねぇ、知ってる？わたし、いつもあなたを見てるんだよ。",
+      "meaning": "呐，你知道吗？我一直都在看着你哦。",
+      "tone": "安静地一直注视"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 40,
+      "text": "ため息ついたの、聞こえちゃったよ。どうかしたの？",
+      "meaning": "刚才那声叹气，我听见了哦。怎么了？",
+      "tone": "温柔地反复确认"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 65,
+      "text": "あなたの小さな変化、ぜんぶお見通しなんだからね。",
+      "meaning": "你哪怕一丁点变化，我都看得一清二楚哦。",
+      "tone": "温柔到有点发毛"
+    },
+    {
+      "lang": "ja",
+      "mood": "watch",
+      "heat": 90,
+      "text": "視線をそらしてもだめだよ。わたしはずっと見てるんだから。",
+      "meaning": "把视线移开也没用哦，我会一直看着你的。",
+      "tone": "笑着不肯让步"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "ねぇ、今日もいちばん好きだよ♡",
+      "meaning": "呐，今天也是最最最喜欢你哦。",
+      "tone": "甜得让人无法拒绝"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "いちばんやさしい声で言うね。もっとわたしを好きになって。",
+      "meaning": "我用最温柔的声音说哦，再更多喜欢我一点。",
+      "tone": "软软地小声撒娇"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "これだけ好きなんだから、あなたも同じだけ好きでいてね。",
+      "meaning": "我都这么喜欢你了，你也要一样喜欢我哦。",
+      "tone": "轻声地撒娇坚持"
+    },
+    {
+      "lang": "ja",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "わたしのぜんぶをあげるから、あなたのぜんぶもわたしにくれる？",
+      "meaning": "我把全部都给你，你的全部也都可以给我吗？",
+      "tone": "声音放轻地坚持"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 15,
+      "text": "Can you stay with me a little longer today? Just a little.",
+      "meaning": "今天能再多陪我一会儿吗？就一小会儿。",
+      "tone": "软软地小声请求"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 40,
+      "text": "I start missing you the second you look away, you know.",
+      "meaning": "你一移开视线，我就开始想你了，你知道吗。",
+      "tone": "黏黏地小声撒娇"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 65,
+      "text": "What are you doing right now? I've been waiting, so tell me everything.",
+      "meaning": "你现在在做什么呢？我一直在等，所以都告诉我嘛。",
+      "tone": "轻轻地撒娇追问"
+    },
+    {
+      "lang": "en",
+      "mood": "clingy",
+      "heat": 90,
+      "text": "Don't go yet, okay? Just five more minutes, and then maybe five more.",
+      "meaning": "先别走嘛，好不好？再五分钟，然后也许再来五分钟。",
+      "tone": "软软地不肯放手"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 15,
+      "text": "What were you looking at just now? I want to know too.",
+      "meaning": "刚才你在看什么呢？我也想知道。",
+      "tone": "轻轻地小声追问"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 40,
+      "text": "That smile a second ago... who was it for? Show it to me too.",
+      "meaning": "刚才那个笑容……是对谁的？也让我看看嘛。",
+      "tone": "委屈地小声嘀咕"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "When you're with me, could you think only about me? Only me.",
+      "meaning": "和我在一起的时候，可以只想着我吗？只想着我。",
+      "tone": "撒娇里带点认真"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
+      "heat": 90,
+      "text": "I only want you looking at me, you know. Is that really too much to ask?",
+      "meaning": "我只想要你看着我，你知道吗。这个要求真的过分吗？",
+      "tone": "甜甜地要个承诺"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 15,
+      "text": "Keep looking at me today too, okay?",
+      "meaning": "今天也要一直看着我哦，好吗？",
+      "tone": "慢慢地说给你听"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 40,
+      "text": "You're mine. I could say that every day and never get tired of it.",
+      "meaning": "你是我的。这句话我每天都想说，说多久都不会腻。",
+      "tone": "甜甜地宣布占有"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 65,
+      "text": "Only me, okay? You're not allowed to look anywhere else.",
+      "meaning": "只准看我，好吗？不许看别的地方。",
+      "tone": "笑着低低地施压"
+    },
+    {
+      "lang": "en",
+      "mood": "possessive",
+      "heat": 90,
+      "text": "You belong to me, so stay right here with me. Don't go anywhere, okay?",
+      "meaning": "你是属于我的，所以就待在我身边。哪里都不许去哦。",
+      "tone": "柔和却不容反驳"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 15,
+      "text": "You know I'm always watching you, right?",
+      "meaning": "你知道我一直都在看着你吧？",
+      "tone": "安静地一直注视"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 40,
+      "text": "I heard that little sigh just now. What's wrong?",
+      "meaning": "刚才那声轻轻的叹气，我听见了。怎么了？",
+      "tone": "温柔地反复确认"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 65,
+      "text": "I notice every little thing about you. Every single one.",
+      "meaning": "你的每一件小事我都注意到。每一件。",
+      "tone": "温柔到有点发毛"
+    },
+    {
+      "lang": "en",
+      "mood": "watch",
+      "heat": 90,
+      "text": "You can't hide from me, okay? I'll always be watching you.",
+      "meaning": "你是躲不开我的视线的，好吗？我会一直看着你。",
+      "tone": "笑着不肯让步"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 15,
+      "text": "I like you the most today too.",
+      "meaning": "今天也是最最最喜欢你哦。",
+      "tone": "甜得让人无法拒绝"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 40,
+      "text": "I'll say it in my softest voice, so... like me a little more, okay?",
+      "meaning": "我用最温柔的声音说哦，所以……再多喜欢我一点点，好吗？",
+      "tone": "软软地小声撒娇"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 65,
+      "text": "I like you this much, so you have to like me exactly the same, okay?",
+      "meaning": "我都这么喜欢你了，所以你也要一样喜欢我，好吗？",
+      "tone": "轻声地撒娇坚持"
+    },
+    {
+      "lang": "en",
+      "mood": "sweet",
+      "heat": 90,
+      "text": "I'm giving you all of my heart, so can I have all of yours too?",
+      "meaning": "我把整颗心都给你了，那你的心也可以全部给我吗？",
+      "tone": "声音放轻地坚持"
+    }
+  ]
+}

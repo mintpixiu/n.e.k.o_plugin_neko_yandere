@@ -1,0 +1,14 @@
+[project]
+name = "neko_yandere"
+version = "1.0.0"
+description = "Five-tier yandere catgirl for N.E.K.O: mild to MAX, each tier with its own 0-100 intensity bar, zh/ja/en line bank, five moods, and an opt-in proactive mode."
+requires-python = ">=3.11"
+authors = [{ name = "呆萌貔貅" }]
+
+# Runtime dependencies are deliberately empty.  The plugin uses only the
+# standard library and the N.E.K.O plugin SDK; there is nothing to vendor and
+# nothing to install into the frozen host interpreter.
+dependencies = []
+
+[tool.neko.build]
+exclude_files = []

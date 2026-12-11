@@ -1,0 +1,111 @@
+[plugin]
+id = "neko_yandere"
+name = "猫娘病娇插件"
+type = "plugin"
+description = "让猫娘变成病娇：五个档位从轻度撒娇 → 中度吃醋 → 重度占有 → 极限黑化 → MAX 病娇全开，每个档位都有一条 0-100% 的进度条，可在该档位内微调轻重；台词库覆盖中文/日语/英语三种语言、黏人/吃醋/占有/盯梢/甜腻五种情绪，共 300 句。可预览、查语录库，也可以让猫娘主动说一句；定时病娇模式默认关闭，开启后跟随宿主「主动搭话」、最短 5 分钟、有次数上限和免打扰时段。所有内容都只是安全的猫娘角色扮演玩闹：没有暴力、伤害、威胁或性暗示，喊停就停。"
+short_description = "Five-tier yandere catgirl for N.E.K.O — mild to MAX, each tier with its own 0-100 intensity bar, 300 zh/ja/en lines in five moods, and opt-in proactive mode."
+keywords = [
+    "病娇", "病娇猫娘", "猫娘", "占有欲", "吃醋", "醋坛子", "黏人", "撒娇",
+    "黑化", "黑化边缘", "只准看我", "想和你在一起", "角色扮演", "台词", "语录",
+    "档位", "五档", "强度", "力度", "进度条", "轻度", "中度", "重度", "极限",
+    "中文", "日语", "日本語", "英语", "英文",
+    "ヤンデレ", "yandere", "yandere_catgirl", "catgirl", "anime",
+    "neko_yandere", "yandere_now",
+]
+version = "1.0.0"
+entry = "plugin.plugins.neko_yandere:NekoYanderePlugin"
+
+[plugin.author]
+name = "呆萌貔貅"
+
+[plugin.sdk]
+recommended = ">=0.1.0,<0.2.0"
+supported = ">=0.1.0,<0.3.0"
+
+[plugin.i18n]
+default_locale = "zh-CN"
+locales_dir = "i18n"
+
+[plugin.ui]
+enabled = true
+
+# Hosted TSX control panel: one job — pick the yandere tier and fine-tune that
+# tier's own 0-100 severity bar.  `context` must match the @ui.context(id=...)
+# provider in __init__.py; the panel only reads state and calls actions.
+[[plugin.ui.panel]]
+id = "yandere_level"
+title = "病娇档位"
+entry = "ui/panel.tsx"
+context = "yandere_panel"
+permissions = ["state:read", "action:call"]
+
+[[plugin.ui.guide]]
+id = "guide"
+title = "使用指南"
+entry = "docs/guide.md"
+permissions = ["state:read"]
+
+[plugin_runtime]
+enabled = true
+# Starting the plugin does not push anything: auto_yandere is false below and
+# every line is user-triggered unless the user explicitly enables auto mode.
+auto_start = true
+priority = 0
+timeout = 10
+startup_failure = "warn"
+
+# ---------------------------------------------------------------------------
+# Business configuration.
+#
+# The table is named [yandere], not [neko_yandere]: a top-level table whose
+# name equals the plugin id is migrated into the distribution profile, while
+# any other table stays in plugin.toml and is what config.dump() returns.
+# ---------------------------------------------------------------------------
+[yandere]
+# Active tier: 1 轻度 / 2 中度 / 3 重度 / 4 极限 / 5 MAX.
+default_tier = 2
+
+# One 0-100 severity bar per tier.  The bar only adjusts the tone inside its
+# own tier (it never jumps the content to another tier).
+tier1_weight = 40
+tier2_weight = 50
+tier3_weight = 60
+tier4_weight = 70
+tier5_weight = 80
+
+# auto | zh | ja | en | mix
+default_language = "zh"
+
+# How many lines one delivery contains (1-10).
+line_count = 1
+
+# Opt-in timed yandere mode.  Off by default; enabling it is an explicit
+# action (yandere_mode or the config panel).
+auto_yandere = false
+# 0 = follow N.E.K.O's own proactive-chat interval (at least 5 minutes);
+# 5-180 = use this fixed interval.
+auto_interval_minutes = 0
+auto_max_per_session = 6
+# auto | clingy | jealous | possessive | watch | sweet
+auto_mood = "auto"
+
+# When true, auto-yandere only fires while N.E.K.O's own "主动搭话" switch is
+# on, and follows that switch's interval when the value above is 0.
+follow_host_proactive = true
+
+# How a proactive line reaches the host:
+#   join     -> ai_behavior="read": the line joins the context of N.E.K.O's
+#               own next proactive turn; no extra dialogue round is started.
+#   separate -> ai_behavior="respond": the line starts its own turn right now.
+proactive_delivery = "join"
+
+# Local clock quiet hours; overnight ranges are supported.  Empty = no quiet
+# hours.  Auto lines never fire inside this range.
+quiet_hours = "23:00-08:00"
+
+# How long the "停一停" button silences every push (1-720 minutes).
+pause_minutes = 30
+
+# Include the Chinese meaning in the material handed to the dialogue model.
+# Turning it off only shortens the prompt.
+include_translation = true

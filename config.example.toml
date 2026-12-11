@@ -1,0 +1,52 @@
+# 猫娘病娇插件 — 用户配置示例
+#
+# 这个文件只是模板：首次安装时宿主会把它复制到
+#   <N.E.K.O 用户数据>/plugins/neko_yandere/config/plugin.toml
+# 之后以那份运行期配置为准，升级不会覆盖用户已改的值。
+# 等价的图形界面在「插件中心 → 猫娘病娇插件 → 配置」里。
+
+[yandere]
+# 当前档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 /
+# 4 极限·黑化 / 5 MAX·病娇全开
+default_tier = 2
+
+# 每个档位自己的 0-100 进度条。只在该档位内部调节轻重，
+# 不会把内容越到下一档。
+tier1_weight = 40
+tier2_weight = 50
+tier3_weight = 60
+tier4_weight = 70
+tier5_weight = 80
+
+# 台词语言：zh 中文 / ja 日语 / en 英语 / mix 混合
+default_language = "zh"
+
+# 一次说几句（1-10）
+line_count = 1
+
+# 定时病娇模式：默认关闭。开启后猫娘会按间隔主动开口，
+# 受次数上限、免打扰时段，以及宿主「主动搭话」开关限制。
+auto_yandere = false
+# 0 = 跟随宿主主动搭话的间隔（最低 5 分钟）；5-180 = 固定间隔（分钟）
+auto_interval_minutes = 0
+auto_max_per_session = 6
+# 定时模式偏好的情绪：auto / clingy / jealous / possessive / watch / sweet
+auto_mood = "auto"
+
+# 是否跟随 N.E.K.O 的「主动搭话」开关：开启时宿主关掉主动搭话，
+# 本插件也绝不主动打扰。
+follow_host_proactive = true
+
+# 主动台词的投递方式：
+#   join     = 融入 N.E.K.O 自己那轮主动搭话（不另起一轮）
+#   separate = 立刻单独说一句
+proactive_delivery = "join"
+
+# 免打扰时段（本地时间 HH:MM-HH:MM，支持跨午夜；留空 = 不限制）
+quiet_hours = "23:00-08:00"
+
+# 「停一停」默认暂停多少分钟（1-720）
+pause_minutes = 30
+
+# 交给对话模型时是否附带中文释义（关闭只会让提示更短）
+include_translation = true
