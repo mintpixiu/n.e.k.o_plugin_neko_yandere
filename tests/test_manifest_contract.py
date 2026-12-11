@@ -393,6 +393,34 @@ def test_tool_and_entry_result_contract() -> None:
     assert lines.counts()["total"] == 300
 
 
+def test_sdk_permissions_are_declared() -> None:
+    manifest = _manifest()
+    permissions = manifest.get("permissions") or {}
+    require = permissions.get("require") or {}
+    assert "plugin_sdk.main_agent.messages:push" in require
+    assert "system.network:connect" in require
+    assert not (permissions.get("ask") or {}), "every capability is a hard requirement"
+    for capability, entry in require.items():
+        assert isinstance(entry, dict), capability
+        reason = entry.get("reason")
+        assert reason, capability
+        if isinstance(reason, dict):
+            assert reason.get("zh-CN"), capability
+        # `require` entries take no background key (only `ask` may).
+        assert "background" not in entry, capability
+    network = require["system.network:connect"]
+    assert network.get("hosts") == ["127.0.0.1:48911"]
+    assert "https://" not in json.dumps(network)
+
+
+def test_version_matches_pyproject() -> None:
+    manifest_version = _manifest()["plugin"]["version"]
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert pyproject["project"]["version"] == manifest_version
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert manifest_version in readme
+
+
 def test_docs_and_guide_exist() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     guide = (ROOT / "docs" / "guide.md").read_text(encoding="utf-8")

@@ -4,7 +4,7 @@
 > 每个档位都有自己的一条 0-100 进度条，可以在该档位内部微调轻重。
 
 - 插件 id：`neko_yandere`
-- 版本：`1.0.0`
+- 版本：`1.0.1`
 - 类型：普通插件（Python 独立进程），入口 `plugin.plugins.neko_yandere:NekoYanderePlugin`
 - 依赖：无第三方包（Python 标准库 + N.E.K.O SDK）
 - 语言：中文 / 日语 / 英语 台词库，界面上提供中文、English、日本語、한국어 四语言文案
@@ -146,6 +146,8 @@ uv run neko-plugin build neko_yandere
 
 ## 版本
 
+- `1.0.1` — 显式声明 SDK 能力（`plugin_sdk.main_agent.messages:push` 与 loopback
+  `system.network:connect`），消除市场权限扫描警告；功能与 1.0.0 相同。
 - `1.0.0` — 首个版本：五档位 + 每档独立进度条、300 句三语台词库、LLM 工具与 13 个入口、
   Hosted UI 面板、定时病娇（默认关闭）、停一停安全刹车。
 

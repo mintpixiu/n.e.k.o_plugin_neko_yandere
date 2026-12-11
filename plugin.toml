@@ -12,7 +12,7 @@ keywords = [
     "ヤンデレ", "yandere", "yandere_catgirl", "catgirl", "anime",
     "neko_yandere", "yandere_now",
 ]
-version = "1.0.0"
+version = "1.0.1"
 entry = "plugin.plugins.neko_yandere:NekoYanderePlugin"
 
 [plugin.author]
@@ -21,6 +21,20 @@ name = "呆萌貔貅"
 [plugin.sdk]
 recommended = ">=0.1.0,<0.2.0"
 supported = ">=0.1.0,<0.3.0"
+
+# ---------------------------------------------------------------------------
+# Declared SDK capabilities.  Every entry needs a user-facing reason; the
+# registry is display-only today and becomes an install/first-use consent in a
+# later host release.
+#
+# * messages:push  — the plugin hands a line to the catgirl through
+#                    self.push_message() (normal, proactive and timed modes).
+# * network:connect — host_proactive.py performs a tiny read-only loopback GET
+#                    to the host's own /api/proactive/mode endpoint.
+# ---------------------------------------------------------------------------
+[permissions.require]
+"plugin_sdk.main_agent.messages:push" = { reason = { zh-CN = "把挑选好的病娇台词交给 N.E.K.O 的猫娘说出来", en = "Hand the chosen yandere line to the N.E.K.O catgirl so she can say it" } }
+"system.network:connect" = { reason = { zh-CN = "读取 N.E.K.O 自己的「主动搭话」开关，只在宿主开启时跟随开口", en = "Read N.E.K.O's own proactive-chat switch so auto mode only speaks when the host allows it" }, hosts = ["127.0.0.1:48911"] }
 
 [plugin.i18n]
 default_locale = "zh-CN"

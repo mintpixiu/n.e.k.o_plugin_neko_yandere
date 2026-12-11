@@ -62,17 +62,24 @@ uv run --no-project --python 3.11 --with ruff==0.12.4 ruff check .
 
 ## 版本历史
 
-| 版本 | 提交 | 说明 |
-|---|---|---|
-| `1.0.0` | 初始发布 | 五个档位 + 每档独立 0-100 进度条；300 句中文/日语/英语台词库（5 情绪 × 4 力度点）；`neko_yandere` LLM 工具 + 13 个入口；Hosted UI 面板；定时病娇（默认关闭、跟随宿主主动搭话、最短 5 分钟、免打扰）；停一停安全刹车。 |
+| 版本 | 说明 |
+|---|---|
+| `1.0.1` | 显式声明 `plugin_sdk.main_agent.messages:push` 与 `system.network:connect`（仅 loopback `127.0.0.1:48911`）；功能与 1.0.0 相同，消除市场权限扫描警告。 |
+| `1.0.0` | 初始发布：五个档位 + 每档独立 0-100 进度条；300 句中文/日语/英语台词库（5 情绪 × 4 力度点）；`neko_yandere` LLM 工具 + 13 个入口；Hosted UI 面板；定时病娇（默认关闭、跟随宿主主动搭话、最短 5 分钟、免打扰）；停一停安全刹车。 |
+
+### v1.0.1 发布资产
+
+- GitHub Release：`https://github.com/mintpixiu/n.e.k.o_plugin_neko_yandere/releases/tag/v1.0.1`
+- tag：`v1.0.1`
+- `neko_yandere.neko-plugin`：安装包，其 sha256 以 GitHub Release 资产与
+  `market-evidence.json` 里记录的值为准
+- `neko_yandere.market-release-check.txt` / `market-evidence.json`：随 Release 一起上传
 
 ### v1.0.0 发布资产
 
 - GitHub Release：`https://github.com/mintpixiu/n.e.k.o_plugin_neko_yandere/releases/tag/v1.0.0`
-- tag：`v1.0.0`
-- `neko_yandere.neko-plugin`：安装包，其 sha256 以 GitHub Release 资产与
-  `market-evidence.json` 里记录的值为准
-- `neko_yandere.market-release-check.txt` / `market-evidence.json`：随 Release 一起上传
+- tag：`v1.0.0`；Release 已发布，资产与校验值见
+  `market-evidence.json`（该版本的市场检查里有一条权限扫描提示，1.0.1 已消除）
 
 ## Market 投稿（可选，后续手动）
 

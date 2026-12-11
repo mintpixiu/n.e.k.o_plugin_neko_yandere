@@ -109,7 +109,20 @@ heat 段的台词；同一 heat 段内随机、并避开最近用过的 id。滑
 - 构建：`uv run neko-plugin build neko_yandere` 产出 `<id>.neko-plugin`；没有 `include`
   allow-list，`ui/`、`i18n/`、`docs/`、`content/` 都会随目录进包。
 
-## 10. 已知取舍
+## 10. 权限声明
+
+`plugin.toml` 的 `[permissions.require]` 显式声明了插件实际使用的两项 SDK 能力：
+
+- `plugin_sdk.main_agent.messages:push`：通过 `self.push_message()` 把台词交给猫娘
+  （普通、主动搭话、定时三种投递方式）。
+- `system.network:connect`：`host_proactive.py` 对宿主自己的
+  `http://127.0.0.1:48911/api/proactive/mode` 做只读 loopback GET；`hosts` 只写这一条
+  loopback 地址，没有外部网络访问。
+
+两项都写 `reason`（中/英），`require` 不带 `background`。权限声明目前只用于
+`neko-plugin check` / 安装前展示，宿主后续版本才会启用运行时确认。
+
+## 11. 已知取舍
 
 - 台词库是手写的固定文本，不调用模型生成，因此可离线、可审查、可复现。
 - 面板预览是确定性的（同一档位 + 力度总返回同一组示例），且不消耗选择器的「不重复」历史。
