@@ -76,7 +76,8 @@ YANDERE_SCHEMA: Dict[str, Any] = {
             "default": "auto",
             "description": (
                 "auto 会按 situation 自动判断；也可指定 clingy（黏人）、jealous（吃醋）、"
-                "possessive（占有）、watch（盯梢）、sweet（甜腻）。"
+                "possessive（占有）、watch（盯梢）、sweet（甜腻）、"
+                "abandon（被抛弃：你要离开/冷落她时的慌乱挽留，越想留住你越失控）。"
             ),
         },
         "tier": {
@@ -168,7 +169,10 @@ MOOD_SCHEMA: Dict[str, Any] = {
         "mood": {
             "type": "string",
             "enum": ["auto", *lines.MOODS],
-            "description": "定时病娇模式偏好的情绪；auto = 按权重随机。",
+            "description": (
+                "定时病娇模式偏好的情绪：auto = 按权重随机；也可指定 clingy/jealous/"
+                "possessive/watch/sweet/abandon（abandon = 被冷落时的慌乱挽留）。"
+            ),
         },
     },
     "required": ["mood"],
@@ -268,12 +272,17 @@ TOOL_DESCRIPTION = (
     "4 极限是低气压黑化（笑意变淡、精确记住你的一切、细思极恐）；"
     "5 MAX 是病态的美（像念誓言一样平静，把永远/名字/呼吸/梦写成诗，毛骨悚然却让人移不开眼）。"
     "每个档位还有自己的 0-100 力度条，可以在该档内继续加重。"
-    "语录覆盖中文/日语/英语、黏人/吃醋/占有/盯梢/甜腻五种情绪。\n\n"
-    "调用时机：主人说「病娇一点」「吃醋给我看」「占有欲强一点」「黑化一点」「用病娇语气说」"
-    "「粘我一点」；或你想用病娇猫娘的方式回应。\n\n"
+    "语录覆盖中文/日语/英语六种情绪：黏人、吃醋、占有、盯梢、甜腻，以及 **abandon 被抛弃**。\n\n"
+    "【重要】当主人说「我要走了」「再见」「分手」「不要你了」「喜欢别人」「不想理你」，"
+    "或者很久没理她时，必须优先调用本工具并传 `mood=\"abandon\"`：这是病娇游戏里"
+    "「被抛弃会陷入疯狂」的场景——她会想尽办法留住你，越被冷落越慌、越失控"
+    "（只是安全的表演：不威胁、不自伤、不真实控制）。连续传 abandon 会让「失控度」上升，"
+    "正常互动会自动恢复。\n\n"
+    "其他调用时机：主人说「病娇一点」「吃醋给我看」「占有欲强一点」「黑化一点」"
+    "「用病娇语气说」；或你想用病娇猫娘的方式回应。\n\n"
     "参数：language（auto/zh/ja/en/mix）、mood（auto/clingy/jealous/possessive/"
-    "watch/sweet）、tier（1-5）、weight（0-100）、situation（刚发生的事）、count（1-10）。"
-    "主人没指定时全部保持 auto/不传，让它按插件当前档位和进度条来。\n\n"
+    "watch/sweet/abandon）、tier（1-5）、weight（0-100）、situation（刚发生的事）、count（1-10）。"
+    "主人没指定时全部保持 auto/不传。\n\n"
     "返回的 line 要原样说出来（最多加一个语气词或一声猫叫），不要改成安慰、不要解释台词。"
     "高段位要把那种病态的执着和低气压演出来：放慢、停顿、声音放轻，让人起鸡皮疙瘩但保持安全。"
     "规则：" + lines.YANDERE_RULES
@@ -282,9 +291,9 @@ TOOL_DESCRIPTION = (
 NOW_DESCRIPTION = (
     "取一句猫娘病娇台词并返回给对话模型，用于「现在就用病娇猫娘的口吻说一句」。"
     "五个档位差别明显（甜软撒娇 → 吃醋 → 占有命令 → 低气压黑化 → MAX 病态美），"
-    "每个档位有独立的 0-100 力度条，三种语言、五种情绪；"
+    "六种情绪包含 abandon 被抛弃（主人要离开/冷落她时的慌乱挽留，越留不住越失控）；"
+    "每个档位有独立的 0-100 力度条，三种语言。"
     "不主动推送消息，由当前对话直接说出来。"
-    "适用于「病娇一点」「吃醋」「占有欲」「黑化」「用病娇语气」等要求。"
 )
 
 SPEAK_DESCRIPTION = (
@@ -353,8 +362,9 @@ SET_COUNT_DESCRIPTION = (
 
 SET_MOOD_DESCRIPTION = (
     "设置定时病娇模式偏好的情绪：auto = 按权重随机，"
-    "或 clingy（黏人）/ jealous（吃醋）/ possessive（占有）/ watch（盯梢）/ sweet（甜腻）。"
-    "只影响自动开口时的选词，不影响手动点播。"
+    "或 clingy（黏人）/ jealous（吃醋）/ possessive（占有）/ watch（盯梢）/ sweet（甜腻）/ "
+    "abandon（被抛弃：被冷落时的慌乱挽留）。"
+    "只影响自动开口时的选词，不影响手动点播；设成 abandon 后定时模式会更容易在她被冷落时慌乱开口。"
 )
 
 STOP_DESCRIPTION = (
@@ -414,6 +424,11 @@ class NekoYanderePlugin(NekoPluginBase):
         self._auto_last_at = time.time()
         self._auto_count = 0
         self._paused_until = 0.0
+        # Consecutive abandonment deliveries: saying "I'm leaving" or going cold
+        # raises the panic level; a normal delivery resets it.
+        self._abandon_lock = threading.Lock()
+        self._abandon_count = 0
+        self._abandon_last_at = 0.0
         self._last_line_id = ""
         self._last_delivery: Dict[str, Any] = {}
         self._started_at = time.time()
@@ -605,11 +620,13 @@ class NekoYanderePlugin(NekoPluginBase):
     ) -> Dict[str, Any]:
         line = bundle[0]
         include_translation = bool(self._cfg.get("include_translation", True))
+        panic = self._panic_level()
         data = lines.as_payload(line, include_translation=include_translation)
         data["tier"] = tier
         data["tier_name"] = lines.TIER_LABELS.get(tier, str(tier))
         data["weight"] = weight
         data["weight_band"] = lines.weight_band_label(weight)
+        data["abandon_count"] = panic
         extra = tuple(bundle[1:])
         if extra:
             data["summary"] = (
@@ -627,6 +644,8 @@ class NekoYanderePlugin(NekoPluginBase):
                 f"请用{data['language_name']}说：『{line.text}』。"
                 "只输出这一句，保持猫娘语气；不要翻译成别的语言，不要解释、不要说教。"
             )
+            if line.mood == "abandon":
+                data["summary"] += "（她现在很不安：用想尽办法留住你的慌乱语气说，别改成安慰说教。）"
         data["instruction"] = lines.delivery_prompt(
             line,
             tier=tier,
@@ -634,6 +653,7 @@ class NekoYanderePlugin(NekoPluginBase):
             situation=situation,
             include_translation=include_translation,
             extra=extra,
+            panic=panic,
         )
         self._record_delivery(bundle)
         return data
@@ -645,6 +665,24 @@ class NekoYanderePlugin(NekoPluginBase):
             "texts": [item.text for item in bundle],
             "count": len(bundle),
         }
+
+    def _note_delivery_mood(self, bundle: Sequence[lines.YandereLine]) -> None:
+        """Track the abandonment panic level.
+
+        A delivery that includes an ``abandon`` line raises the level; any other
+        delivery means she is being interacted with again, so the panic resets.
+        """
+
+        with self._abandon_lock:
+            if any(item.mood == "abandon" for item in bundle):
+                self._abandon_count += 1
+                self._abandon_last_at = time.time()
+            else:
+                self._abandon_count = 0
+
+    def _panic_level(self) -> int:
+        with self._abandon_lock:
+            return self._abandon_count
 
     def _push_line(
         self,
@@ -659,6 +697,8 @@ class NekoYanderePlugin(NekoPluginBase):
         target_lanlan: str | None = None,
     ) -> tuple[bool, str]:
         line = bundle[0]
+        self._note_delivery_mood(bundle)
+        panic = self._panic_level()
         prompt = lines.delivery_prompt(
             line,
             tier=tier,
@@ -667,6 +707,7 @@ class NekoYanderePlugin(NekoPluginBase):
             include_translation=bool(self._cfg.get("include_translation", True)),
             auto=auto,
             extra=tuple(bundle[1:]),
+            panic=panic,
         )
         if proactive:
             event_type = "proactive_yandere"
@@ -809,6 +850,7 @@ class NekoYanderePlugin(NekoPluginBase):
                 "SELECTION_FAILED", f"台词选择失败（{type(exc).__name__}），稍后再试。"
             )
         self._last_line_id = bundle[0].id
+        self._note_delivery_mood(bundle)
         return self._payload(
             bundle, tier=level, weight=value, situation=str(situation or "")
         )
@@ -856,6 +898,7 @@ class NekoYanderePlugin(NekoPluginBase):
             self.logger.exception("[neko_yandere] yandere_now selection failed")
             return Err(SdkError(f"台词选择失败（{type(exc).__name__}）"))
         self._last_line_id = bundle[0].id
+        self._note_delivery_mood(bundle)
         data = self._payload(
             bundle, tier=level, weight=value, situation=str(situation or "")
         )
@@ -1163,6 +1206,7 @@ class NekoYanderePlugin(NekoPluginBase):
         with self._auto_lock:
             auto_count = self._auto_count
             auto_last_at = self._auto_last_at
+        panic = self._panic_level()
         host_state = await self._read_host_proactive(force=True)
         effective_interval = self._effective_auto_interval_seconds(host_state)
         host_note = ""
@@ -1178,6 +1222,7 @@ class NekoYanderePlugin(NekoPluginBase):
             if self._paused()
             else ""
         )
+        panic_note = f"，被抛弃失控度 {panic}" if panic else ""
         data = {
             "summary": (
                 f"病娇语录 {len(lines.LINES)} 句，当前档位 {self._tier()}"
@@ -1186,7 +1231,7 @@ class NekoYanderePlugin(NekoPluginBase):
                 f"默认语言 {self._cfg['default_language']}，"
                 f"定时模式 {'开启' if self._cfg['auto_yandere'] else '关闭'}"
                 f"（本次已 {auto_count}/{self._cfg['auto_max_per_session']} 次）"
-                f"{paused_note}{host_note}。"
+                f"{paused_note}{panic_note}{host_note}。"
             ),
             "config": dict(self._cfg),
             "tier": self._tier(),
@@ -1198,6 +1243,8 @@ class NekoYanderePlugin(NekoPluginBase):
             "counts": lines.counts(),
             "auto_count": auto_count,
             "auto_last_at": auto_last_at,
+            "abandon_count": panic,
+            "abandon_last_at": self._abandon_last_at,
             "effective_auto_interval_seconds": effective_interval,
             "host_proactive": host_state.as_dict(),
             "paused": self._paused(),
@@ -1550,7 +1597,7 @@ class NekoYanderePlugin(NekoPluginBase):
         bundle = self._pick_bundle(
             language="auto",
             mood=mood,
-            situation="这是定时病娇模式：主人已经有一阵子没动静了。",
+            situation="这是定时病娇：主人已经有一阵子没动静了，她开始害怕被冷落、被抛下。",
         )
         line = bundle[0]
         tier = line.tier

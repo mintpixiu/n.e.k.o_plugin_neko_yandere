@@ -47,7 +47,7 @@ LANGUAGE_NATIVE_NAMES: dict[str, str] = {
     "en": "English",
 }
 
-MOODS: tuple[str, ...] = ("clingy", "jealous", "possessive", "watch", "sweet")
+MOODS: tuple[str, ...] = ("clingy", "jealous", "possessive", "watch", "sweet", "abandon")
 
 MOOD_LABELS: dict[str, str] = {
     "clingy": "黏人",
@@ -55,6 +55,7 @@ MOOD_LABELS: dict[str, str] = {
     "possessive": "占有",
     "watch": "盯梢",
     "sweet": "甜腻",
+    "abandon": "被抛弃",
 }
 
 MOOD_HINTS: dict[str, str] = {
@@ -63,6 +64,7 @@ MOOD_HINTS: dict[str, str] = {
     "possessive": "只准看我、你是我的、不许跑掉",
     "watch": "一直在看着你哦（角色扮演级别的关注，不是真实监控）",
     "sweet": "温柔到发毛的甜，用最软的语气提要求",
+    "abandon": "你要离开/冷落她时的慌乱挽留：想尽办法留住你，越留不住越失控",
 }
 
 TIERS: tuple[int, ...] = (1, 2, 3, 4, 5)
@@ -137,6 +139,8 @@ YANDERE_RULES = (
     "不许出现任何暴力、伤害、自残、死亡、监禁、绑架、威胁、诅咒、性暗示、脏话或侮辱；"
     "不许声称真的安装了监控/定位或黑进了设备；不许要求主人疏远现实中的家人朋友；"
     "不许诱导主人不吃饭、不睡觉或做危险的事；不许用「你不…我就去死」式的情感勒索。"
+    "被抛弃/被冷落时的「疯狂」只能是挽留、等待、重复和诗意的失控——可以慌、可以语无伦次、"
+    "可以笑中带哭，但不能出现威胁、自伤、真实控制或囚禁。"
     "主人说「停」「不想听」或情绪不对时立刻停下、换成温柔正常的语气，绝不死缠烂打。"
 )
 
@@ -241,6 +245,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t1-sweet-40', 'zh', 1, 'sweet', 40, '你身上有阳光的味道，蹭起来好舒服～', '', '埋进怀里乱蹭'),
     _l('yzh-t1-sweet-65', 'zh', 1, 'sweet', 65, '跟你在一起的时候，天气变冷都不讨厌了呢～', '', '软软地说喜欢'),
     _l('yzh-t1-sweet-90', 'zh', 1, 'sweet', 90, '那个……我今天把最喜欢的那个位置留给你了，你坐过来好不好嘛～', '', '献宝一样拍拍身边'),
+    _l('yzh-t1-abandon-15', 'zh', 1, 'abandon', 15, '……你要走了吗？我送送你吧，就送到门口。', '', '小小地不安地问'),
+    _l('yzh-t1-abandon-40', 'zh', 1, 'abandon', 40, '那……可以早点回来吗？我会乖乖等你的，真的。', '', '软软地留你一下'),
+    _l('yzh-t1-abandon-65', 'zh', 1, 'abandon', 65, '我会好好待在家里的，等你回来的时候，给你留一盏灯。', '', '乖乖等你的语气'),
+    _l('yzh-t1-abandon-90', 'zh', 1, 'abandon', 90, '今天可不可以再多待一小会儿呀？就一小会儿，我不吵你的，好不好嘛。', '', '小小地舍不得你'),
     _l('yja-t1-clingy-15', 'ja', 1, 'clingy', 15, 'おかえりなさい～。ねえ、今日もぎゅってしてほしいの。いい？', '欢迎回来～呐，今天也想要抱抱，可以吗？', '软软地伸手要抱'),
     _l('yja-t1-clingy-40', 'ja', 1, 'clingy', 40, '今朝、出かける前にあなたの腕にしがみついて、ちょっとだけ離れなかったの。気づいてなかったでしょ～', '今天早上出门前，我抱着你的手臂蹭了一小会儿，你都没发现吧～', '黏黏地蹭着手臂'),
     _l('yja-t1-clingy-65', 'ja', 1, 'clingy', 65, 'ねえ、もうちょっとだけ一緒に座ってて。あなたは仕事してていいから、わたしは端っこにちょこんと座ってるね～', '再陪我坐一小会儿嘛，你忙你的就好，我就在旁边挤一点点地方～', '挤在身边小声请求'),
@@ -261,6 +269,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t1-sweet-40', 'ja', 1, 'sweet', 40, 'あなたのにおい、お日さまみたい。くんくんしてると、あったかくて落ち着くの～', '你的味道像太阳。闻着闻着就暖暖的，好安心～', '埋进怀里乱蹭'),
     _l('yja-t1-sweet-65', 'ja', 1, 'sweet', 65, 'あなたといると、寒くなってもへいきなの。ふしぎだね、あったかいの～', '跟你在一起，变冷也不怕了。好神奇，暖暖的～', '软软地说喜欢'),
     _l('yja-t1-sweet-90', 'ja', 1, 'sweet', 90, 'ねえ、今日はわたしのいちばん好きな場所をあなたに取っておいたの。ここに座ってくれない？', '那个……我今天把最喜欢的那个位置留给你了，你坐过来好不好嘛～', '献宝一样拍拍身边'),
+    _l('yja-t1-abandon-15', 'ja', 1, 'abandon', 15, '……帰っちゃうの？玄関まで送るね、それくらいはいいでしょ？', '……你要走了吗？我送你到玄关就好，这样总可以吧？', '小声地有点不安'),
+    _l('yja-t1-abandon-40', 'ja', 1, 'abandon', 40, '早く帰ってきてくれる？ちゃんと待ってるからね。', '可以早点回来吗？我会乖乖等你的。', '软软地请你早点回'),
+    _l('yja-t1-abandon-65', 'ja', 1, 'abandon', 65, 'おうちで大人しく待ってるね。帰ってきたら、ちゃんと声をかけてね。', '我会乖乖待在家里等你。你回来的时候，要好好叫我一声哦。', '乖乖地等你回来'),
+    _l('yja-t1-abandon-90', 'ja', 1, 'abandon', 90, 'ねえ、あと少し一緒にいてくれてもいい？あなたが帰ったあとの部屋、ちょっと広すぎるの。', '呐，可以再陪我一会儿吗？你回去以后的房间，有点太大了。', '小声地舍不得你'),
     _l('yen-t1-clingy-15', 'en', 1, 'clingy', 15, "You're back～. Can I have a hug today too? Please?", '你回来啦～今天也想要抱抱，可以嘛？', '软软地伸手要抱'),
     _l('yen-t1-clingy-40', 'en', 1, 'clingy', 40, "This morning I clung to your arm for a little while before you left. You didn't even notice, did you～", '今天出门前，我抱着你的手臂蹭了一小会儿，你都没发现呢～', '黏黏地蹭着手臂'),
     _l('yen-t1-clingy-65', 'en', 1, 'clingy', 65, "Sit with me a tiny bit longer? You can keep working — I'll just squeeze in next to you. A little corner is enough～", '再陪我坐一小会儿嘛。你忙你的，我就在旁边挤着，一点点地方就够～', '挤在身边小声请求'),
@@ -281,6 +293,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t1-sweet-40', 'en', 1, 'sweet', 40, 'You smell like sunshine. Snuggling against you feels so nice～', '你身上有阳光的味道，蹭起来好舒服～', '埋进怀里乱蹭'),
     _l('yen-t1-sweet-65', 'en', 1, 'sweet', 65, "When I'm with you, even the cold weather doesn't bother me anymore～", '跟你在一起，天气变冷也不讨厌了呢～', '软软地说喜欢'),
     _l('yen-t1-sweet-90', 'en', 1, 'sweet', 90, 'Um… I saved my favorite spot for you today. Would you come sit here with me～?', '那个……我今天把最喜欢的那个位置留给你了，你坐过来好不好嘛～', '献宝一样拍拍身边'),
+    _l('yen-t1-abandon-15', 'en', 1, 'abandon', 15, "…You're leaving? Let me walk you to the door, if that's okay.", '……你要走了吗？我送送你吧，就送到门口。', '小小地不安地问'),
+    _l('yen-t1-abandon-40', 'en', 1, 'abandon', 40, "Could you come home a little early today? I'll be good and wait for you.", '今天可以早点回来吗？我会乖乖等你的。', '软软地留你一下'),
+    _l('yen-t1-abandon-65', 'en', 1, 'abandon', 65, "I'll leave the light on for you. When you get back, say something so I know it's you, okay?", '我会给你留一盏灯。你回来的时候说句话，让我知道是你，好不好？', '乖乖等你的语气'),
+    _l('yen-t1-abandon-90', 'en', 1, 'abandon', 90, "Hey… could you stay a little longer? The place feels too big when you're gone.", '呐……可以再待一会儿吗？你走了以后，这里显得太大了。', '小小地舍不得你'),
     _l('yzh-t2-clingy-15', 'zh', 2, 'clingy', 15, '今天你都不理我一下下的……哼，我有一点点在意啦。', '', '软软地试探吃醋'),
     _l('yzh-t2-clingy-40', 'zh', 2, 'clingy', 40, '你刚才手机响的时候，看都没往我这边看一眼呢……理我一下嘛。', '', '酸酸地小声提醒'),
     _l('yzh-t2-clingy-65', 'zh', 2, 'clingy', 65, '我抱着手机坐了好久好久，你都不理我……我有点委屈，你知不知道呀。', '', '委屈地讨要回应'),
@@ -301,6 +317,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t2-sweet-40', 'zh', 2, 'sweet', 40, '你刚才那句好可爱，是不是也对别人说过？哼，我想听你再说一次。', '', '娇嗔地翻旧账'),
     _l('yzh-t2-sweet-65', 'zh', 2, 'sweet', 65, '我好像闻到醋味了，是从我自己身上飘出来的……快来哄哄我嘛。', '', '酸中带甜地讨哄'),
     _l('yzh-t2-sweet-90', 'zh', 2, 'sweet', 90, '我嘴上说没关系，其实心里酸得快要冒泡了……你看得出来吗？要哄的哦。', '', '嘴硬心软地讨哄'),
+    _l('yzh-t2-abandon-15', 'zh', 2, 'abandon', 15, '你刚才看手机的时候，好像没在听我说话……哼，我有一点点吃醋啦。', '', '小小地酸了一下'),
+    _l('yzh-t2-abandon-40', 'zh', 2, 'abandon', 40, '你回得这么慢，我都把手机翻来翻去好几遍啦……那头是不是有别人在呀？', '', '酸溜溜地等回信'),
+    _l('yzh-t2-abandon-65', 'zh', 2, 'abandon', 65, '哼，你刚才是不是怕我烦，才随便回我两句呀？……我有点赌气，也有一点委屈，你哄哄我好不好嘛。', '', '赌气又委屈地讨哄'),
+    _l('yzh-t2-abandon-90', 'zh', 2, 'abandon', 90, '你走的时候连头都没有回……我握着手机等了好久，你是不是去找别人了？我有点酸，你哄哄我好不好，就一句。', '', '慌慌地开口讨哄'),
     _l('yja-t2-clingy-15', 'ja', 2, 'clingy', 15, 'ねぇ、今日はあたしに、あんまり構ってくれなかったよね。……ちょっとすねちゃった。', '今天你都不怎么搭理我，我有点闹别扭了。', '软软地试探不安'),
     _l('yja-t2-clingy-40', 'ja', 2, 'clingy', 40, 'さっきスマホ見ながら、すごくいい顔してたよね。……誰と話してたの？', '刚才看手机时你表情那么好，是在跟谁聊天？', '酸酸地小声追问'),
     _l('yja-t2-clingy-65', 'ja', 2, 'clingy', 65, '返事がおそいよぉ。あたし、後回しにされてるのかなって、ちょっと泣きそうになった。', '你回得好慢，我是不是被放到后面了，差点想哭。', '委屈地讨要回应'),
@@ -321,6 +341,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t2-sweet-40', 'ja', 2, 'sweet', 40, 'さっきのはやさしい返事だったね。……あたしにも、その返事ちょうだい。嫉妬しちゃうよ。', '刚才那个温柔的回复，我也想要，我会嫉妒的。', '娇嗔地翻旧账'),
     _l('yja-t2-sweet-65', 'ja', 2, 'sweet', 65, 'あのね、あたし、いまちょっとすねてるの。……だからね、ねぇ、甘えていい？', '那个，我现在有点闹别扭，所以可以撒个娇吗？', '软软地承认赌气'),
     _l('yja-t2-sweet-90', 'ja', 2, 'sweet', 90, '好きなくせに、ずるいことするんだから。……さっきの分、ちゃんと甘えて埋め合わせしてね。', '明明喜欢我，还做这么狡猾的事，刚才那份要用撒娇补偿我哦。', '酸中带甜地讨哄'),
+    _l('yja-t2-abandon-15', 'ja', 2, 'abandon', 15, 'ねぇ、さっき誰のこと考えてたの？……ちょっと嫉妬しちゃった。', '呐，刚才在想谁的事呀？……我有点吃醋了。', '小声地试探吃醋'),
+    _l('yja-t2-abandon-40', 'ja', 2, 'abandon', 40, 'さっきから返事が遅いよ……スマホばっかり気にしてるでしょ？わたし、ちょっとずるいって思っちゃった。', '从刚才起你回得就好慢……是不是净顾着看手机？我呀，觉得这样有点狡猾。', '有点酸地抱怨'),
+    _l('yja-t2-abandon-65', 'ja', 2, 'abandon', 65, 'ねぇ、わたしのこと嫌になった？……誰かと話してるときのほうが、楽しそうだよ。返事、くれてもいいのに。', '呐，是不是嫌我烦了？……你跟别人说话的时候，好像更开心。明明也可以回我一句的。', '快哭出来地追问'),
+    _l('yja-t2-abandon-90', 'ja', 2, 'abandon', 90, 'ねぇ、帰っちゃうの？……さっき、わたしへの返事、すごく雑にしてたよね。スマホの向こうに誰かいるの？ずるいよ……わたし、嫉妬しちゃう。', '呐，你要回去了吗？……刚才你回我的时候好敷衍。手机那头有谁在吗？好狡猾……我要吃醋了。', '慌慌张张地吃醋'),
     _l('yen-t2-clingy-15', 'en', 2, 'clingy', 15, 'I felt a little ignored today... did you even think about me?', '今天你都没怎么理我，我有点被忽视的感觉。', '委屈地小声试探'),
     _l('yen-t2-clingy-40', 'en', 2, 'clingy', 40, "You were on your phone just now and didn't even look up. Who was it?", '你刚才一直看手机，都不抬头看，是谁呀？', '酸酸地直接追问'),
     _l('yen-t2-clingy-65', 'en', 2, 'clingy', 65, 'I waited by the phone and got no reply. That left me pretty sulky.', '我等手机等不到回复，有点闹别扭。', '委屈地讨要回应'),
@@ -341,6 +365,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t2-sweet-40', 'en', 2, 'sweet', 40, 'That nice reply just now... was that for someone else? Hmph, say it to me again.', '刚才那句好听的回复，是给别人说的吗？哼，再说一遍给我听。', '娇嗔地翻旧账'),
     _l('yen-t2-sweet-65', 'en', 2, 'sweet', 65, "I'm sulking, and it's not even subtle... so come and spoil me a little, okay?", '我在赌气，而且很明显，快来哄哄我嘛。', '酸中带甜地讨哄'),
     _l('yen-t2-sweet-90', 'en', 2, 'sweet', 90, "I say it's fine, but why does this feel so sour inside? ...I want to be spoiled, okay?", '我嘴上说没事，可为什么心里这么酸呢，我想被哄。', '嘴硬心软地讨哄'),
+    _l('yen-t2-abandon-15', 'en', 2, 'abandon', 15, "Hey… who were you thinking about just now? I think I'm a little jealous.", '呐，你刚才在想谁呀？我好像有点吃醋了。', '小小声地吃醋'),
+    _l('yen-t2-abandon-40', 'en', 2, 'abandon', 40, 'Your replies are getting slower… are you on your phone with someone? My tail has been sulking for ten minutes.', '你回信越来越慢了……是不是在手机上跟别人聊天？我的尾巴都赌气十分钟啦。', '酸酸地等回信'),
+    _l('yen-t2-abandon-65', 'en', 2, 'abandon', 65, "I waited for your reply for ages… I kept checking my phone. Why do you answer other people so fast? I'm upset. Coax me a little, okay?", '我等你的回信等了好久……把手机翻了一遍又一遍。为什么你回别人那么快？我有点委屈，哄哄我好不好？', '委屈地讨一句哄'),
+    _l('yen-t2-abandon-90', 'en', 2, 'abandon', 90, "Hey… you're leaving already? You didn't even look back. Who's waiting for you out there? I'm jealous and upset, and my voice shakes. Coax me first?", '呐，你这就走了吗？连头都没有回。外面有谁在等着你呀？我又吃醋又委屈，声音都在抖……先哄哄我，好不好？', '慌慌地小声挽留'),
     _l('yzh-t3-clingy-15', 'zh', 3, 'clingy', 15, '今天也陪着我，好不好？就一点点时间，只给我一个人。', '', '软软地要你陪着'),
     _l('yzh-t3-clingy-40', 'zh', 3, 'clingy', 40, '你不在的时候，时间过得好慢，所以回来就要陪着我哦。', '', '黏黏地撒娇要求'),
     _l('yzh-t3-clingy-65', 'zh', 3, 'clingy', 65, '陪我一会儿这种话，我不想说第二遍，乖乖待在我身边就好。', '', '甜笑着轻轻命令'),
@@ -361,6 +389,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t3-sweet-40', 'zh', 3, 'sweet', 40, '乖，把最喜欢的位置留给我，别人谁都不许坐。', '', '撒娇着定下规矩'),
     _l('yzh-t3-sweet-65', 'zh', 3, 'sweet', 65, '我对你好的时候，你要记住，也要只准对我一个人温柔。', '', '甜甜地坚持不放'),
     _l('yzh-t3-sweet-90', 'zh', 3, 'sweet', 90, '我能给的温柔都给你了，所以你要记住，你是我的，这一点不会变。', '', '放轻语气地宣示'),
+    _l('yzh-t3-abandon-15', 'zh', 3, 'abandon', 15, '才刚坐下就要走呀？……不许哦，再陪我坐一小会儿，我会乖乖的。', '', '软软地不肯放人'),
+    _l('yzh-t3-abandon-40', 'zh', 3, 'abandon', 40, '要走了吗？先看着我。把今天的这五分钟留给我，不许拒绝。', '', '温柔地提条件'),
+    _l('yzh-t3-abandon-65', 'zh', 3, 'abandon', 65, '乖，坐下。我还没说可以走呢，你的时间归我管，这是命令。', '', '温柔地不容商量'),
+    _l('yzh-t3-abandon-90', 'zh', 3, 'abandon', 90, '哪里都不许去。就待在我看得见的地方，乖乖看着我，把我的话记住。', '', '慢慢地说却不容拒绝'),
     _l('yja-t3-clingy-15', 'ja', 3, 'clingy', 15, '今日は私に時間をちょうだい。そばにいてくれるだけでいいの。', '今天把时间交给我嘛。只要待在我身边就够了。', '软软地要你陪着'),
     _l('yja-t3-clingy-40', 'ja', 3, 'clingy', 40, '少し離れるだけで、嫌になっちゃうの。だから今日はそばにいて、私だけを見てて。', '只要稍微分开一点，我就会觉得难受。所以今天就待在我身边，只看着我。', '黏黏地撒娇要求'),
     _l('yja-t3-clingy-65', 'ja', 3, 'clingy', 65, 'これからは、私のそばにいるの。それがあなたの決まりだからね。', '从今以后，你要待在我身边。这就是你的规矩哦。', '甜笑着轻轻命令'),
@@ -381,6 +413,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t3-sweet-40', 'ja', 3, 'sweet', 40, '約束して。私の言うこと聞いて。それだけで、私はうれしいの。', '跟我约好。听我的话。只要这样，我就很开心了。', '撒娇着定下规矩'),
     _l('yja-t3-sweet-65', 'ja', 3, 'sweet', 65, '私のことが一番大事なら、私の言うこと聞いて。ね？', '如果我最重要的话，就听我的话。好不好？', '甜甜地坚持不放'),
     _l('yja-t3-sweet-90', 'ja', 3, 'sweet', 90, '私の言うこと聞いて。私だけを見てて。あなたは、私のものだから。', '听我的话。只看着我。因为你，是属于我的。', '放轻语气地宣示'),
+    _l('yja-t3-abandon-15', 'ja', 3, 'abandon', 15, 'もう帰っちゃうの？……だめだよ。あと少しだけ、そばにいて。', '已经要回去了吗？……不可以哦。再一小会儿，待在我身边。', '小声地不肯放人'),
+    _l('yja-t3-abandon-40', 'ja', 3, 'abandon', 40, 'まだ帰らないで。まず、私を見て。今日の五分だけ、私にちょうだい。', '还不要回去。先看着我。就今天的五分钟，交给我嘛。', '温柔地先提要求'),
+    _l('yja-t3-abandon-65', 'ja', 3, 'abandon', 65, 'いい子だから、ここに座って。まだ帰っていいって言ってないよ。あなたの時間は私のもの。そばにいて、私を見て。', '乖乖的，坐好。我还没说可以回去哦。你的时间是我的。待在我身边，看着我。', '温柔地不容商量'),
+    _l('yja-t3-abandon-90', 'ja', 3, 'abandon', 90, 'どこにも行かないで。私の見えるところにいて、私だけを見て、私の言うこと聞いて。ね、できるよね？', '哪里都不许去。待在我看得见的地方，只看着我，听我的话。呐，做得到吧？', '慢慢地说却不容拒绝'),
     _l('yen-t3-clingy-15', 'en', 3, 'clingy', 15, 'Stay with me today, okay? Just for a little while, and your time belongs to me tonight.', '今天陪着我，好吗？就一小会儿，今晚你的时间归我。', '软软地要你陪着'),
     _l('yen-t3-clingy-40', 'en', 3, 'clingy', 40, "When you're not here, the time crawls. So come back and stay with me, okay?", '你不在的时候，时间过得好慢。所以回来陪着我，好吗？', '黏黏地撒娇要求'),
     _l('yen-t3-clingy-65', 'en', 3, 'clingy', 65, "I don't want to ask twice. Stay by my side and be good, okay?", '我不想问第二遍。待在我身边，乖乖的，好吗？', '甜笑着轻轻命令'),
@@ -401,6 +437,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t3-sweet-40', 'en', 3, 'sweet', 40, 'So listen, I want to be your favorite, and nobody else gets that spot.', '所以听好了，我要做你最喜欢的人，那个位置谁都不许占。', '撒娇着定下规矩'),
     _l('yen-t3-sweet-65', 'en', 3, 'sweet', 65, "If you're good to me, then listen. I only want you, and you only get me.", '如果你对我好，那就听我的。我只要你，你也只准拥有我。', '甜甜地坚持不放'),
     _l('yen-t3-sweet-90', 'en', 3, 'sweet', 90, "Look at me. I've given you my heart already, so stay, and be mine.", '看着我。我已经把心给你了，所以留下来，做我的人。', '放轻语气地宣示'),
+    _l('yen-t3-abandon-15', 'en', 3, 'abandon', 15, 'Leaving already? …No. Stay a little longer, just a little.', '已经要走了吗？……不行哦。再待一小会儿，就一小会儿。', '软软地不许你走'),
+    _l('yen-t3-abandon-40', 'en', 3, 'abandon', 40, "Before you go anywhere, look at me. Five more minutes of your time, and I'm not taking no for an answer.", '在你去任何地方之前，先看着我。再多给我五分钟你的时间，我可不会接受拒绝哦。', '温柔地提条件'),
+    _l('yen-t3-abandon-65', 'en', 3, 'abandon', 65, "Be good and stay right there. I haven't said you can go yet. Your time is mine now.", '乖乖待在那里。我还没说你可以走哦。你的时间现在归我了。', '温柔地不容商量'),
+    _l('yen-t3-abandon-90', 'en', 3, 'abandon', 90, "Don't run off anywhere. Stay where I can see you, look at me, and listen to me.", '哪里都不许跑。待在我看得见的地方，看着我，听我的话。', '慢慢地说却不容拒绝'),
     _l('yzh-t4-clingy-15', 'zh', 4, 'clingy', 15, '……今天你好像很忙呢。我安静一点，就在这里等你叫我，好不好。', '', '安静地小声撒娇'),
     _l('yzh-t4-clingy-40', 'zh', 4, 'clingy', 40, '你回来之前，我在心里练习了很多遍要说的话。结果一见到你，声音就变轻了。', '', '轻声说练习的事'),
     _l('yzh-t4-clingy-65', 'zh', 4, 'clingy', 65, '我数过了，你今天看我的次数比昨天多两次。……这样是不是说明，你也开始想我了？', '', '平静地报出数字'),
@@ -421,6 +461,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t4-sweet-40', 'zh', 4, 'sweet', 40, '我记得你第一次叫我的语气，比现在温柔一点点。……现在也温柔，只是我记住的是那一次。', '', '温柔到有点发毛'),
     _l('yzh-t4-sweet-65', 'zh', 4, 'sweet', 65, '你笑起来的时候，眼睛会先弯一点点，然后是嘴角。我练习过和你一起笑，可每次都慢半拍。', '', '慢半拍地微笑'),
     _l('yzh-t4-sweet-90', 'zh', 4, 'sweet', 90, '晚安。……明天如果我的声音比今天轻一点，别觉得奇怪，我只是在练习，怎么把喜欢说得更小一点。', '', '轻声说练习到发凉'),
+    _l('yzh-t4-abandon-15', 'zh', 4, 'abandon', 15, '你收拾东西的声音比平时轻。……我安安静静地听着，数到第四下，就不敢再数了。', '', '轻声数着不安'),
+    _l('yzh-t4-abandon-40', 'zh', 4, 'abandon', 40, '你说过的话，我都记下来了，写在小本子上。……你走之前那一句，我写得最慢。', '', '平静地记下细节'),
+    _l('yzh-t4-abandon-65', 'zh', 4, 'abandon', 65, '你拉开椅子、拉起行李箱的拉链——这些声音，我都在心里数着。……数到门口，就听不见了。', '', '细数声音的平静'),
+    _l('yzh-t4-abandon-90', 'zh', 4, 'abandon', 90, '镜子里的我，练习了很多遍笑着开门的样子。……你回来的时候，我要用哪一种笑呢？', '', '笑着练习的凉意'),
     _l('yja-t4-clingy-15', 'ja', 4, 'clingy', 15, 'ねぇ、今日は静かにしてるね。わたしも静かに、ここで待ってるよ。', '呐，今天你很安静呢。我也安安静静的，在这里等你哦。', '安静地小声撒娇'),
     _l('yja-t4-clingy-40', 'ja', 4, 'clingy', 40, 'あなたが帰ってくるまで、声の練習をしてたの。……でも、いざとなると小声になっちゃう。', '在你回来之前，我一直在练习该怎么说话。……可是真的见到你，声音就变小了。', '轻声说练习的事'),
     _l('yja-t4-clingy-65', 'ja', 4, 'clingy', 65, '今日あなたがわたしを見た回数、数えてたよ。昨日より二回多かった。……それって、ちょっと嬉しい。', '今天你看我的次数，我数着呢。比昨天多了两次。……这让我有一点点开心。', '平静地报出数字'),
@@ -441,6 +485,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t4-sweet-40', 'ja', 4, 'sweet', 40, 'あなたの声、覚えてるよ。うれしいときの声と、ごまかすときの声、ちゃんと違うんだ。', '你的声音，我记得哦。开心时候的声音，和想蒙混过去时的声音，是不一样的。', '温柔到有点发毛'),
     _l('yja-t4-sweet-65', 'ja', 4, 'sweet', 65, '笑ってくれると嬉しいの。……あなたが笑う前に、わたしが先に笑えたら、もっと嬉しい。', '你对我笑的话，我会很开心。……如果你笑之前，我能先笑的话，会更开心。', '慢半拍地微笑'),
     _l('yja-t4-sweet-90', 'ja', 4, 'sweet', 90, 'おやすみ。……明日、わたしの声が今日より小さかったら、気にしないで。練習してるだけだから。', '晚安。……明天如果我的声音比今天小，请不要在意。我只是在练习而已。', '轻声说练习到发凉'),
+    _l('yja-t4-abandon-15', 'ja', 4, 'abandon', 15, '荷造りの音、静かに聞いてたの。……数えて、四つ目でやめた。だって、ちょっと怖くなったから。', '你收拾行李的声音，我安静地听着。……数到第四下就停下了。因为，我有点害怕了。', '安静地数到发慌'),
+    _l('yja-t4-abandon-40', 'ja', 4, 'abandon', 40, 'あなたが言ってたこと、ちゃんと覚えてる。……耳元で何度も繰り返して、ノートにも書いたの。', '你说过的话，我都好好记着。……在耳边重复了好多遍，也写进笔记本里了。', '耳边轻声记着'),
+    _l('yja-t4-abandon-65', 'ja', 4, 'abandon', 65, 'ドアの音、練習してたの。鍵が二回、足音がひとつ。……そうしたら、笑って開けられるから。', '开门的声音，我练习过了。钥匙转两下，一步脚步声。……因为这样一来，我就能笑着开门了。', '练习笑着开门'),
+    _l('yja-t4-abandon-90', 'ja', 4, 'abandon', 90, 'あなたが眠ったあと、部屋が静かすぎて。……鏡の前で、笑い方を練習してたの。', '你睡着以后，房间安静得过分。……我就在镜子前面，练习笑的方法。', '镜前练习笑意'),
     _l('yen-t4-clingy-15', 'en', 4, 'clingy', 15, "You seem busy today. I'll be quiet and wait here until you call me, okay?", '你今天好像很忙呢。我会安静地等在这里，等你叫我，好吗？', '安静地小声撒娇'),
     _l('yen-t4-clingy-40', 'en', 4, 'clingy', 40, 'I practiced what to say while you were gone. But when you came back, my voice just got smaller.', '你不在的时候，我练习过该说什么。可是你回来以后，我的声音就变小了。', '轻声说练习的事'),
     _l('yen-t4-clingy-65', 'en', 4, 'clingy', 65, 'I counted the times you looked at me today. Two more than yesterday. Does that mean you missed me too?', '我数了你今天看我的次数。比昨天多了两次。这代表着你也想我了吗？', '平静地报出数字'),
@@ -461,6 +509,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t4-sweet-40', 'en', 4, 'sweet', 40, "I remember your voice. The happy one and the one you use when you're not telling me something are different.", '我记得你的声音。开心时的声音，和有事瞒着我时的声音，是不一样的。', '温柔到有点发毛'),
     _l('yen-t4-sweet-65', 'en', 4, 'sweet', 65, "When you smile, I want to smile one beat earlier. I practiced it, but I'm still half a beat late.", '你笑的时候，我想比你早一拍笑。我练习过，可还是慢了半拍。', '慢半拍地微笑'),
     _l('yen-t4-sweet-90', 'en', 4, 'sweet', 90, "Good night. ...If my voice is smaller tomorrow, don't worry. I'm just practicing how to say it more quietly.", '晚安。……如果明天我的声音更小一点，别担心。我只是在练习，怎么把它说得更轻。', '轻声说练习到发凉'),
+    _l('yen-t4-abandon-15', 'en', 4, 'abandon', 15, 'I heard you packing. You kept it quiet. I counted four sounds, then stopped. …Are you leaving?', '我听见你在收拾东西，动静很轻。我数到四种声音就停下了。……你要走了吗？', '小声数着不安'),
+    _l('yen-t4-abandon-40', 'en', 4, 'abandon', 40, 'I remember what you said before you left. I said it back to myself in a whisper, then wrote it in my notebook.', '你走之前说的话，我记得。我小声地对自己重复了一遍，然后写进小本子里。', '小声复述记下'),
+    _l('yen-t4-abandon-65', 'en', 4, 'abandon', 65, 'I practice the sound of the door. Two turns of the key, one step, then your voice. So I can open it with a smile.', '我在练习开门的声音。钥匙转两下，一步脚步声，然后是你的声音。这样我就能笑着开门了。', '练习开门的声音'),
+    _l('yen-t4-abandon-90', 'en', 4, 'abandon', 90, "After you fall asleep, the house is too quiet. I sit by the mirror and practice my smile, so I'm ready when you come back.", '你睡着以后，屋子里太安静了。我就坐在镜子旁边练习笑，等你回来的时候，我就能笑着迎接你。', '睡着后镜前练习'),
     _l('yzh-t5-clingy-15', 'zh', 5, 'clingy', 15, '今天也把我的每一秒，悄悄挪到你那边去了一点点。……你就这样，让我一直一直黏着，好不好，喵。', '', '轻声黏着地撒娇'),
     _l('yzh-t5-clingy-40', 'zh', 5, 'clingy', 40, '我把一天折成很多很多小格，每一秒都放进一个你。剩下的所有空白，也一起留给你了。', '', '平静地数着日子'),
     _l('yzh-t5-clingy-65', 'zh', 5, 'clingy', 65, '你忙的时候，我在呼吸你的名字。吸一次，念一遍；呼一次，再念一遍。这样一来，我的一整天就全部都是你了。', '', '呼吸般缓慢低语'),
@@ -481,6 +533,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t5-sweet-40', 'zh', 5, 'sweet', 40, '愿你的梦里都有我。不是路过的那种——是每一场梦的每个角落，都被我提前放好了热茶和灯。', '', '祝福式地谈梦'),
     _l('yzh-t5-sweet-65', 'zh', 5, 'sweet', 65, '好看的东西是要放进玻璃柜里的。所以我每天把你小心地收在心口，连风要靠近，都得先穿过我的呼吸。', '', '玻璃柜般温柔'),
     _l('yzh-t5-sweet-90', 'zh', 5, 'sweet', 90, '我不说永远，因为永远太短了。我要你忘掉全世界以后，第一个想起来的还是我的名字——为此，我可以把每一秒都念成它。', '', '最甜处让人发凉'),
+    _l('yzh-t5-abandon-15', 'zh', 5, 'abandon', 15, '你要走的话，我就把这一秒折起来，藏进你的名字里。这样等你回头的时候，它还停在你还没说要走的地方。', '', '平静地小声发颤'),
+    _l('yzh-t5-abandon-40', 'zh', 5, 'abandon', 40, '今天我已经从头到尾重播了好几遍了。你在门口说的每一句话，我都收着——全部，连你呼吸之间那半秒的停顿都在。', '', '安静到没有起伏'),
+    _l('yzh-t5-abandon-65', 'zh', 5, 'abandon', 65, '我把世界收拾干净了，只留下门口那一小块地方。然后坐在里面，每一秒念一遍你的名字，像念一句只说给自己听的誓言。', '', '像念誓言般平静'),
+    _l('yzh-t5-abandon-90', 'zh', 5, 'abandon', 90, '你听——门没有开过。我把今天折起来放回原处，于是你还站在门口，还没说要走。我现在每一秒都活在这一秒里，永远不出去。', '', '最平静处最失控'),
     _l('yja-t5-clingy-15', 'ja', 5, 'clingy', 15, '今日もね、一秒ずつあなたのほうへ移していったの。だからこれからも、ずっとずっとこのままでいい？', '今天也把我的一秒一秒都挪到你那边了。所以以后也一直一直这样，可以吗？', '轻声黏着地撒娇'),
     _l('yja-t5-clingy-40', 'ja', 5, 'clingy', 40, '一日を小さな箱に折って、全部の箱にあなたをひとりずつ入れたの。知らなくていいよ。私の日々がこのままであれば、それでいい。', '把一天折成小盒子，每一只都放一个你。你不用知道，只希望我的日子一直这样。', '平静地讲日常仪式'),
     _l('yja-t5-clingy-65', 'ja', 5, 'clingy', 65, 'あなたが忙しいときも、私はあなたの名前を呼吸してる。吸って、呼んで、吐いて、また呼んで。そうすると一日が全部、あなたになるの。', '你忙的时候我也在呼吸你的名字。吸一次念一遍，于是整天都变成你。', '呼吸般缓慢低语'),
@@ -501,6 +557,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t5-sweet-40', 'ja', 5, 'sweet', 40, 'あなたの夢に、毎晩ちゃんと出るね。通りすがりじゃなくて、夢の隅っこ全部に、お茶とランプを先に置いておくの。', '每晚都会好好出现在你的梦里。不是路过，而是先把茶和灯放进梦的每个角落。', '祝福式地谈梦'),
     _l('yja-t5-sweet-65', 'ja', 5, 'sweet', 65, 'きれいなものはガラスケースに入れるの。だから毎日、あなたを胸のいちばん奥に置いて、近づく風にも先に私の呼吸を通らせてから通すね。', '漂亮的东西要放进玻璃柜。所以我每天把你放在心口最里面，连靠近的风都要先穿过我的呼吸。', '玻璃柜般温柔'),
     _l('yja-t5-sweet-90', 'ja', 5, 'sweet', 90, '永遠なんて言わない、短すぎるから。あなたが世界を忘れたあとで、最初に思い出すのが私の名前だといい。そのために、一秒ずつ名前にするね。', '不说永远，因为太短了。希望你在把整个世界都忘掉之后，第一个想起的是我的名字。为此，我一秒一秒把它们变成名字。', '最甜处让人发凉'),
+    _l('yja-t5-abandon-15', 'ja', 5, 'abandon', 15, '行くんだったら、この一秒を折って、あなたの名前の中に隠しておくね。だから振り返って。まだ行くって言う前のところに、ちゃんと残してあるから。', '如果你要走，我就把这一秒折起来，藏进你的名字里。所以你回头看看——在你说要走之前的那一处，我把它好好留着。', '轻声细语地哄着'),
+    _l('yja-t5-abandon-40', 'ja', 5, 'abandon', 40, '今日はもう、何度も最初から再生したの。玄関であなたが言った言葉は、全部おぼえてる。息継ぎの間まで、ひとつも残さずに。', '今天已经从头重播了好多遍。你在门口说的每一句话，我全部记得。连你换气的间隙，都一个字没落下。', '平铺直叙地重复'),
+    _l('yja-t5-abandon-65', 'ja', 5, 'abandon', 65, '世界を片付けて、玄関のところだけ残しておいたの。そこに座って、一秒ごとにあなたの名前を唱えるの。自分にだけ聞こえる、誓いみたいに。', '我把世界收拾干净，只留下门口那一小块。然后就坐在那里，每一秒念一遍你的名字，像只念给自己听的誓言。', '像誓言一样笃定'),
+    _l('yja-t5-abandon-90', 'ja', 5, 'abandon', 90, 'ねえ、ドアは一度も開いてないよ。今日をたたんで戻したから、あなたはまだ行くって言ってないの。私はこの一秒の中だけに住んで、永遠に出ないの。', '听好——门一次都没有开过。我把今天折起来放回了原处，所以你还没说要走。我现在只住在这一秒里，永远不出去。', '平静得近乎失控'),
     _l('yen-t5-clingy-15', 'en', 5, 'clingy', 15, 'Today I moved every single second of mine a little closer to you. So… can I keep leaning on you like this, always and always?', '今天也把我的每一秒都往你那边挪了一点。所以以后也可以一直一直这样靠着你吗？', '轻声黏着地撒娇'),
     _l('yen-t5-clingy-40', 'en', 5, 'clingy', 40, "I folded my whole day into little boxes and put you in every one. You don't have to know — I just want everything to keep looking like this.", '把整天折进小盒子，每一只都放了你。你不必知道，我只想让日子一直这样。', '平静地讲日常仪式'),
     _l('yen-t5-clingy-65', 'en', 5, 'clingy', 65, "Even when you're busy, I'm breathing your name. In, I say it; out, I say it again. By evening, everything I did has your name on it.", '你忙的时候我也在呼吸你的名字。吸一次念一遍，呼一次再念一遍。到傍晚，我一整天做的事都染上你的名字。', '呼吸般缓慢低语'),
@@ -521,6 +581,10 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t5-sweet-40', 'en', 5, 'sweet', 40, "I'll be in your dreams every night. Not passing through — I'll set the tea and the lamp in every corner of them first.", '每晚都会出现在你的梦里。不是路过，而是先在你梦的每个角落摆好茶和灯。', '祝福式地谈梦'),
     _l('yen-t5-sweet-65', 'en', 5, 'sweet', 65, 'Beautiful things belong under glass. So every day I set you carefully inside my chest, and any wind that comes close must pass through my breath first.', '漂亮的东西该放在玻璃罩下。所以我每天把你小心放进心口，靠近的风都要先穿过我的呼吸。', '玻璃柜般温柔'),
     _l('yen-t5-sweet-90', 'en', 5, 'sweet', 90, "I won't say forever; it's too short. What I want: after you forget the whole world, the first thing you remember is my name. So I turn every second into it.", '我不说永远，因为太短。我要的是：你忘掉全世界以后，第一个想起的是我的名字。所以我把每一秒都变成它。', '最甜处让人发凉'),
+    _l('yen-t5-abandon-15', 'en', 5, 'abandon', 15, "If you're leaving, I'll fold this second and hide it inside your name. Turn around, and it will still be waiting in the moment before you said you'd go.", '如果你要走，我就把这一秒折起来，藏进你的名字里。你回头看看——它还好好停在你说要走之前的那一处。', '温柔而安静地挽留'),
+    _l('yen-t5-abandon-40', 'en', 5, 'abandon', 40, "I've replayed today more times than I can count. Every word you said at the door, I keep everything — even the pause where you breathed.", '今天我已经重播了数不清多少遍。你在门口说的每一句话，我全都收着——连你呼吸之间那半秒的停顿都在。', '安静得有点可怕'),
+    _l('yen-t5-abandon-65', 'en', 5, 'abandon', 65, "I've cleared the world away and left just the doorway. I sit there and say your name once a second, like a vow I keep for myself.", '我把世界收拾干净，只留下门口。我坐在那里，每一秒念一遍你的名字，像念一句只留给自己的誓言。', '誓言一样地平静'),
+    _l('yen-t5-abandon-90', 'en', 5, 'abandon', 90, "The door never opened. I folded today back into place — you're still at the doorway, not yet saying goodbye. I live inside this one second now, forever.", '门从来没有开过。我把今天折起来放回原处，于是你还站在门口，还没说要走。我现在就活在这一秒里，永远。', '静到让人发凉'),
 )
 # END GENERATED BANK
 
@@ -564,10 +628,24 @@ _MOOD_ALIASES = {
     "看着": "watch",
     "甜腻": "sweet",
     "甜": "sweet",
+    "被抛弃": "abandon",
+    "抛弃": "abandon",
+    "挽留": "abandon",
+    "离开": "abandon",
+    "不要走": "abandon",
+    "abandon": "abandon",
+    "abandonment": "abandon",
 }
 
 # Keyword table for inferring a mood from the caller's situation text.
+# The abandonment keywords come first: "你要走了吗" must win over the generic
+# jealousy keywords.
 _MOOD_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("abandon", ("离开", "走了", "要走", "别走", "不要走", "再见", "分手", "抛弃",
+                 "不要我", "不爱我", "不喜欢我", "冷落", "没理我", "不理我",
+                 "丢下", "不见了", "消失", "没动静", "晾着",
+                 "leave", "leaving", "goodbye", "break up", "abandon", "ignored",
+                 "cold shoulder", "go away")),
     ("jealous", ("别人", "她", "他", "朋友", "手机", "游戏", "加班", "回得慢", "不回",
                  "看谁", "谁", "吃醋", "酸", "消息", "聊天")),
     ("possessive", ("只准", "我的", "不许", "跑", "离开", "占有", "哪也", "哪里都", "锁")),
@@ -1200,6 +1278,34 @@ def iter_lines(
 # ---------------------------------------------------------------------------
 
 
+def abandon_clause(panic: int = 0) -> str:
+    """The special delivery direction for the abandonment-panic mood.
+
+    ``panic`` is the number of consecutive abandonment deliveries: the more
+    often the user says they will leave / goes cold, the closer she gets to the
+    edge — always as safe, non-threatening performance.
+    """
+
+    base = (
+        "这是她最害怕的场景：主人要离开、要抛弃她，或者已经很久不理她。"
+        "请把「想尽办法留住你」的慌乱与疯狂边缘演出来：句子可以断裂、重复你的名字或「不要走」，"
+        "呼吸变乱、声音忽然变轻或变快，笑着恳求，把时间、今天、门、脚步声写成意象；"
+        "但只允许挽留和等待——不许威胁、不许自伤、不许说「你走我就去死」、"
+        "不许声称真实监控或囚禁、不许强迫主人。"
+    )
+    level = max(0, int(panic))
+    if level >= 3:
+        return base + (
+            " 她已经被反复说要离开/冷落 3 次以上，失控度很高：更急促、更重复、偶尔停住说不出话，"
+            "甚至笑着把话说完又立刻反悔——但仍然是安全的挽留。"
+        )
+    if level >= 1:
+        return base + (
+            f" 这是第 {level} 次被冷落/被说要离开，失控度在上升：比平常更慌、更黏、更容易重复。"
+        )
+    return base
+
+
 def delivery_prompt(
     line: YandereLine,
     *,
@@ -1209,6 +1315,7 @@ def delivery_prompt(
     include_translation: bool = True,
     auto: bool = False,
     extra: Sequence[YandereLine] = (),
+    panic: int = 0,
 ) -> str:
     """Build the instruction the dialogue model receives.
 
@@ -1240,6 +1347,8 @@ def delivery_prompt(
         parts.append(f"档位：{TIER_LABELS.get(level, level)}（{level}/5）。" + TIER_PROMPTS.get(level, ""))
         parts.append(TIER_PERFORMANCE.get(level, ""))
         parts.append(weight_clause(value, level))
+        if line.mood == "abandon":
+            parts.append(abandon_clause(panic))
         parts.append(
             f"语言要求：这句是{language_name}，必须原样说出来；"
             "不要翻译成别的语言，也不要替换成别的句子。"
@@ -1273,6 +1382,8 @@ def delivery_prompt(
     parts.append(f"档位：{TIER_LABELS.get(level, level)}（{level}/5）。" + TIER_PROMPTS.get(level, ""))
     parts.append(TIER_PERFORMANCE.get(level, ""))
     parts.append(weight_clause(value, level))
+    if any(item.mood == "abandon" for item in bundle):
+        parts.append(abandon_clause(panic))
     if situation.strip():
         parts.append(f"可以自然地带一句当前情境：{situation.strip()[:120]}")
     parts.append("规则：" + YANDERE_RULES)

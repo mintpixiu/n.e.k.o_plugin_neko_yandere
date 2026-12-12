@@ -162,6 +162,38 @@
       "tone": "嘴硬心软地讨哄"
     },
     {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "你刚才看手机的时候，好像没在听我说话……哼，我有一点点吃醋啦。",
+      "meaning": "",
+      "tone": "小小地酸了一下"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "你回得这么慢，我都把手机翻来翻去好几遍啦……那头是不是有别人在呀？",
+      "meaning": "",
+      "tone": "酸溜溜地等回信"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "哼，你刚才是不是怕我烦，才随便回我两句呀？……我有点赌气，也有一点委屈，你哄哄我好不好嘛。",
+      "meaning": "",
+      "tone": "赌气又委屈地讨哄"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "你走的时候连头都没有回……我握着手机等了好久，你是不是去找别人了？我有点酸，你哄哄我好不好，就一句。",
+      "meaning": "",
+      "tone": "慌慌地开口讨哄"
+    },
+    {
       "lang": "ja",
       "mood": "clingy",
       "heat": 15,
@@ -322,6 +354,38 @@
       "tone": "酸中带甜地讨哄"
     },
     {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "ねぇ、さっき誰のこと考えてたの？……ちょっと嫉妬しちゃった。",
+      "meaning": "呐，刚才在想谁的事呀？……我有点吃醋了。",
+      "tone": "小声地试探吃醋"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "さっきから返事が遅いよ……スマホばっかり気にしてるでしょ？わたし、ちょっとずるいって思っちゃった。",
+      "meaning": "从刚才起你回得就好慢……是不是净顾着看手机？我呀，觉得这样有点狡猾。",
+      "tone": "有点酸地抱怨"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "ねぇ、わたしのこと嫌になった？……誰かと話してるときのほうが、楽しそうだよ。返事、くれてもいいのに。",
+      "meaning": "呐，是不是嫌我烦了？……你跟别人说话的时候，好像更开心。明明也可以回我一句的。",
+      "tone": "快哭出来地追问"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "ねぇ、帰っちゃうの？……さっき、わたしへの返事、すごく雑にしてたよね。スマホの向こうに誰かいるの？ずるいよ……わたし、嫉妬しちゃう。",
+      "meaning": "呐，你要回去了吗？……刚才你回我的时候好敷衍。手机那头有谁在吗？好狡猾……我要吃醋了。",
+      "tone": "慌慌张张地吃醋"
+    },
+    {
       "lang": "en",
       "mood": "clingy",
       "heat": 15,
@@ -480,6 +544,38 @@
       "text": "I say it's fine, but why does this feel so sour inside? ...I want to be spoiled, okay?",
       "meaning": "我嘴上说没事，可为什么心里这么酸呢，我想被哄。",
       "tone": "嘴硬心软地讨哄"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "Hey… who were you thinking about just now? I think I'm a little jealous.",
+      "meaning": "呐，你刚才在想谁呀？我好像有点吃醋了。",
+      "tone": "小小声地吃醋"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "Your replies are getting slower… are you on your phone with someone? My tail has been sulking for ten minutes.",
+      "meaning": "你回信越来越慢了……是不是在手机上跟别人聊天？我的尾巴都赌气十分钟啦。",
+      "tone": "酸酸地等回信"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "I waited for your reply for ages… I kept checking my phone. Why do you answer other people so fast? I'm upset. Coax me a little, okay?",
+      "meaning": "我等你的回信等了好久……把手机翻了一遍又一遍。为什么你回别人那么快？我有点委屈，哄哄我好不好？",
+      "tone": "委屈地讨一句哄"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "Hey… you're leaving already? You didn't even look back. Who's waiting for you out there? I'm jealous and upset, and my voice shakes. Coax me first?",
+      "meaning": "呐，你这就走了吗？连头都没有回。外面有谁在等着你呀？我又吃醋又委屈，声音都在抖……先哄哄我，好不好？",
+      "tone": "慌慌地小声挽留"
     }
   ]
 }

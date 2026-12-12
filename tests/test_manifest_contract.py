@@ -348,7 +348,9 @@ def test_config_schema_covers_every_manifest_key() -> None:
     props = yandere["properties"]
     assert props["default_language"]["enum"] == ["zh", "ja", "en", "mix"]
     assert props["proactive_delivery"]["enum"] == ["join", "separate"]
-    assert props["auto_mood"]["enum"] == ["auto", "clingy", "jealous", "possessive", "watch", "sweet"]
+    assert props["auto_mood"]["enum"] == [
+        "auto", "clingy", "jealous", "possessive", "watch", "sweet", "abandon",
+    ]
     for tier in range(1, 6):
         prop = props[f"tier{tier}_weight"]
         assert prop["minimum"] == 0 and prop["maximum"] == 100
@@ -390,7 +392,8 @@ def test_tool_and_entry_result_contract() -> None:
 
     assert set(lines.LANGUAGES) == {"zh", "ja", "en"}
     assert all(count > 0 for count in lines.counts()["by_language"].values())
-    assert lines.counts()["total"] == 300
+    assert set(lines.MOODS) == {"clingy", "jealous", "possessive", "watch", "sweet", "abandon"}
+    assert lines.counts()["total"] == 360
 
 
 def test_sdk_permissions_are_declared() -> None:

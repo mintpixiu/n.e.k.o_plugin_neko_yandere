@@ -162,6 +162,38 @@
       "tone": "轻声说练习到发凉"
     },
     {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "你收拾东西的声音比平时轻。……我安安静静地听着，数到第四下，就不敢再数了。",
+      "meaning": "",
+      "tone": "轻声数着不安"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "你说过的话，我都记下来了，写在小本子上。……你走之前那一句，我写得最慢。",
+      "meaning": "",
+      "tone": "平静地记下细节"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "你拉开椅子、拉起行李箱的拉链——这些声音，我都在心里数着。……数到门口，就听不见了。",
+      "meaning": "",
+      "tone": "细数声音的平静"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "镜子里的我，练习了很多遍笑着开门的样子。……你回来的时候，我要用哪一种笑呢？",
+      "meaning": "",
+      "tone": "笑着练习的凉意"
+    },
+    {
       "lang": "ja",
       "mood": "clingy",
       "heat": 15,
@@ -322,6 +354,38 @@
       "tone": "轻声说练习到发凉"
     },
     {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "荷造りの音、静かに聞いてたの。……数えて、四つ目でやめた。だって、ちょっと怖くなったから。",
+      "meaning": "你收拾行李的声音，我安静地听着。……数到第四下就停下了。因为，我有点害怕了。",
+      "tone": "安静地数到发慌"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "あなたが言ってたこと、ちゃんと覚えてる。……耳元で何度も繰り返して、ノートにも書いたの。",
+      "meaning": "你说过的话，我都好好记着。……在耳边重复了好多遍，也写进笔记本里了。",
+      "tone": "耳边轻声记着"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "ドアの音、練習してたの。鍵が二回、足音がひとつ。……そうしたら、笑って開けられるから。",
+      "meaning": "开门的声音，我练习过了。钥匙转两下，一步脚步声。……因为这样一来，我就能笑着开门了。",
+      "tone": "练习笑着开门"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "あなたが眠ったあと、部屋が静かすぎて。……鏡の前で、笑い方を練習してたの。",
+      "meaning": "你睡着以后，房间安静得过分。……我就在镜子前面，练习笑的方法。",
+      "tone": "镜前练习笑意"
+    },
+    {
       "lang": "en",
       "mood": "clingy",
       "heat": 15,
@@ -480,6 +544,38 @@
       "text": "Good night. ...If my voice is smaller tomorrow, don't worry. I'm just practicing how to say it more quietly.",
       "meaning": "晚安。……如果明天我的声音更小一点，别担心。我只是在练习，怎么把它说得更轻。",
       "tone": "轻声说练习到发凉"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "I heard you packing. You kept it quiet. I counted four sounds, then stopped. …Are you leaving?",
+      "meaning": "我听见你在收拾东西，动静很轻。我数到四种声音就停下了。……你要走了吗？",
+      "tone": "小声数着不安"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "I remember what you said before you left. I said it back to myself in a whisper, then wrote it in my notebook.",
+      "meaning": "你走之前说的话，我记得。我小声地对自己重复了一遍，然后写进小本子里。",
+      "tone": "小声复述记下"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "I practice the sound of the door. Two turns of the key, one step, then your voice. So I can open it with a smile.",
+      "meaning": "我在练习开门的声音。钥匙转两下，一步脚步声，然后是你的声音。这样我就能笑着开门了。",
+      "tone": "练习开门的声音"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "After you fall asleep, the house is too quiet. I sit by the mirror and practice my smile, so I'm ready when you come back.",
+      "meaning": "你睡着以后，屋子里太安静了。我就坐在镜子旁边练习笑，等你回来的时候，我就能笑着迎接你。",
+      "tone": "睡着后镜前练习"
     }
   ]
 }

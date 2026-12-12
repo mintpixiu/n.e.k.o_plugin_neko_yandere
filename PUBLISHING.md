@@ -64,9 +64,20 @@ uv run --no-project --python 3.11 --with ruff==0.12.4 ruff check .
 
 | 版本 | 说明 |
 |---|---|
+| 1.2.0 | 新增「被抛弃/挽留」情绪与失控度机制：说走/冷落触发 mood=abandon，五档不同表现（MAX 档为病态美式失控），连续触发升级提示词里的慌乱程度、正常互动清零；台词库扩到 360 句（3 语言 × 5 档位 × 6 情绪 × 4 力度点）。 |
 | `1.1.0` | 档位重做：五个档位气质差别明显（甜软 → 酸 → 命令式占有 → 低气压黑化 → 病态美 MAX）；台词库按档位签名词重写，测试强制档位隔离；提示词加入逐档表演方式（语速/停顿/气声/誓言感）；i18n 与文档同步。 |
 | `1.0.1` | 显式声明 `plugin_sdk.main_agent.messages:push` 与 `system.network:connect`（仅 loopback `127.0.0.1:48911`）；功能与 1.0.0 相同，消除市场权限扫描警告。 |
 | `1.0.0` | 初始发布：五个档位 + 每档独立 0-100 进度条；300 句中文/日语/英语台词库（5 情绪 × 4 力度点）；`neko_yandere` LLM 工具 + 13 个入口；Hosted UI 面板；定时病娇（默认关闭、跟随宿主主动搭话、最短 5 分钟、免打扰）；停一停安全刹车。 |
+
+### v1.2.0 发布资产
+
+- GitHub Release：https://github.com/mintpixiu/n.e.k.o_plugin_neko_yandere/releases/tag/v1.2.0
+- tag：1.2.0
+- 
+eko_yandere.neko-plugin：安装包，其 sha256 以 GitHub Release 资产与
+  market-evidence.json 里记录的值为准
+- 
+eko_yandere.market-release-check.txt / market-evidence.json：随 Release 一起上传
 
 ### v1.1.0 发布资产
 

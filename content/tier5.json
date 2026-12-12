@@ -162,6 +162,38 @@
       "tone": "最甜处让人发凉"
     },
     {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "你要走的话，我就把这一秒折起来，藏进你的名字里。这样等你回头的时候，它还停在你还没说要走的地方。",
+      "meaning": "",
+      "tone": "平静地小声发颤"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "今天我已经从头到尾重播了好几遍了。你在门口说的每一句话，我都收着——全部，连你呼吸之间那半秒的停顿都在。",
+      "meaning": "",
+      "tone": "安静到没有起伏"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "我把世界收拾干净了，只留下门口那一小块地方。然后坐在里面，每一秒念一遍你的名字，像念一句只说给自己听的誓言。",
+      "meaning": "",
+      "tone": "像念誓言般平静"
+    },
+    {
+      "lang": "zh",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "你听——门没有开过。我把今天折起来放回原处，于是你还站在门口，还没说要走。我现在每一秒都活在这一秒里，永远不出去。",
+      "meaning": "",
+      "tone": "最平静处最失控"
+    },
+    {
       "lang": "ja",
       "mood": "clingy",
       "heat": 15,
@@ -322,6 +354,38 @@
       "tone": "最甜处让人发凉"
     },
     {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "行くんだったら、この一秒を折って、あなたの名前の中に隠しておくね。だから振り返って。まだ行くって言う前のところに、ちゃんと残してあるから。",
+      "meaning": "如果你要走，我就把这一秒折起来，藏进你的名字里。所以你回头看看——在你说要走之前的那一处，我把它好好留着。",
+      "tone": "轻声细语地哄着"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "今日はもう、何度も最初から再生したの。玄関であなたが言った言葉は、全部おぼえてる。息継ぎの間まで、ひとつも残さずに。",
+      "meaning": "今天已经从头重播了好多遍。你在门口说的每一句话，我全部记得。连你换气的间隙，都一个字没落下。",
+      "tone": "平铺直叙地重复"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "世界を片付けて、玄関のところだけ残しておいたの。そこに座って、一秒ごとにあなたの名前を唱えるの。自分にだけ聞こえる、誓いみたいに。",
+      "meaning": "我把世界收拾干净，只留下门口那一小块。然后就坐在那里，每一秒念一遍你的名字，像只念给自己听的誓言。",
+      "tone": "像誓言一样笃定"
+    },
+    {
+      "lang": "ja",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "ねえ、ドアは一度も開いてないよ。今日をたたんで戻したから、あなたはまだ行くって言ってないの。私はこの一秒の中だけに住んで、永遠に出ないの。",
+      "meaning": "听好——门一次都没有开过。我把今天折起来放回了原处，所以你还没说要走。我现在只住在这一秒里，永远不出去。",
+      "tone": "平静得近乎失控"
+    },
+    {
       "lang": "en",
       "mood": "clingy",
       "heat": 15,
@@ -480,6 +544,38 @@
       "text": "I won't say forever; it's too short. What I want: after you forget the whole world, the first thing you remember is my name. So I turn every second into it.",
       "meaning": "我不说永远，因为太短。我要的是：你忘掉全世界以后，第一个想起的是我的名字。所以我把每一秒都变成它。",
       "tone": "最甜处让人发凉"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 15,
+      "text": "If you're leaving, I'll fold this second and hide it inside your name. Turn around, and it will still be waiting in the moment before you said you'd go.",
+      "meaning": "如果你要走，我就把这一秒折起来，藏进你的名字里。你回头看看——它还好好停在你说要走之前的那一处。",
+      "tone": "温柔而安静地挽留"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 40,
+      "text": "I've replayed today more times than I can count. Every word you said at the door, I keep everything — even the pause where you breathed.",
+      "meaning": "今天我已经重播了数不清多少遍。你在门口说的每一句话，我全都收着——连你呼吸之间那半秒的停顿都在。",
+      "tone": "安静得有点可怕"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 65,
+      "text": "I've cleared the world away and left just the doorway. I sit there and say your name once a second, like a vow I keep for myself.",
+      "meaning": "我把世界收拾干净，只留下门口。我坐在那里，每一秒念一遍你的名字，像念一句只留给自己的誓言。",
+      "tone": "誓言一样地平静"
+    },
+    {
+      "lang": "en",
+      "mood": "abandon",
+      "heat": 90,
+      "text": "The door never opened. I folded today back into place — you're still at the doorway, not yet saying goodbye. I live inside this one second now, forever.",
+      "meaning": "门从来没有开过。我把今天折起来放回原处，于是你还站在门口，还没说要走。我现在就活在这一秒里，永远。",
+      "tone": "静到让人发凉"
     }
   ]
 }

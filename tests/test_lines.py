@@ -89,7 +89,7 @@ def _manifest() -> dict:
 
 def test_vocabulary_and_tiers() -> None:
     assert lines.LANGUAGES == ("zh", "ja", "en")
-    assert lines.MOODS == ("clingy", "jealous", "possessive", "watch", "sweet")
+    assert lines.MOODS == ("clingy", "jealous", "possessive", "watch", "sweet", "abandon")
     assert lines.TIERS == (1, 2, 3, 4, 5)
     for tier in lines.TIERS:
         assert lines.TIER_LABELS[tier]
@@ -102,14 +102,14 @@ def test_vocabulary_and_tiers() -> None:
 
 def test_bank_totals() -> None:
     counts = lines.counts()
-    assert counts["total"] == 300
+    assert counts["total"] == 360
     assert counts["total"] == len(lines.LINES)
-    assert counts["by_language"] == {"zh": 100, "ja": 100, "en": 100}
-    assert counts["by_tier"] == {"1": 60, "2": 60, "3": 60, "4": 60, "5": 60}
+    assert counts["by_language"] == {"zh": 120, "ja": 120, "en": 120}
+    assert counts["by_tier"] == {"1": 72, "2": 72, "3": 72, "4": 72, "5": 72}
     assert counts["by_mood"] == {mood: 60 for mood in lines.MOODS}
     for tier in lines.TIERS:
         for lang in lines.LANGUAGES:
-            assert len([line for line in lines.LINES if line.tier == tier and line.lang == lang]) == 20
+            assert len([line for line in lines.LINES if line.tier == tier and line.lang == lang]) == 24
 
 
 def test_bank_grid_is_complete() -> None:
@@ -135,7 +135,7 @@ def test_ids_are_stable_and_unique() -> None:
         assert re.fullmatch(pattern, line.id), line.id
         assert line.id not in ids, f"duplicate id {line.id}"
         ids.add(line.id)
-    assert len(ids) == 300
+    assert len(ids) == 360
 
 
 def test_text_quality_and_safety() -> None:
@@ -373,7 +373,7 @@ def test_tiers_are_clearly_differentiated() -> None:
 
 def test_tier_one_stays_normal() -> None:
     tier_one = [line for line in lines.LINES if line.tier == 1]
-    assert len(tier_one) == 60
+    assert len(tier_one) == 72
     for line in tier_one:
         for higher in range(2, 6):
             for marker in TIER_EXCLUSIVE[higher][line.lang]:
@@ -384,7 +384,7 @@ def test_tier_five_has_morbid_beauty_lines() -> None:
     tier_five = [line for line in lines.LINES if line.tier == 5]
     # The strongest band (heat 90) must all carry the MAX-tier signature.
     top = [line for line in tier_five if line.heat == 90]
-    assert len(top) == 15
+    assert len(top) == 18
     for line in top:
         markers = TIER_SIGNATURES[5][line.lang]
         assert any(_has_marker(line, marker) for marker in markers), line.id
@@ -436,14 +436,14 @@ def test_payload_shape() -> None:
 
 def test_library_summary_filters() -> None:
     data = lines.library_summary()
-    assert data["total"] == 300
+    assert data["total"] == 360
     assert len(data["samples"]) <= 4
 
     japanese = lines.library_summary(language="ja")
-    assert japanese["filtered"] == 100
+    assert japanese["filtered"] == 120
 
     top = lines.library_summary(tier=5)
-    assert top["filtered"] == 60
+    assert top["filtered"] == 72
 
     watch = lines.library_summary(mood="watch")
     assert watch["filtered"] == 60
@@ -454,7 +454,32 @@ def test_library_summary_filters() -> None:
 
 
 def test_iter_lines() -> None:
-    assert len(list(lines.iter_lines(language="zh"))) == 100
-    assert len(list(lines.iter_lines(tier=3))) == 60
+    assert len(list(lines.iter_lines(language="zh"))) == 120
+    assert len(list(lines.iter_lines(tier=3))) == 72
     assert len(list(lines.iter_lines(mood="possessive"))) == 60
     assert len(list(lines.iter_lines(language="en", tier=2, mood="clingy"))) == 4
+
+
+def test_abandon_mood_is_fully_authored() -> None:
+    assert "abandon" in lines.MOODS
+    assert lines.MOOD_LABELS["abandon"]
+    abandon = [line for line in lines.LINES if line.mood == "abandon"]
+    assert len(abandon) == 60
+    for tier in lines.TIERS:
+        for lang in lines.LANGUAGES:
+            cell = [line for line in abandon if line.tier == tier and line.lang == lang]
+            assert sorted(line.heat for line in cell) == sorted(HEATS)
+    for line in abandon:
+        for higher in range(line.tier + 1, 6):
+            for marker in TIER_EXCLUSIVE[higher][line.lang]:
+                assert not _has_marker(line, marker), (line.id, higher, marker)
+
+
+def test_abandon_prompt_adds_panic_direction() -> None:
+    line = next(item for item in lines.LINES if item.mood == "abandon" and item.tier == 4)
+    prompt = lines.delivery_prompt(line, tier=4, weight=90, panic=0)
+    assert "被抛弃" in prompt
+    assert "挽留" in prompt
+    panicked = lines.delivery_prompt(line, tier=4, weight=90, panic=4)
+    assert "失控度很高" in panicked
+    assert "自伤" in panicked  # the boundary is spelled out explicitly

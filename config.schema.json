@@ -232,14 +232,15 @@
         "auto_mood": {
           "type": "string",
           "title": "定时模式偏好情绪",
-          "description": "auto = 按权重随机；也可固定为 clingy 黏人 / jealous 吃醋 / possessive 占有 / watch 盯梢 / sweet 甜腻。",
+          "description": "auto = 按权重随机；abandon = 被冷落时更慌乱地挽留；也可以固定其他情绪。",
           "enum": [
             "auto",
             "clingy",
             "jealous",
             "possessive",
             "watch",
-            "sweet"
+            "sweet",
+            "abandon"
           ],
           "default": "auto",
           "x-title-i18n": {
@@ -249,10 +250,10 @@
             "ko": "정기 모드 선호 감정"
           },
           "x-description-i18n": {
-            "zh-CN": "auto = 按权重随机；也可固定为 clingy 黏人 / jealous 吃醋 / possessive 占有 / watch 盯梢 / sweet 甜腻。",
-            "en": "auto picks randomly by weight; or fix it to clingy / jealous / possessive / watch / sweet.",
-            "ja": "auto は重み付きランダム。clingy 甘え / jealous 嫉妬 / possessive 独占 / watch 見張り / sweet 甘々 に固定もできます。",
-            "ko": "auto는 가중치 무작위. clingy 응석 / jealous 질투 / possessive 점유 / watch 지켜보기 / sweet 달콤함으로 고정할 수도 있습니다."
+            "zh-CN": "auto = 按权重随机；abandon = 被冷落时更慌乱地挽留；也可以固定其他情绪。",
+            "en": "auto = weighted random; abandon = panic and cling when neglected; or pin another mood.",
+            "ja": "auto は重み付きランダム。abandon は冷たくされると慌てて引き止める。他の感情も固定できます。",
+            "ko": "auto는 가중 무작위, abandon은 냉대받으면 당황하며 붙잡습니다. 다른 감정도 고정할 수 있습니다."
           }
         },
         "follow_host_proactive": {

@@ -18,7 +18,7 @@ CONTENT = ROOT / "content"
 TARGET = ROOT / "lines.py"
 
 LANGUAGES = ("zh", "ja", "en")
-MOODS = ("clingy", "jealous", "possessive", "watch", "sweet")
+MOODS = ("clingy", "jealous", "possessive", "watch", "sweet", "abandon")
 HEATS = (15, 40, 65, 90)
 TIERS = (1, 2, 3, 4, 5)
 

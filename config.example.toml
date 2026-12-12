@@ -30,7 +30,7 @@ auto_yandere = false
 # 0 = 跟随宿主主动搭话的间隔（最低 5 分钟）；5-180 = 固定间隔（分钟）
 auto_interval_minutes = 0
 auto_max_per_session = 6
-# 定时模式偏好的情绪：auto / clingy / jealous / possessive / watch / sweet
+# 定时模式偏好的情绪：auto / clingy / jealous / possessive / watch / sweet / abandon
 auto_mood = "auto"
 
 # 是否跟随 N.E.K.O 的「主动搭话」开关：开启时宿主关掉主动搭话，
