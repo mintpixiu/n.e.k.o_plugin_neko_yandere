@@ -2,8 +2,8 @@
 id = "neko_yandere"
 name = "猫娘病娇插件"
 type = "plugin"
-description = "让猫娘变成病娇：五个档位从轻度撒娇 → 中度吃醋 → 重度占有 → 极限黑化 → MAX 病娇全开，每个档位都有一条 0-100% 的进度条，可在该档位内微调轻重；台词库覆盖中文/日语/英语三种语言、黏人/吃醋/占有/盯梢/甜腻五种情绪，共 300 句。可预览、查语录库，也可以让猫娘主动说一句；定时病娇模式默认关闭，开启后跟随宿主「主动搭话」、最短 5 分钟、有次数上限和免打扰时段。所有内容都只是安全的猫娘角色扮演玩闹：没有暴力、伤害、威胁或性暗示，喊停就停。"
-short_description = "Five-tier yandere catgirl for N.E.K.O — mild to MAX, each tier with its own 0-100 intensity bar, 300 zh/ja/en lines in five moods, and opt-in proactive mode."
+description = "让猫娘变成病娇：五个档位的气质差别非常明显——轻度撒娇 → 中度吃醋 → 重度占有（温柔的命令式）→ 极限黑化（低气压、细思极恐）→ MAX 病娇全开（永远的誓言、名字与呼吸都写成你的病态美）。每个档位都有一条独立的 0-100% 进度条，可在该档位内继续加重；台词库覆盖中文/日语/英语、黏人/吃醋/占有/盯梢/甜腻五种情绪，共 300 句。可预览、查语录库，也可以让猫娘主动说一句；定时病娇模式默认关闭，开启后跟随宿主「主动搭话」、最短 5 分钟、有次数上限和免打扰时段。所有内容都只是安全的猫娘角色扮演：没有暴力、伤害、威胁或性暗示，再病态也只是表演，喊停就停。"
+short_description = "Five strongly differentiated yandere tiers — sweet to jealous to commanding to unsettling to morbidly beautiful MAX — each with its own 0-100 bar and 300 zh/ja/en lines."
 keywords = [
     "病娇", "病娇猫娘", "猫娘", "占有欲", "吃醋", "醋坛子", "黏人", "撒娇",
     "黑化", "黑化边缘", "只准看我", "想和你在一起", "角色扮演", "台词", "语录",
@@ -12,7 +12,7 @@ keywords = [
     "ヤンデレ", "yandere", "yandere_catgirl", "catgirl", "anime",
     "neko_yandere", "yandere_now",
 ]
-version = "1.0.1"
+version = "1.1.0"
 entry = "plugin.plugins.neko_yandere:NekoYanderePlugin"
 
 [plugin.author]

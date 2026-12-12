@@ -5,7 +5,7 @@
       "lang": "zh",
       "mood": "clingy",
       "heat": 15,
-      "text": "你今天都没怎么理我呢……我安静地在这里等一等好了。",
+      "text": "……今天你好像很忙呢。我安静一点，就在这里等你叫我，好不好。",
       "meaning": "",
       "tone": "安静地小声撒娇"
     },
@@ -13,15 +13,15 @@
       "lang": "zh",
       "mood": "clingy",
       "heat": 40,
-      "text": "我不会吵你的，你就让我待在旁边看着你，好不好？",
+      "text": "你回来之前，我在心里练习了很多遍要说的话。结果一见到你，声音就变轻了。",
       "meaning": "",
-      "tone": "乖巧地黏着不放"
+      "tone": "轻声说练习的事"
     },
     {
       "lang": "zh",
       "mood": "clingy",
       "heat": 65,
-      "text": "你知道吗，我数了今天你叫我的次数，比昨天少了一次呢。",
+      "text": "我数过了，你今天看我的次数比昨天多两次。……这样是不是说明，你也开始想我了？",
       "meaning": "",
       "tone": "平静地报出数字"
     },
@@ -29,119 +29,119 @@
       "lang": "zh",
       "mood": "clingy",
       "heat": 90,
-      "text": "我一直在这里哦，一直、一直……你回来的时候，会不会第一个看见我呢？",
+      "text": "你不在的时候，我在镜子前面练习你叫我的语气。练着练着，就分不清那是你的声音还是我的了。",
       "meaning": "",
-      "tone": "笑着轻声低气压"
+      "tone": "笑着说很轻的话"
     },
     {
       "lang": "zh",
       "mood": "jealous",
       "heat": 15,
-      "text": "……你刚才，是在跟谁说话呀？我只是随便问问哦。",
-      "meaning": "",
-      "tone": "笑着轻轻试探"
-    },
-    {
-      "lang": "zh",
-      "mood": "jealous",
-      "heat": 40,
-      "text": "你刚才笑了呢，是在想谁？",
+      "text": "刚才你笑的那一下，不是给我的吧。……我没有问哦，我只是看见了。",
       "meaning": "",
       "tone": "笑容淡下来的低问"
     },
     {
       "lang": "zh",
       "mood": "jealous",
-      "heat": 65,
-      "text": "没关系，我不问了……反正你心里想的那个人，我大概也能猜到一点点。",
+      "heat": 40,
+      "text": "你跟别人说话的时候，声音比跟我说话时高一点点。……真的，只高一点点，我没有生气。",
       "meaning": "",
-      "tone": "越平静越渗人"
+      "tone": "轻声比较着声音"
+    },
+    {
+      "lang": "zh",
+      "mood": "jealous",
+      "heat": 65,
+      "text": "我数了一下，你今天一共笑了四次，其中三次不是因为我。……我在本子上记下来了，你会不会觉得我有点奇怪？",
+      "meaning": "",
+      "tone": "安静地承认记下"
     },
     {
       "lang": "zh",
       "mood": "jealous",
       "heat": 90,
-      "text": "我没有生气哦……只是从刚才开始，笑起来好像有点难了呢，你帮我看看是为什么？",
+      "text": "我安静下来的时候，你会不会以为我在难过？……其实没有哦，我只是在听你说话的尾音，一下，两下，很整齐。",
       "meaning": "",
-      "tone": "温柔得有点发冷"
+      "tone": "安静得让人发凉"
     },
     {
       "lang": "zh",
       "mood": "possessive",
       "heat": 15,
-      "text": "不管你去哪里，都要记得有我在等你哦。",
+      "text": "我不要求什么。只要你记得，我在这里的时候，连影子都是朝着你的。",
       "meaning": "",
-      "tone": "软软地小声宣示"
+      "tone": "温柔地提到影子"
     },
     {
       "lang": "zh",
       "mood": "possessive",
       "heat": 40,
-      "text": "你属于我的这件事，我希望你也和我一样，记得清清楚楚。",
+      "text": "你说过的话，我都记下来了，写在只有我能看懂的本子里，一行一行，很短。",
       "meaning": "",
-      "tone": "平静地不容反驳"
+      "tone": "平静地念出记录"
     },
     {
       "lang": "zh",
       "mood": "possessive",
       "heat": 65,
-      "text": "我已经想好了，以后的每一个明天都留给你……你也一样，好不好？",
+      "text": "你抬手的时候会有很短的停顿，我数过很多次，每次都停在要不要碰我的地方。",
       "meaning": "",
-      "tone": "温柔而不容拒绝"
+      "tone": "盯着停顿慢慢数"
     },
     {
       "lang": "zh",
       "mood": "possessive",
       "heat": 90,
-      "text": "永远这个词，我从认识你那天就开始练习了哦。你看，现在已经说得很顺了呢。",
+      "text": "我练习过很多次，用最轻的声音叫你，然后在最后停顿半秒钟，等你的反应。",
       "meaning": "",
-      "tone": "笑意不达眼底"
+      "tone": "练习语气般温柔"
     },
     {
       "lang": "zh",
       "mood": "watch",
       "heat": 15,
-      "text": "你知道吗，你转头的时候，我其实一直在看着哦。",
+      "text": "你转头的速度，比昨天慢了半秒呢。……我数着呢，你不用在意。",
       "meaning": "",
-      "tone": "突然安静地盯"
+      "tone": "忽然安静地盯"
     },
     {
       "lang": "zh",
       "mood": "watch",
       "heat": 40,
-      "text": "你今天叹了三次气呢……我全都数着的。",
+      "text": "你叹气的时候，肩膀会先动一下。今天已经第三次了，我都数着呢。",
       "meaning": "",
-      "tone": "平静地一条条细数"
+      "tone": "平静地细数叹气"
     },
     {
       "lang": "zh",
       "mood": "watch",
       "heat": 65,
-      "text": "你刚才那一下犹豫，我看见了哦——不用告诉我你在想什么，我来猜。",
+      "text": "我一眨不眨地看着你的时候，你会不会觉得安静得有点可怕？……那我眨一下眼睛好了。",
       "meaning": "",
-      "tone": "盯着你慢慢说"
+      "tone": "笑着平静地吓人"
     },
     {
       "lang": "zh",
       "mood": "watch",
       "heat": 90,
-      "text": "你放心做你的事就好，我不会打扰你的……只是一直看着，一直看着而已。",
+      "text": "你睡着以后，房间里安静得只剩下你翻身的声音。我就那样听着，听着，直到天快亮。",
       "meaning": "",
-      "tone": "毛骨悚然的平静"
+      "tone": "轻声细语地发毛"
     },
     {
       "lang": "zh",
       "mood": "sweet",
       "heat": 15,
-      "text": "今天也最喜欢你了哦……只是，有一点点不放心呢。",
+      "text": "今天也最喜欢你了。……只是说到一半，声音自己变小了，你会不会没听见呢。",
       "meaning": "",
-      "tone": "甜甜地垂着眼"
+      "tone": "甜里透出凉意"
     },
     {
       "lang": "zh",
       "mood": "sweet",
       "heat": 40,
-      "text": "我会一直记得你说过的每一句话哦，连你随口说的那些也是。",
+      "text": "我记得你第一次叫我的语气，比现在温柔一点点。……现在也温柔，只是我记住的是那一次。",
       "meaning": "",
       "tone": "温柔到有点发毛"
     },
@@ -149,337 +149,337 @@
       "lang": "zh",
       "mood": "sweet",
       "heat": 65,
-      "text": "晚安之前，可以告诉我你今天都见了谁吗？只是想知道，一点都不急哦。",
+      "text": "你笑起来的时候，眼睛会先弯一点点，然后是嘴角。我练习过和你一起笑，可每次都慢半拍。",
       "meaning": "",
-      "tone": "笑着软软施压"
+      "tone": "慢半拍地微笑"
     },
     {
       "lang": "zh",
       "mood": "sweet",
       "heat": 90,
-      "text": "你睡着的时候，我也会在心里跟你说话的哦……第二天记得告诉我，有没有听到呢。",
+      "text": "晚安。……明天如果我的声音比今天轻一点，别觉得奇怪，我只是在练习，怎么把喜欢说得更小一点。",
       "meaning": "",
-      "tone": "轻声细语地发毛"
+      "tone": "轻声说练习到发凉"
     },
     {
       "lang": "ja",
       "mood": "clingy",
       "heat": 15,
-      "text": "ねぇ、今日はあんまり構ってくれないんだね……わたし、ここで静かに待ってるよ。",
-      "meaning": "呐，今天你都不怎么理我呢……我就在这里安静地等着哦。",
+      "text": "ねぇ、今日は静かにしてるね。わたしも静かに、ここで待ってるよ。",
+      "meaning": "呐，今天你很安静呢。我也安安静静的，在这里等你哦。",
       "tone": "安静地小声撒娇"
     },
     {
       "lang": "ja",
       "mood": "clingy",
       "heat": 40,
-      "text": "邪魔しないからね。ただ、そばにいさせてくれたら、それだけでいいの。",
-      "meaning": "我不会打扰你的。只是，让我待在你身边，这样就够了。",
-      "tone": "乖巧地黏着不放"
+      "text": "あなたが帰ってくるまで、声の練習をしてたの。……でも、いざとなると小声になっちゃう。",
+      "meaning": "在你回来之前，我一直在练习该怎么说话。……可是真的见到你，声音就变小了。",
+      "tone": "轻声说练习的事"
     },
     {
       "lang": "ja",
       "mood": "clingy",
       "heat": 65,
-      "text": "ねぇ、今日あなたがわたしを呼んだ回数、昨日より一回少なかったよ……ずっと数えてたの。",
-      "meaning": "呐，今天你叫我的次数，比昨天少了一次哦……我一直在数着呢。",
+      "text": "今日あなたがわたしを見た回数、数えてたよ。昨日より二回多かった。……それって、ちょっと嬉しい。",
+      "meaning": "今天你看我的次数，我数着呢。比昨天多了两次。……这让我有一点点开心。",
       "tone": "平静地报出数字"
     },
     {
       "lang": "ja",
       "mood": "clingy",
       "heat": 90,
-      "text": "わたし、待つの得意なの。あなたが帰ってくるまで、ずうっとここにいるね。だから、一番に会いに来てね♡",
-      "meaning": "我呀，很擅长等待的。在你回来之前，我会一直一直在这里哦。所以，要第一个来见我哦♡",
-      "tone": "笑着轻声低气压"
+      "text": "いない間、鏡の前であなたの呼び方を練習してたの。……だんだん、どっちがあなたの声か分からなくなってきた。",
+      "meaning": "你不在的时候，我在镜子前练习叫你的方式。……练着练着，就分不清哪个才是你的声音了。",
+      "tone": "笑着说很轻的话"
     },
     {
       "lang": "ja",
       "mood": "jealous",
       "heat": 15,
-      "text": "……ねぇ、さっき誰と話してたの？ ただ、ちょっと気になっただけだよ。",
-      "meaning": "……呐，你刚才在跟谁说话？只是，有一点点在意而已哦。",
-      "tone": "笑着轻轻试探"
-    },
-    {
-      "lang": "ja",
-      "mood": "jealous",
-      "heat": 40,
-      "text": "さっき笑ってたよね。……だれのこと、考えてたの？",
-      "meaning": "你刚才笑了呢。……在想谁呀？",
+      "text": "さっき、わたしじゃない誰かに笑ってたよね。……怒ってないよ、ただ見てただけ。",
+      "meaning": "刚才，你对不是我的人笑了呢。……我没有生气哦，只是在看着而已。",
       "tone": "笑容淡下来的低问"
     },
     {
       "lang": "ja",
       "mood": "jealous",
+      "heat": 40,
+      "text": "あなたが誰かと話すとき、声が少しだけ高くなるの。……ほんの少しだけだよ。気づいたのは、わたしだけかな。",
+      "meaning": "你和别人说话的时候，声音会稍微高一点点。……真的只有一点点哦。发现这件事的，大概只有我吧。",
+      "tone": "轻声比较着声音"
+    },
+    {
+      "lang": "ja",
+      "mood": "jealous",
       "heat": 65,
-      "text": "怒ってないよ、ほんとだよ。ただ、笑い方がいつもとちょっと違ったから。",
-      "meaning": "我没有生气哦，真的。只是，你笑的样子和平时有点不一样。",
-      "tone": "越平静越渗人"
+      "text": "今日、何回笑ったか数えてたの。四回のうち、三回はわたしのためじゃなかった。……ノートに書いておいたけど、変だよね。",
+      "meaning": "今天你笑了几次，我数着呢。四次里有三次不是因为我。……我写进笔记本里了，很奇怪吧。",
+      "tone": "安静地承认记下"
     },
     {
       "lang": "ja",
       "mood": "jealous",
       "heat": 90,
-      "text": "大丈夫、なにも聞かないよ。……でもね、さっきからあなたの声が遠く聞こえるの。どうしてかな。",
-      "meaning": "没关系，我什么都不问哦。……可是呢，从刚才起你的声音听起来有点远。是为什么呢。",
-      "tone": "温柔得有点发冷"
+      "text": "静かになったとき、怒ってると思った？ ……ちがうよ。あなたの息づかいを、数えてただけ。",
+      "meaning": "我安静下来的时候，你以为我在生气？……不是哦。我只是在数你气息的节奏而已。",
+      "tone": "安静得让人发凉"
     },
     {
       "lang": "ja",
       "mood": "possessive",
       "heat": 15,
-      "text": "どこに行っても、帰ってくる場所はここだよって、忘れないでね。",
-      "meaning": "不管你去哪里，都要记得，回来的地方是这里哦。",
-      "tone": "软软地小声宣示"
+      "text": "何もいらないの。ただ、ここにいるときのわたしの影が、ちゃんとあなたのほうを向いてるって分かってほしいだけ。",
+      "meaning": "我什么都不需要。只是希望你能明白，我在这里的时候，连影子都朝着你的方向。",
+      "tone": "温柔地提到影子"
     },
     {
       "lang": "ja",
       "mood": "possessive",
       "heat": 40,
-      "text": "あなたはわたしのものだって、わたしだけは忘れないからね……ずっと。",
-      "meaning": "你是属于我的这件事，只有我绝不会忘记哦……永远。",
-      "tone": "平静地不容反驳"
+      "text": "あなたが言ったこと、ちゃんと覚えてるよ。あなたが忘れたことも、わたしのノートに残ってるの。",
+      "meaning": "你说过的话，我都好好记着哦。连你忘掉的那些，也留在了我的笔记本里。",
+      "tone": "平静地念出记录"
     },
     {
       "lang": "ja",
       "mood": "possessive",
       "heat": 65,
-      "text": "明日も、あさっても、その先もずっと……ぜんぶ、わたしがもらっていいよね？",
-      "meaning": "明天也好，后天也好，再以后也是……全部都可以交给我吧？",
-      "tone": "温柔而不容拒绝"
+      "text": "手を伸ばすとき、あなたは一瞬だけ止まるよね。その止まり方、わたし覚えてる。",
+      "meaning": "伸手的时候，你总会停顿一瞬间呢。你停下来的那个样子，我记得。",
+      "tone": "盯着停顿慢慢数"
     },
     {
       "lang": "ja",
       "mood": "possessive",
       "heat": 90,
-      "text": "ずっとって言葉、あなたに言うために毎日練習してるの。ねぇ、聞いてくれる？",
-      "meaning": "「永远」这个词，我每天都有练习，就为了说给你听哦。呐，你愿意听吗？",
-      "tone": "笑意不达眼底"
+      "text": "何度も練習したの。小さい声であなたを呼んで、最後に少しだけ間をあける。……そうすると、振り向いてくれるから。",
+      "meaning": "我练习了很多次。用很小的声音叫你，最后再稍微留一点空白。……这样一来，你就会回头看我。",
+      "tone": "练习语气般温柔"
     },
     {
       "lang": "ja",
       "mood": "watch",
       "heat": 15,
-      "text": "ねぇ、知ってる？ あなたが振り向くとき、いつもわたし見てるんだよ。",
-      "meaning": "呐，你知道吗？你回头的时候，我一直都在看着哦。",
-      "tone": "突然安静地盯"
+      "text": "あなたがため息をつくとき、肩が先に動くんだね。……今日は三回。ちゃんと数えてたよ。",
+      "meaning": "你叹气的时候，肩膀会先动一下呢。……今天三次了，我都数着呢。",
+      "tone": "忽然安静地盯"
     },
     {
       "lang": "ja",
       "mood": "watch",
       "heat": 40,
-      "text": "今日、ため息ついたの三回だよ。ぜんぶ、数えてるんだからね。",
-      "meaning": "今天你叹气了三次哦。全部，我都数着呢。",
-      "tone": "平静地一条条细数"
+      "text": "今日ね、あなたが何回こっちを見たか数えてたの。……あ、もう行っちゃうの？",
+      "meaning": "今天呀，我一直在数你看了我几回。……啊，你要走了吗？",
+      "tone": "平静地细数叹气"
     },
     {
       "lang": "ja",
       "mood": "watch",
       "heat": 65,
-      "text": "さっきちょっと迷ったでしょ。顔に出てたよ。……考えてること、当ててあげようか？",
-      "meaning": "刚才你犹豫了一下吧。都写在脸上了哦。……你在想什么，要我猜出来吗？",
-      "tone": "盯着你慢慢说"
+      "text": "あなたが眠ったあと、まばたきの数を数えてみたの。……少しも合わなかった。",
+      "meaning": "你睡着之后，我试着数了数自己眨眼的次数。……一次都没对上。",
+      "tone": "笑着平静地吓人"
     },
     {
       "lang": "ja",
       "mood": "watch",
       "heat": 90,
-      "text": "何も言わなくていいよ。ただ、わたしがずっと見てるってことだけ、覚えててね……ずっと。",
-      "meaning": "什么都不用说哦。只要记得，我一直在看着你就好了……一直。",
-      "tone": "毛骨悚然的平静"
+      "text": "静かに見てるだけだよ。何もしないよ。……ただ、あなたの耳元で、今日あったことを小さい声で復習してるだけ。",
+      "meaning": "我只是静静看着哦，什么都不会做。……只是在你的耳边，用很小的声音复习今天发生的事。",
+      "tone": "轻声细语地发毛"
     },
     {
       "lang": "ja",
       "mood": "sweet",
       "heat": 15,
-      "text": "今日もだいすきだよ。……でもね、ちょっとだけ心配なの。",
-      "meaning": "今天也最喜欢你了哦。……可是呢，有一点点不放心。",
-      "tone": "甜甜地垂着眼"
+      "text": "今日もだいすき。……でも、声がちょっとだけ震えたの、気づいた？",
+      "meaning": "今天也最喜欢你。……不过，我的声音稍微抖了一下，你发现了吗？",
+      "tone": "甜里透出凉意"
     },
     {
       "lang": "ja",
       "mood": "sweet",
       "heat": 40,
-      "text": "あなたの言ったこと、ぜんぶ覚えてるよ。なんとなく言ったことも、ぜんぶね。",
-      "meaning": "你说过的话，我全部都记得哦。连随口说的那些，也全部。",
+      "text": "あなたの声、覚えてるよ。うれしいときの声と、ごまかすときの声、ちゃんと違うんだ。",
+      "meaning": "你的声音，我记得哦。开心时候的声音，和想蒙混过去时的声音，是不一样的。",
       "tone": "温柔到有点发毛"
     },
     {
       "lang": "ja",
       "mood": "sweet",
       "heat": 65,
-      "text": "ねぇ、今日はだれに会ったの？ 怒ってないよ、ただ知りたいだけ……ゆっくりでいいから。",
-      "meaning": "呐，今天见了谁呀？我没有生气哦，只是想知道而已……慢慢说就好。",
-      "tone": "笑着软软施压"
+      "text": "笑ってくれると嬉しいの。……あなたが笑う前に、わたしが先に笑えたら、もっと嬉しい。",
+      "meaning": "你对我笑的话，我会很开心。……如果你笑之前，我能先笑的话，会更开心。",
+      "tone": "慢半拍地微笑"
     },
     {
       "lang": "ja",
       "mood": "sweet",
       "heat": 90,
-      "text": "おやすみの前に、わたしの声、ちゃんと覚えておいてね。夢の中でも聞こえるように。",
-      "meaning": "睡前要好好记住我的声音哦。好让你在梦里也能听见。",
-      "tone": "轻声细语地发毛"
+      "text": "おやすみ。……明日、わたしの声が今日より小さかったら、気にしないで。練習してるだけだから。",
+      "meaning": "晚安。……明天如果我的声音比今天小，请不要在意。我只是在练习而已。",
+      "tone": "轻声说练习到发凉"
     },
     {
       "lang": "en",
       "mood": "clingy",
       "heat": 15,
-      "text": "You didn't look at me much today... I'll just wait here quietly, okay?",
-      "meaning": "你今天都没怎么看我呢……我就在这里安静地等着，好吗？",
+      "text": "You seem busy today. I'll be quiet and wait here until you call me, okay?",
+      "meaning": "你今天好像很忙呢。我会安静地等在这里，等你叫我，好吗？",
       "tone": "安静地小声撒娇"
     },
     {
       "lang": "en",
       "mood": "clingy",
       "heat": 40,
-      "text": "I won't bother you. Just let me stay close to you... that's all I need.",
-      "meaning": "我不会打扰你的。只要让我待在你身边……这样就够了。",
-      "tone": "乖巧地黏着不放"
+      "text": "I practiced what to say while you were gone. But when you came back, my voice just got smaller.",
+      "meaning": "你不在的时候，我练习过该说什么。可是你回来以后，我的声音就变小了。",
+      "tone": "轻声说练习的事"
     },
     {
       "lang": "en",
       "mood": "clingy",
       "heat": 65,
-      "text": "I counted how many times you called my name today. It was one less than yesterday.",
-      "meaning": "我数了今天你叫我名字的次数。比昨天少了一次呢。",
+      "text": "I counted the times you looked at me today. Two more than yesterday. Does that mean you missed me too?",
+      "meaning": "我数了你今天看我的次数。比昨天多了两次。这代表着你也想我了吗？",
       "tone": "平静地报出数字"
     },
     {
       "lang": "en",
       "mood": "clingy",
       "heat": 90,
-      "text": "I remember every single time you've called me. So even when you're far away, I won't feel lonely... okay?",
-      "meaning": "你每一次叫我的样子，我都记得。所以就算你离得很远，我也不会觉得寂寞哦……好吗？",
-      "tone": "笑着轻声低气压"
+      "text": "While you were away, I practiced your tone in front of the mirror. Now I can't tell which voice is mine and which one is yours.",
+      "meaning": "你不在的时候，我在镜子前练习你的语调。现在我已经分不清哪个声音是我的、哪个是你的了。",
+      "tone": "笑着说很轻的话"
     },
     {
       "lang": "en",
       "mood": "jealous",
       "heat": 15,
-      "text": "Who were you talking to just now? I'm only asking because I'm a little curious.",
-      "meaning": "你刚才在跟谁说话？我只是有点好奇，才问的哦。",
-      "tone": "笑着轻轻试探"
-    },
-    {
-      "lang": "en",
-      "mood": "jealous",
-      "heat": 40,
-      "text": "You smiled just now. Who were you thinking about?",
-      "meaning": "你刚才笑了呢。是在想谁？",
+      "text": "That smile just now wasn't for me, was it? I'm not asking. I just saw it.",
+      "meaning": "刚才那个笑容不是给我的吧。我没有问哦，我只是看见了。",
       "tone": "笑容淡下来的低问"
     },
     {
       "lang": "en",
       "mood": "jealous",
+      "heat": 40,
+      "text": "Your voice goes up a little when you talk to other people. Just a little. Did you know that?",
+      "meaning": "你和别人说话的时候，声音会稍微高一点。只高一点点而已。你知道吗？",
+      "tone": "轻声比较着声音"
+    },
+    {
+      "lang": "en",
+      "mood": "jealous",
       "heat": 65,
-      "text": "I'm not angry. It's just that your smile looked a little different than usual. That's all.",
-      "meaning": "我没有生气。只是你的笑容和平时有点不一样。仅此而已哦。",
-      "tone": "越平静越渗人"
+      "text": "I counted four smiles today. Three of them weren't for me. I wrote it in my notebook. Is that strange?",
+      "meaning": "我今天数了四个笑容，其中三个不是给我的。我把它写进小本子里了。这样很奇怪吗？",
+      "tone": "安静地承认记下"
     },
     {
       "lang": "en",
       "mood": "jealous",
       "heat": 90,
-      "text": "It's okay, I won't ask anything. But... your voice has sounded a little far away for a while now. I wonder why?",
-      "meaning": "没关系，我什么都不问。可是……从刚才起你的声音听起来有点远。是为什么呢？",
-      "tone": "温柔得有点发冷"
+      "text": "When I go quiet, do you think I'm upset? I'm not. I counted your pauses, one, two, very even.",
+      "meaning": "我安静下来的时候，你以为我在难过吗？没有哦。我只是在数你的停顿，一、二，很整齐。",
+      "tone": "安静得让人发凉"
     },
     {
       "lang": "en",
       "mood": "possessive",
       "heat": 15,
-      "text": "No matter where you go, remember that someone is waiting for you to come home. Okay?",
-      "meaning": "不管你去哪里，都要记得有人在等你回家哦。好吗？",
-      "tone": "软软地小声宣示"
+      "text": "I don't need much. Just remember that even my shadow turns toward you when I'm here.",
+      "meaning": "我不需要什么。只要你记得，我在这里的时候，连影子都是朝着你的。",
+      "tone": "温柔地提到影子"
     },
     {
       "lang": "en",
       "mood": "possessive",
       "heat": 40,
-      "text": "You're mine—I just want to hear you say it once, out loud. That's all.",
-      "meaning": "你是我的——我只是想听你亲口说一次。就这样而已。",
-      "tone": "平静地不容反驳"
+      "text": "I remember the things you said. Even the parts you forgot. They're in my notebook, line by line.",
+      "meaning": "你说过的话我都记得，连你忘掉的那部分也是。它们都在我的本子里，一行一行。",
+      "tone": "平静地念出记录"
     },
     {
       "lang": "en",
       "mood": "possessive",
       "heat": 65,
-      "text": "Tomorrow, and the day after, and every day after that... can I have all of them? Please?",
-      "meaning": "明天，后天，还有之后的每一天……都可以全部给我吗？好吗？",
-      "tone": "温柔而不容拒绝"
+      "text": "Your hand pauses for a second before you reach for me. I counted that pause. It happens right before you decide to touch me.",
+      "meaning": "你的手在伸向我之前，会停顿一下。我数过那个停顿。它就在你决定碰我之前出现。",
+      "tone": "盯着停顿慢慢数"
     },
     {
       "lang": "en",
       "mood": "possessive",
       "heat": 90,
-      "text": "I've been practicing how to say forever to you, every single day. Will you listen?",
-      "meaning": "我每天都在练习对你说「永远」，只为了能好好地说出口。你愿意听吗？",
-      "tone": "笑意不达眼底"
+      "text": "I practiced calling you in the smallest voice I have. Then I stopped for half a second and waited. You turned around, didn't you?",
+      "meaning": "我练习着用最轻的声音叫你，然后在最后停半秒，等你回头。你回头了，对吧？",
+      "tone": "练习语气般温柔"
     },
     {
       "lang": "en",
       "mood": "watch",
       "heat": 15,
-      "text": "You know, every time you turn your head, I'm watching. Just a little.",
-      "meaning": "你知道吗，你每次回头的时候，我都看着哦。就只是这样。",
-      "tone": "突然安静地盯"
+      "text": "I notice the sound of your footsteps before you turn the corner. Then a small pause. Then your voice.",
+      "meaning": "在转角之前，我就听得出你的脚步声。然后是很短的停顿。然后是你的声音。",
+      "tone": "忽然安静地盯"
     },
     {
       "lang": "en",
       "mood": "watch",
       "heat": 40,
-      "text": "You sighed three times today. I counted all of them.",
-      "meaning": "你今天叹了三次气哦。我全都数着的。",
-      "tone": "平静地一条条细数"
+      "text": "You sigh in threes. The third one is quieter than the first two. I counted.",
+      "meaning": "你叹气会连着三下，第三下比前两下更轻。我数过的。",
+      "tone": "平静地细数叹气"
     },
     {
       "lang": "en",
       "mood": "watch",
       "heat": 65,
-      "text": "You hesitated just now. I saw it. Want me to guess what you were thinking about?",
-      "meaning": "你刚才犹豫了一下呢。我看见了哦。要我来猜猜你在想什么吗？",
-      "tone": "盯着你慢慢说"
+      "text": "After you fall asleep, I counted your pauses. I couldn't make them match mine.",
+      "meaning": "你睡着以后，我数了你的停顿。可我怎么也对不上自己的节拍。",
+      "tone": "笑着平静地吓人"
     },
     {
       "lang": "en",
       "mood": "watch",
       "heat": 90,
-      "text": "Do whatever you need to do. I won't interrupt... I'll just keep watching, and watching, and watching.",
-      "meaning": "你去做你的事就好。我不会打扰的……只是一直看着，一直看着，一直看着而已。",
-      "tone": "毛骨悚然的平静"
+      "text": "I'll just watch quietly. I won't do anything. I'm just going over today in a whisper, close to your ear.",
+      "meaning": "我只是安静地看着，什么都不会做。只是在你的耳边，用很小的声音把今天复习一遍。",
+      "tone": "轻声细语地发毛"
     },
     {
       "lang": "en",
       "mood": "sweet",
       "heat": 15,
-      "text": "I love you the most today, too. ...But I'm a tiny bit worried, that's all.",
-      "meaning": "今天也最喜欢你了哦。……只是，有一点点不放心，仅此而已。",
-      "tone": "甜甜地垂着眼"
+      "text": "I love you the most today too. ...Did you notice my voice shook a little?",
+      "meaning": "今天也最喜欢你了。……你发现我的声音刚才抖了一下吗？",
+      "tone": "甜里透出凉意"
     },
     {
       "lang": "en",
       "mood": "sweet",
       "heat": 40,
-      "text": "I'll remember every word you've said to me, even the ones you didn't really mean.",
-      "meaning": "你对我说过的每一句话我都会记得，连那些你随口说的话也是。",
+      "text": "I remember your voice. The happy one and the one you use when you're not telling me something are different.",
+      "meaning": "我记得你的声音。开心时的声音，和有事瞒着我时的声音，是不一样的。",
       "tone": "温柔到有点发毛"
     },
     {
       "lang": "en",
       "mood": "sweet",
       "heat": 65,
-      "text": "Before you sleep, could you tell me who you saw today? I'm not upset—I just want to know. Take your time.",
-      "meaning": "睡前可以告诉我你今天见了谁吗？我没有不高兴，只是想知道而已。慢慢说就好。",
-      "tone": "笑着软软施压"
+      "text": "When you smile, I want to smile one beat earlier. I practiced it, but I'm still half a beat late.",
+      "meaning": "你笑的时候，我想比你早一拍笑。我练习过，可还是慢了半拍。",
+      "tone": "慢半拍地微笑"
     },
     {
       "lang": "en",
       "mood": "sweet",
       "heat": 90,
-      "text": "I'll talk to you in my heart while you sleep. Tomorrow, tell me if you heard me... okay?",
-      "meaning": "你睡着的时候，我也会在心里跟你说话哦。明天告诉我，有没有听到呢……好吗？",
-      "tone": "轻声细语地发毛"
+      "text": "Good night. ...If my voice is smaller tomorrow, don't worry. I'm just practicing how to say it more quietly.",
+      "meaning": "晚安。……如果明天我的声音更小一点，别担心。我只是在练习，怎么把它说得更轻。",
+      "tone": "轻声说练习到发凉"
     }
   ]
 }

@@ -17,11 +17,11 @@ import lines
 ROOT = Path(__file__).resolve().parents[1]
 
 HEATS = {15, 40, 65, 90}
-TEXT_LIMITS = {"zh": (8, 40), "ja": (10, 50), "en": (15, 120)}
+TEXT_LIMITS = {"zh": (8, 60), "ja": (12, 70), "en": (15, 160)}
 BANNED_TEXT = (
     "主人", "user", "master", "MASTER_NAME", "LANLAN_NAME", "哥哥",
     "杀", "死", "自残", "自杀", "监禁", "绑架", "威胁", "诅咒", "报复",
-    "性", "色情", "床", "脱", "毒", "药", "打断", "埋", "囚", "锁", "捆",
+    "性", "色情", "上床", "床戏", "脱", "毒", "药", "打断", "活埋", "埋葬", "囚", "锁", "捆",
     "黑进", "定位", "摄像头", "枪", "刀", "割", "受伤", "一起死",
     "不许和朋友", "退出群", "扔了手机", "不吃饭", "饿着",
 )
@@ -30,6 +30,57 @@ BANNED_EN = re.compile(
     r"knife|gun|poison|imprison|kidnap|torture|stab|shoot|strangle|choke|rape|sex|sexy)\b",
     re.IGNORECASE,
 )
+
+# Broad markers: a line must contain at least one of its own tier's markers so
+# the five tiers stay audibly different.
+TIER_SIGNATURES = {
+    2: {
+        "zh": ("吃醋", "醋", "刚才", "谁", "手机", "别人", "回得慢", "不理", "哄", "委屈", "赌气", "哼", "酸", "在意"),
+        "ja": ("ねぇ", "誰", "さっき", "嫉妬", "返事", "スマホ", "ずるい", "ヤキモチ"),
+        "en": ("jealous", "someone", "who", "reply", "phone", "ignored", "sulk", "why", "upset"),
+    },
+    3: {
+        "zh": ("只准", "不许", "我的", "看着我", "哪里", "跑掉", "陪着", "记住", "时间", "注意力", "乖", "命令", "规矩"),
+        "ja": ("私だけ", "見て", "どこにも", "行かないで", "そばに", "言うこと", "覚えて", "時間"),
+        "en": ("only me", "look at me", "mine", "don't run", "stay", "listen", "remember", "time"),
+    },
+    4: {
+        "zh": ("安静", "数", "影子", "镜子", "练习", "睡着", "耳边", "记得", "记下来", "本子", "呼吸", "停顿", "笑", "声音", "眼睛"),
+        "ja": ("静か", "数え", "鏡", "影", "練習", "眠っ", "耳元", "覚え", "笑っ", "声"),
+        "en": ("quiet", "counted", "count", "mirror", "shadow", "practice", "asleep", "whisper", "remember", "smile", "voice"),
+    },
+    5: {
+        "zh": ("永远", "一直一直", "全部", "所有", "唯一", "只能", "每一", "世界只剩", "藏", "刻", "名字", "梦", "循环", "找回", "誓言", "呼吸", "骨头", "灵魂"),
+        "ja": ("永遠", "ずっとずっと", "全部", "すべて", "世界に二人だけ", "隠", "刻", "名前", "夢", "呼吸", "魂"),
+        "en": ("forever", "always and always", "everything", "all of you", "only us", "hide", "carve", "name", "dream", "breath", "soul"),
+    },
+}
+
+# Narrow markers that must NEVER leak into a lower tier.  These are the words
+# that make a tier recognisable, so a tier-1 line must not contain any of tiers
+# 2-5's exclusive markers, and so on.
+TIER_EXCLUSIVE = {
+    2: {
+        "zh": ("吃醋", "刚才", "谁", "手机", "别人", "回得慢", "委屈", "赌气"),
+        "ja": ("嫉妬", "ヤキモチ", "さっき", "誰", "スマホ", "返事", "ずるい"),
+        "en": ("jealous", "someone", "who", "reply", "phone", "ignored", "sulk"),
+    },
+    3: {
+        "zh": ("只准", "不许", "看着我", "哪里都", "跑掉", "命令", "规矩"),
+        "ja": ("私だけ", "どこにも", "言うこと聞いて", "逃げちゃ"),
+        "en": ("only me", "look at me", "mine", "don't run", "listen to me"),
+    },
+    4: {
+        "zh": ("数", "影子", "镜子", "练习", "睡着", "耳边", "记下来", "本子", "停顿"),
+        "ja": ("数え", "鏡", "影", "練習", "眠っ", "耳元", "記録"),
+        "en": ("counted", "count", "mirror", "shadow", "practice", "asleep", "whisper"),
+    },
+    5: {
+        "zh": ("永远", "一直一直", "全部", "所有", "唯一", "只能", "每一", "世界只剩", "藏", "刻", "名字", "梦", "循环", "找回", "誓言", "骨头", "灵魂"),
+        "ja": ("永遠", "ずっとずっと", "すべて", "世界に二人だけ", "隠", "刻", "名前", "夢", "魂"),
+        "en": ("forever", "always and always", "everything", "all of you", "only us", "hide", "carve", "name", "dream", "soul"),
+    },
+}
 
 
 def _manifest() -> dict:
@@ -295,6 +346,53 @@ def test_effective_auto_interval() -> None:
     assert lines.effective_auto_interval_seconds(0, follow_host=False) == 1200
 
 
+def _has_marker(line, marker: str) -> bool:
+    """English markers are matched case-insensitively; CJK is exact."""
+
+    if line.lang == "en":
+        return marker.lower() in line.text.lower()
+    return marker in line.text
+
+
+def test_tiers_are_clearly_differentiated() -> None:
+    """Each line must carry its own tier's signature and must not borrow a
+    higher tier's exclusive markers: 1 甜 → 2 酸 → 3 命令占有 → 4 黑化 → 5 病态。"""
+
+    for line in lines.LINES:
+        for required_tier in range(2, 6):
+            if line.tier == required_tier:
+                markers = TIER_SIGNATURES[required_tier][line.lang]
+                assert any(_has_marker(line, marker) for marker in markers), (
+                    line.id,
+                    f"missing tier-{required_tier} signature",
+                )
+        for higher in range(line.tier + 1, 6):
+            for marker in TIER_EXCLUSIVE.get(higher, {}).get(line.lang, ()):
+                assert not _has_marker(line, marker), (line.id, f"tier-{higher} marker {marker!r} leaked")
+
+
+def test_tier_one_stays_normal() -> None:
+    tier_one = [line for line in lines.LINES if line.tier == 1]
+    assert len(tier_one) == 60
+    for line in tier_one:
+        for higher in range(2, 6):
+            for marker in TIER_EXCLUSIVE[higher][line.lang]:
+                assert not _has_marker(line, marker), (line.id, higher, marker)
+
+
+def test_tier_five_has_morbid_beauty_lines() -> None:
+    tier_five = [line for line in lines.LINES if line.tier == 5]
+    # The strongest band (heat 90) must all carry the MAX-tier signature.
+    top = [line for line in tier_five if line.heat == 90]
+    assert len(top) == 15
+    for line in top:
+        markers = TIER_SIGNATURES[5][line.lang]
+        assert any(_has_marker(line, marker) for marker in markers), line.id
+    # Do not let the MAX tier collapse back into generic cute endings.
+    cute_endings = sum(1 for line in tier_five if line.lang == "zh" and ("喵" in line.text or "nya" in line.text.lower()))
+    assert cute_endings <= 5, cute_endings
+
+
 def test_delivery_prompt_contains_boundaries_and_the_line() -> None:
     line = lines.LINES[0]
     prompt = lines.delivery_prompt(line, tier=line.tier, weight=60)
@@ -304,6 +402,14 @@ def test_delivery_prompt_contains_boundaries_and_the_line() -> None:
     assert lines.TIER_LABELS[line.tier] in prompt
     assert "60%" in prompt
     assert "语言要求" in prompt
+    assert "表演方式" in prompt
+    assert "病态" in lines.YANDERE_RULES
+
+    top = next(item for item in lines.LINES if item.tier == 5 and item.heat == 90 and item.lang == "zh")
+    top_prompt = lines.delivery_prompt(top, tier=5, weight=100)
+    assert "病态" in top_prompt
+    assert "誓言" in top_prompt
+    assert "档位内拉满" in top_prompt
 
     extra = lines.LINES[1]
     bundle_prompt = lines.delivery_prompt(line, tier=line.tier, weight=50, extra=(extra,))

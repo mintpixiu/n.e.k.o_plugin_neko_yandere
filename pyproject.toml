@@ -1,6 +1,6 @@
 [project]
 name = "neko_yandere"
-version = "1.0.1"
+version = "1.1.0"
 description = "Five-tier yandere catgirl for N.E.K.O: mild to MAX, each tier with its own 0-100 intensity bar, zh/ja/en line bank, five moods, and an opt-in proactive mode."
 requires-python = ">=3.11"
 authors = [{ name = "呆萌貔貅" }]
