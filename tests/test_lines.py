@@ -50,9 +50,9 @@ TIER_SIGNATURES = {
         "en": ("quiet", "counted", "count", "mirror", "shadow", "practice", "asleep", "whisper", "remember", "smile", "voice"),
     },
     5: {
-        "zh": ("永远", "一直一直", "全部", "所有", "唯一", "只能", "每一", "世界只剩", "藏", "刻", "名字", "梦", "循环", "找回", "誓言", "呼吸", "骨头", "灵魂"),
-        "ja": ("永遠", "ずっとずっと", "全部", "すべて", "世界に二人だけ", "隠", "刻", "名前", "夢", "呼吸", "魂"),
-        "en": ("forever", "always and always", "everything", "all of you", "only us", "hide", "carve", "name", "dream", "breath", "soul"),
+        "zh": ("选项", "游戏", "规则", "陷阱", "算好", "算准", "算过", "算计", "故意", "早就", "离不开", "走不掉", "赢了", "输了", "赢", "输", "攻略", "存档", "读档", "结局", "玩家", "剧情", "计划", "设计", "安排", "骗", "疯", "腹黑", "把戏", "圈套", "上钩", "猎物", "掌控", "剧本", "猜中"),
+        "ja": ("選択肢", "ゲーム", "ルール", "罠", "計算", "わざと", "最初から", "離れられない", "逃げられない", "勝ち", "負け", "攻略", "セーブ", "ロード", "結末", "プレイヤー", "脚本", "計画", "仕掛け", "狂気", "狂", "腹黒", "騙す", "獲物", "支配", "演出", "予想通り"),
+        "en": ("option", "game", "rule", "trap", "calculated", "planned", "deliberately", "from the start", "can't leave", "won't leave", "can't escape", "win", "lose", "winning", "losing", "guide", "save", "load", "ending", "player", "script", "scheme", "plan", "control", "unhinged", "crazy", "trick", "bait", "hooked", "prey", "guessed", "exactly as planned"),
     },
 }
 
@@ -76,9 +76,9 @@ TIER_EXCLUSIVE = {
         "en": ("counted", "count", "mirror", "shadow", "practice", "asleep", "whisper"),
     },
     5: {
-        "zh": ("永远", "一直一直", "全部", "所有", "唯一", "只能", "每一", "世界只剩", "藏", "刻", "名字", "梦", "循环", "找回", "誓言", "骨头", "灵魂"),
-        "ja": ("永遠", "ずっとずっと", "すべて", "世界に二人だけ", "隠", "刻", "名前", "夢", "魂"),
-        "en": ("forever", "always and always", "everything", "all of you", "only us", "hide", "carve", "name", "dream", "soul"),
+        "zh": ("选项", "游戏", "规则", "陷阱", "算好", "算准", "算过", "算计", "故意", "早就", "离不开", "走不掉", "赢了", "输了", "赢", "输", "攻略", "存档", "读档", "结局", "玩家", "剧情", "计划", "设计", "安排", "骗", "疯", "腹黑", "把戏", "圈套", "上钩", "猎物", "掌控", "剧本", "猜中"),
+        "ja": ("選択肢", "ゲーム", "ルール", "罠", "計算", "わざと", "最初から", "離れられない", "逃げられない", "勝ち", "負け", "攻略", "セーブ", "ロード", "結末", "プレイヤー", "脚本", "計画", "仕掛け", "狂気", "狂", "腹黒", "騙す", "獲物", "支配", "演出", "予想通り"),
+        "en": ("option", "game", "trap", "calculated", "planned", "deliberately", "from the start", "can't leave", "won't leave", "can't escape", "win", "winning", "losing", "guide", "load", "ending", "player", "script", "scheme", "plan", "control", "unhinged", "crazy", "trick", "bait", "hooked", "prey", "guessed", "exactly as planned"),
     },
 }
 
@@ -380,15 +380,20 @@ def test_tier_one_stays_normal() -> None:
                 assert not _has_marker(line, marker), (line.id, higher, marker)
 
 
-def test_tier_five_has_morbid_beauty_lines() -> None:
+def test_tier_five_is_unhinged_and_scheming() -> None:
     tier_five = [line for line in lines.LINES if line.tier == 5]
-    # The strongest band (heat 90) must all carry the MAX-tier signature.
+    assert len(tier_five) == 72
+    # The strongest band (heat 90) must all carry the MAX-tier (疯批腹黑) signature.
     top = [line for line in tier_five if line.heat == 90]
     assert len(top) == 18
     for line in top:
         markers = TIER_SIGNATURES[5][line.lang]
         assert any(_has_marker(line, marker) for marker in markers), line.id
-    # Do not let the MAX tier collapse back into generic cute endings.
+    # MAX must not collapse back into clingy begging or generic cute endings.
+    for line in tier_five:
+        if line.lang == "zh":
+            for weak in ("求求你", "好不好嘛", "我不吵你", "别丢下我"):
+                assert weak not in line.text, (line.id, weak)
     cute_endings = sum(1 for line in tier_five if line.lang == "zh" and ("喵" in line.text or "nya" in line.text.lower()))
     assert cute_endings <= 5, cute_endings
 
@@ -407,8 +412,9 @@ def test_delivery_prompt_contains_boundaries_and_the_line() -> None:
 
     top = next(item for item in lines.LINES if item.tier == 5 and item.heat == 90 and item.lang == "zh")
     top_prompt = lines.delivery_prompt(top, tier=5, weight=100)
-    assert "病态" in top_prompt
-    assert "誓言" in top_prompt
+    assert "疯批腹黑" in top_prompt
+    assert "选项" in top_prompt or "游戏" in top_prompt
+    assert "不哀求" in top_prompt
     assert "档位内拉满" in top_prompt
 
     extra = lines.LINES[1]

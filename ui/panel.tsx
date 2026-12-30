@@ -86,7 +86,7 @@ const TIER_FALLBACK: Record<number, string> = {
   2: "中度·吃醋",
   3: "重度·占有",
   4: "极限·黑化",
-  5: "MAX·病娇全开",
+  5: "MAX·疯批病娇",
 }
 
 const TIER_HINT_FALLBACK: Record<number, string> = {
@@ -94,7 +94,7 @@ const TIER_HINT_FALLBACK: Record<number, string> = {
   2: "酸味明显：吃醋、赌气、委屈地追问，缠着你要一个解释。",
   3: "温柔的命令式占有：看着我、只准想我、哪里都不许去，笑着把规矩定下来。",
   4: "笑容变淡、声音变轻：数着你的一举一动，平静地说让人背后发凉的话。",
-  5: "病态的美：永远的誓言、把名字和呼吸都写成你；毛骨悚然，却美得让人移不开眼。",
+  5: "疯批腹黑病娇：笑着设局、给选项、算准你会心软——把「留住你」当成一场只许自己赢的游戏。",
 }
 
 function clampWeight(value: number): number {

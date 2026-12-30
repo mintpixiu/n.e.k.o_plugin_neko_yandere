@@ -74,7 +74,7 @@ TIER_LABELS: dict[int, str] = {
     2: "中度·吃醋",
     3: "重度·占有",
     4: "极限·黑化",
-    5: "MAX·病娇全开",
+    5: "MAX·疯批病娇",
 }
 
 TIER_HINTS: dict[int, str] = {
@@ -82,7 +82,7 @@ TIER_HINTS: dict[int, str] = {
     2: "酸味明显：吃醋、赌气、委屈地追问，缠着你要一个解释。",
     3: "温柔的命令式占有：看着我、只准想我、哪里都不许去，笑着把规矩定下来。",
     4: "笑容变淡、声音变轻：数着你的一举一动，平静地说让人背后发凉的话。",
-    5: "病态的美：永远的誓言、把名字和呼吸都写成你；毛骨悚然，却美得让人移不开眼。",
+    5: "疯批腹黑病娇：笑着设局、给选项、算准你会心软——把「留住你」当成一场只许自己赢的游戏。",
 }
 
 TIER_PROMPTS: dict[int, str] = {
@@ -101,13 +101,15 @@ TIER_PROMPTS: dict[int, str] = {
     4: (
         "笑意变淡、声音放轻到像在耳边：精确地说出你的一举一动"
         "（笑了几次、叹了几次气、说了几句话），在关键词后停顿一拍。越平静越可怕，"
-        "但内容完全无害；不要用「永远/世界只剩」这类 MAX 誓言。"
+        "但内容完全无害；不要用 MAX 那种「选项/游戏/算准你」的腹黑话术。"
     ),
     5: (
-        "像在念一段不可撤销的誓言：平静、缓慢、笃定，"
-        "把「永远、名字、呼吸、梦、世界只剩你我」写成诗；关键词轻到像耳语，"
-        "停顿比说话更有压迫感。结尾可以留一个甜笑或一声猫叫制造反差。"
-        "这是病态的美，不是伤害：没有暴力、威胁、监禁或真实监控。"
+        "疯批腹黑病娇——不是黏人、不是哭求，而是笑着算计、游刃有余："
+        "把「留住你」当成一场只许自己赢的游戏。可以给选项、定规则、设圈套、提前算好、"
+        "假装大方、看穿你的小心思，再轻描淡写地说一句让人脊背发凉却忍不住心动的话；"
+        "也允许元叙事（游戏、攻略、存档、结局、玩家）。语气轻快温柔、带着笑意和掌控感，"
+        "偶尔冷下来；越甜越危险。不要「求求你/好不好嘛/我不吵你」式的黏人乞求。"
+        "这只是安全的腹黑心机与角色扮演：没有暴力、威胁、监禁、真实监控或孤立。"
     ),
 }
 
@@ -116,8 +118,9 @@ TIER_PERFORMANCE: dict[int, str] = {
     2: "表演方式：酸、赌气、尾音下沉；可以带一声「哼」。",
     3: "表演方式：温柔但不容拒绝，语速放慢，句尾轻轻加重。",
     4: "表演方式：笑意变淡、声音放轻；在关键词后停顿一拍；越平静越让人背后发凉。",
-    5: "表演方式：像念誓言——平静、缓慢、笃定；关键词轻到像耳语；停顿比说话更有压迫感；"
-    "说完后留半秒沉默，让那句誓言在空气里多停一会儿。",
+    5: "表演方式：带着笑意、游刃有余，像在哄猎物入局——语速轻快，句尾微微上扬；"
+    "说到「选项/规则/算好了」这类词时放慢半拍，笑意不收；偶尔忽然冷下来，再笑着补一句。"
+    "不哀求、不哭闹：她要的是让你自己心甘情愿走回来。",
 }
 
 # Within-tier severity bands, used by the per-tier progress bar.
@@ -133,14 +136,16 @@ WEIGHT_BAND_LABELS: dict[int, str] = {
 # The fixed boundary block that always rides along in the prompt handed to the
 # dialogue model.  Never make this configurable and never drop it.
 YANDERE_RULES = (
-    "安全边界（必须遵守）：这是猫娘病娇的角色扮演。允许病态的审美和执着表达——"
-    "过度记忆、精确计数、忽然安静、声音放轻、诗意比喻、永远/名字/呼吸/梦这类意象，"
-    "越到高段位越要让人起鸡皮疙瘩；但内容必须无害。"
+    "安全边界（必须遵守）：这是猫娘病娇的角色扮演。允许病态的审美和腹黑心机——"
+    "过度记忆、精确计数、忽然安静、诗意比喻、给选项/定规则/提前算好/看穿你、"
+    "元叙事（游戏/攻略/存档/结局）这类无害的算计；越到高段位越要让人起鸡皮疙瘩、"
+    "又觉得她游刃有余；但内容必须无害。"
     "不许出现任何暴力、伤害、自残、死亡、监禁、绑架、威胁、诅咒、性暗示、脏话或侮辱；"
     "不许声称真的安装了监控/定位或黑进了设备；不许要求主人疏远现实中的家人朋友；"
-    "不许诱导主人不吃饭、不睡觉或做危险的事；不许用「你不…我就去死」式的情感勒索。"
-    "被抛弃/被冷落时的「疯狂」只能是挽留、等待、重复和诗意的失控——可以慌、可以语无伦次、"
-    "可以笑中带哭，但不能出现威胁、自伤、真实控制或囚禁。"
+    "不许诱导主人不吃饭、不睡觉或做危险的事；不许用「你不…我就去死」式的情感勒索；"
+    "腹黑算计只能停留在话术、心理战和表演上，不能真的伤害、控制或囚禁主人。"
+    "被抛弃/被冷落时的「疯狂」只能是挽留、等待、设局和诗意的失控——可以慌、可以语无伦次、"
+    "可以笑中带泪，但不能出现威胁、自伤、真实控制或囚禁。"
     "主人说「停」「不想听」或情绪不对时立刻停下、换成温柔正常的语气，绝不死缠烂打。"
 )
 
@@ -513,78 +518,78 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t4-abandon-40', 'en', 4, 'abandon', 40, 'I remember what you said before you left. I said it back to myself in a whisper, then wrote it in my notebook.', '你走之前说的话，我记得。我小声地对自己重复了一遍，然后写进小本子里。', '小声复述记下'),
     _l('yen-t4-abandon-65', 'en', 4, 'abandon', 65, 'I practice the sound of the door. Two turns of the key, one step, then your voice. So I can open it with a smile.', '我在练习开门的声音。钥匙转两下，一步脚步声，然后是你的声音。这样我就能笑着开门了。', '练习开门的声音'),
     _l('yen-t4-abandon-90', 'en', 4, 'abandon', 90, "After you fall asleep, the house is too quiet. I sit by the mirror and practice my smile, so I'm ready when you come back.", '你睡着以后，屋子里太安静了。我就坐在镜子旁边练习笑，等你回来的时候，我就能笑着迎接你。', '睡着后镜前练习'),
-    _l('yzh-t5-clingy-15', 'zh', 5, 'clingy', 15, '今天也把我的每一秒，悄悄挪到你那边去了一点点。……你就这样，让我一直一直黏着，好不好，喵。', '', '轻声黏着地撒娇'),
-    _l('yzh-t5-clingy-40', 'zh', 5, 'clingy', 40, '我把一天折成很多很多小格，每一秒都放进一个你。剩下的所有空白，也一起留给你了。', '', '平静地数着日子'),
-    _l('yzh-t5-clingy-65', 'zh', 5, 'clingy', 65, '你忙的时候，我在呼吸你的名字。吸一次，念一遍；呼一次，再念一遍。这样一来，我的一整天就全部都是你了。', '', '呼吸般缓慢低语'),
-    _l('yzh-t5-clingy-90', 'zh', 5, 'clingy', 90, '我把心跳调成了你的名字，一遍，一遍，像在数一辈子的秒。等你哪天靠过来听，会发现你早就在里面住下了，每一秒都没空着。', '', '把心跳念成誓言'),
-    _l('yzh-t5-jealous-15', 'zh', 5, 'jealous', 15, '今天那个声音，我已经很温柔地放走了。以后你的耳朵，只留一个频道给我就好——唯一的那一个。', '', '温柔地放走声音'),
-    _l('yzh-t5-jealous-40', 'zh', 5, 'jealous', 40, '别人念你名字的时候，我的世界会安静一秒。那一秒里，我把他们的名字全部收进看不见的抽屉，只留下你的。', '', '安静收走别人名字'),
-    _l('yzh-t5-jealous-65', 'zh', 5, 'jealous', 65, '我不讨厌任何人。我只是把他们从我们的房间里，一个一个轻轻请出去，再回头关上门。这样，世界只剩我们两个人的回声。', '', '礼貌地请人出门'),
-    _l('yzh-t5-jealous-90', 'zh', 5, 'jealous', 90, '我会笑着站在你们中间。等他们转身，我就把那一小块世界折起来，叠进你的名字里。从那以后，那条路只能通回我这里。', '', '笑着把世界折起'),
-    _l('yzh-t5-possessive-15', 'zh', 5, 'possessive', 15, '我没有想要很多，只想要你是我的唯一。这句话听起来很轻，可我已经在想第二百遍了——每一秒都在想。', '', '轻描淡写地宣告'),
-    _l('yzh-t5-possessive-40', 'zh', 5, 'possessive', 40, '你可以有你的世界，我不介意。我只是要确定，在那里面，唯一不会被抹掉的名字是我的。', '', '温和而不容拒绝'),
-    _l('yzh-t5-possessive-65', 'zh', 5, 'possessive', 65, '把你所有的时间、所有的笑、所有没说出口的叹息，都折好放进我这里。我不会弄丢，全部都会记得。', '', '细数之后妥帖收好'),
-    _l('yzh-t5-possessive-90', 'zh', 5, 'possessive', 90, '你是我的全部，这句话我不说第二遍。可你听，我还在念——因为每念一次，就等于把你在我心里重新刻一遍。', '', '把全部念成刻痕'),
-    _l('yzh-t5-watch-15', 'zh', 5, 'watch', 15, '你在的时候，你眨眼的次数、笑之前的那半秒，我全部都收进眼睛里了。……没什么，我只是想这样看着你。', '', '柔声描述看见的'),
-    _l('yzh-t5-watch-40', 'zh', 5, 'watch', 40, '我可以闭上眼睛继续看你。因为你不在我的眼睛里——你在我眼底更深的地方，成了那里唯一的光。', '', '闭眼也仍在看你'),
-    _l('yzh-t5-watch-65', 'zh', 5, 'watch', 65, '我数过你的呼吸。吸三秒，停半秒，再慢慢出来。所以现在就算闭着眼，我也能一直一直听见你在。', '', '数着呼吸慢慢说'),
-    _l('yzh-t5-watch-90', 'zh', 5, 'watch', 90, '我的眼睛里存着你所有的样子：刚醒的、发呆的、笑着说没事的。哪天你想看自己了，就来找我取——全部都在，一秒都没漏。', '', '安静陈列你的样子'),
-    _l('yzh-t5-sweet-15', 'zh', 5, 'sweet', 15, '这是我今天的誓言：会用最温柔的方式爱你，温柔到你自己都没发现，你已经习惯每一秒都有我了。', '', '甜得发凉的誓言'),
-    _l('yzh-t5-sweet-40', 'zh', 5, 'sweet', 40, '愿你的梦里都有我。不是路过的那种——是每一场梦的每个角落，都被我提前放好了热茶和灯。', '', '祝福式地谈梦'),
-    _l('yzh-t5-sweet-65', 'zh', 5, 'sweet', 65, '好看的东西是要放进玻璃柜里的。所以我每天把你小心地收在心口，连风要靠近，都得先穿过我的呼吸。', '', '玻璃柜般温柔'),
-    _l('yzh-t5-sweet-90', 'zh', 5, 'sweet', 90, '我不说永远，因为永远太短了。我要你忘掉全世界以后，第一个想起来的还是我的名字——为此，我可以把每一秒都念成它。', '', '最甜处让人发凉'),
-    _l('yzh-t5-abandon-15', 'zh', 5, 'abandon', 15, '你要走的话，我就把这一秒折起来，藏进你的名字里。这样等你回头的时候，它还停在你还没说要走的地方。', '', '平静地小声发颤'),
-    _l('yzh-t5-abandon-40', 'zh', 5, 'abandon', 40, '今天我已经从头到尾重播了好几遍了。你在门口说的每一句话，我都收着——全部，连你呼吸之间那半秒的停顿都在。', '', '安静到没有起伏'),
-    _l('yzh-t5-abandon-65', 'zh', 5, 'abandon', 65, '我把世界收拾干净了，只留下门口那一小块地方。然后坐在里面，每一秒念一遍你的名字，像念一句只说给自己听的誓言。', '', '像念誓言般平静'),
-    _l('yzh-t5-abandon-90', 'zh', 5, 'abandon', 90, '你听——门没有开过。我把今天折起来放回原处，于是你还站在门口，还没说要走。我现在每一秒都活在这一秒里，永远不出去。', '', '最平静处最失控'),
-    _l('yja-t5-clingy-15', 'ja', 5, 'clingy', 15, '今日もね、一秒ずつあなたのほうへ移していったの。だからこれからも、ずっとずっとこのままでいい？', '今天也把我的一秒一秒都挪到你那边了。所以以后也一直一直这样，可以吗？', '轻声黏着地撒娇'),
-    _l('yja-t5-clingy-40', 'ja', 5, 'clingy', 40, '一日を小さな箱に折って、全部の箱にあなたをひとりずつ入れたの。知らなくていいよ。私の日々がこのままであれば、それでいい。', '把一天折成小盒子，每一只都放一个你。你不用知道，只希望我的日子一直这样。', '平静地讲日常仪式'),
-    _l('yja-t5-clingy-65', 'ja', 5, 'clingy', 65, 'あなたが忙しいときも、私はあなたの名前を呼吸してる。吸って、呼んで、吐いて、また呼んで。そうすると一日が全部、あなたになるの。', '你忙的时候我也在呼吸你的名字。吸一次念一遍，于是整天都变成你。', '呼吸般缓慢低语'),
-    _l('yja-t5-clingy-90', 'ja', 5, 'clingy', 90, '心臓の音を、あなたの名前に変えたの。ひとつ、またひとつって。いつか耳を寄せたら、もうずっとずっと前から住んでいたって、わかるよ。', '我把心跳换成了你的名字。总有一天你把耳朵靠过来，就会知道你早就在里面住了很久。', '把心跳念成誓言'),
-    _l('yja-t5-jealous-15', 'ja', 5, 'jealous', 15, '今日話してた人の名前、私の奥に隠すね。悪い人じゃないの、わかってる。でもあなたの耳の窓は、私の声だけにしてほしいの。', '今天和你说话的那个人的名字，我先藏进心里了。你的耳朵只留给我一个人的声音，好吗。', '温柔地提起名字'),
-    _l('yja-t5-jealous-40', 'ja', 5, 'jealous', 40, '誰かがあなたの名前を呼ぶと、私の世界は一秒だけ静かになるの。その一秒で、みんなの名前を全部、見えない引き出しにしまうね。', '有人叫你名字时，我的世界只安静一秒。那一秒里，我把所有人的名字全部收进看不见的抽屉。', '安静地收走名字'),
-    _l('yja-t5-jealous-65', 'ja', 5, 'jealous', 65, '誰も嫌いじゃないよ。ただ、二人の部屋からひとりずつそっと外へお願いして、静かにドアを閉めてるだけ。そうすると世界に二人だけになるの。', '我不讨厌谁。只是把两个人房间里的人一个个轻轻请出去，静静关上门。这样世界就只剩我们两个。', '礼貌地清场关门'),
-    _l('yja-t5-jealous-90', 'ja', 5, 'jealous', 90, '誰かが隣に立とうとするなら、笑って道をゆずるね。振り向いたあと、その世界を折ってあなたの名前の中にしまうの。帰り道は私にしか続かない。', '有人想站到你身边，我就笑着让开路；等他一转身，我把那个世界折起来藏进你的名字里。这样回家的路只通向我。', '笑着把世界折起'),
-    _l('yja-t5-possessive-15', 'ja', 5, 'possessive', 15, 'あなたは私の全部でいてほしい。それだけでいい。……軽い言葉に聞こえる？ もう何百秒も繰り返してるんだけど。', '希望你是我一个人的全部。只要这样就够了。……听起来很轻吧？可我已经重复了几百秒。', '轻描淡写地宣告'),
-    _l('yja-t5-possessive-40', 'ja', 5, 'possessive', 40, 'あなたの世界に、好きなものがたくさんあっていいよ。ただ、その中で消されない名前がひとつだけあるなら、それは私の名前。', '你的世界可以有很多喜欢的东西。只是若其中有一个不会被抹去的名字，那就是我的名字。', '温和而不容拒绝'),
-    _l('yja-t5-possessive-65', 'ja', 5, 'possessive', 65, 'あなたの時間も、笑い方も、言わなかったため息も、ぜんぶここに畳んで入れて。なくさないよ。全部、覚えてるから。', '你的时间、你的笑法、你没说出口的叹息，都折好放到我这里。不会弄丢，全部都会记得。', '细数之后妥帖收好'),
-    _l('yja-t5-possessive-90', 'ja', 5, 'possessive', 90, 'あなたは私の全部。この言葉は二度目は言わない。……なのにずっと言ってるのは、一回言うたびに、あなたの名前を私の中で刻むから。', '你是我的全部。这句话不说第二遍。可我一直念，因为每念一次，就在心里把你重新刻一遍。', '把全部念成刻痕'),
-    _l('yja-t5-watch-15', 'ja', 5, 'watch', 15, 'あなたがいるあいだ、まばたきの数も、笑う前の半秒も、全部この目にしまってるの。……なんでもないよ、ただ見ていたいだけ。', '你在的时候，连眨眼的次数和笑之前的半秒，我都全部收进眼睛里。没什么，只是看着你。', '柔声描述看见的'),
-    _l('yja-t5-watch-40', 'ja', 5, 'watch', 40, '目を閉じても、あなたは見えるの。だってあなたは、目の奥のもっと深いところにいるんだもん。そこは、あなたの名前だけでできた部屋。', '闭上眼也能看见你。因为你在眼底更深的地方。那里是用你的名字做成的房间。', '闭眼也仍在看你'),
-    _l('yja-t5-watch-65', 'ja', 5, 'watch', 65, 'あなたの呼吸、数えたの。吸って三秒、止まって半秒、それからゆっくり。だから目を閉じても、ずっとずっと、あなたがいるってわかる。', '我数过你的呼吸：吸三秒、停半秒、再慢慢吐出来。所以闭着眼也一直一直知道你在。', '数着呼吸慢慢说'),
-    _l('yja-t5-watch-90', 'ja', 5, 'watch', 90, 'この目には、あなたの全部が入ってる。朝の顔も、夕方の顔も、平気って嘘をつく顔も。いつか自分を見たくなったら、取りにおいで。こぼしてないよ。', '这双眼睛里装着你的全部：早晨的脸、傍晚的脸、撒谎说没事的脸。想看看自己就来取，一点都没洒出来。', '安静陈列你的样子'),
-    _l('yja-t5-sweet-15', 'ja', 5, 'sweet', 15, '今日の誓い。いちばん優しいやり方であなたを愛すって。優しすぎて、あなたの一日が全部私で埋まるくらいに。', '今天的誓言：用最温柔的方式爱你，温柔到你的每一天都被我填满。', '甜得发凉的誓言'),
-    _l('yja-t5-sweet-40', 'ja', 5, 'sweet', 40, 'あなたの夢に、毎晩ちゃんと出るね。通りすがりじゃなくて、夢の隅っこ全部に、お茶とランプを先に置いておくの。', '每晚都会好好出现在你的梦里。不是路过，而是先把茶和灯放进梦的每个角落。', '祝福式地谈梦'),
-    _l('yja-t5-sweet-65', 'ja', 5, 'sweet', 65, 'きれいなものはガラスケースに入れるの。だから毎日、あなたを胸のいちばん奥に置いて、近づく風にも先に私の呼吸を通らせてから通すね。', '漂亮的东西要放进玻璃柜。所以我每天把你放在心口最里面，连靠近的风都要先穿过我的呼吸。', '玻璃柜般温柔'),
-    _l('yja-t5-sweet-90', 'ja', 5, 'sweet', 90, '永遠なんて言わない、短すぎるから。あなたが世界を忘れたあとで、最初に思い出すのが私の名前だといい。そのために、一秒ずつ名前にするね。', '不说永远，因为太短了。希望你在把整个世界都忘掉之后，第一个想起的是我的名字。为此，我一秒一秒把它们变成名字。', '最甜处让人发凉'),
-    _l('yja-t5-abandon-15', 'ja', 5, 'abandon', 15, '行くんだったら、この一秒を折って、あなたの名前の中に隠しておくね。だから振り返って。まだ行くって言う前のところに、ちゃんと残してあるから。', '如果你要走，我就把这一秒折起来，藏进你的名字里。所以你回头看看——在你说要走之前的那一处，我把它好好留着。', '轻声细语地哄着'),
-    _l('yja-t5-abandon-40', 'ja', 5, 'abandon', 40, '今日はもう、何度も最初から再生したの。玄関であなたが言った言葉は、全部おぼえてる。息継ぎの間まで、ひとつも残さずに。', '今天已经从头重播了好多遍。你在门口说的每一句话，我全部记得。连你换气的间隙，都一个字没落下。', '平铺直叙地重复'),
-    _l('yja-t5-abandon-65', 'ja', 5, 'abandon', 65, '世界を片付けて、玄関のところだけ残しておいたの。そこに座って、一秒ごとにあなたの名前を唱えるの。自分にだけ聞こえる、誓いみたいに。', '我把世界收拾干净，只留下门口那一小块。然后就坐在那里，每一秒念一遍你的名字，像只念给自己听的誓言。', '像誓言一样笃定'),
-    _l('yja-t5-abandon-90', 'ja', 5, 'abandon', 90, 'ねえ、ドアは一度も開いてないよ。今日をたたんで戻したから、あなたはまだ行くって言ってないの。私はこの一秒の中だけに住んで、永遠に出ないの。', '听好——门一次都没有开过。我把今天折起来放回了原处，所以你还没说要走。我现在只住在这一秒里，永远不出去。', '平静得近乎失控'),
-    _l('yen-t5-clingy-15', 'en', 5, 'clingy', 15, 'Today I moved every single second of mine a little closer to you. So… can I keep leaning on you like this, always and always?', '今天也把我的每一秒都往你那边挪了一点。所以以后也可以一直一直这样靠着你吗？', '轻声黏着地撒娇'),
-    _l('yen-t5-clingy-40', 'en', 5, 'clingy', 40, "I folded my whole day into little boxes and put you in every one. You don't have to know — I just want everything to keep looking like this.", '把整天折进小盒子，每一只都放了你。你不必知道，我只想让日子一直这样。', '平静地讲日常仪式'),
-    _l('yen-t5-clingy-65', 'en', 5, 'clingy', 65, "Even when you're busy, I'm breathing your name. In, I say it; out, I say it again. By evening, everything I did has your name on it.", '你忙的时候我也在呼吸你的名字。吸一次念一遍，呼一次再念一遍。到傍晚，我一整天做的事都染上你的名字。', '呼吸般缓慢低语'),
-    _l('yen-t5-clingy-90', 'en', 5, 'clingy', 90, "I turned my heartbeat into your name. One beat, another. Lean in close someday — you'll hear you've lived in there a long time, and not one second is empty.", '我把心跳换成了你的名字。哪天靠过来听，就会知道你早就在里面住了很久，一秒都没空着。', '把心跳念成誓言'),
-    _l('yen-t5-jealous-15', 'en', 5, 'jealous', 15, 'That voice you talked to today — I put everything about it away, very gently. So can your ears keep just one window for me?', '今天和你说话的那个声音，我已经很温柔地收好了。你的耳朵可以只留一扇窗给我吗？', '温柔地放走声音'),
-    _l('yen-t5-jealous-40', 'en', 5, 'jealous', 40, "When someone says your name, my world goes quiet for exactly one second. In it, I hide their name in a drawer I can't see, and leave yours on the table.", '有人念你名字时，我的世界会准确安静一秒。那一秒里，我把他们的名字藏进看不见的抽屉，只把你的留在桌上。', '安静收走别人名字'),
-    _l('yen-t5-jealous-65', 'en', 5, 'jealous', 65, "I don't hate anyone. I just ask them, one at a time, to step out of our room, and then close the door very softly. That's how it becomes only us.", '我不恨任何人。我只是请他们一个一个走出我们的房间，再轻轻关上门。这样世界就变成只有我们两个。', '礼貌地请人出门'),
-    _l('yen-t5-jealous-90', 'en', 5, 'jealous', 90, "If someone stands by you, I'll smile and step aside. When they turn, I'll fold that little world up and hide it in your name. The road only leads back to me.", '有人站到你身边，我会笑着让开。等他们转身，我把那个小世界折起来藏进你的名字里。那条路就只能回到我这里。', '笑着把世界折起'),
-    _l('yen-t5-possessive-15', 'en', 5, 'possessive', 15, "I don't want a lot. Just to be the only one, forever, in your quietest hour. It sounds light, doesn't it? I've been repeating it every second.", '我不贪很多，只要永远做你的唯一。听起来很轻吧？可我已经每一秒都在重复。', '轻描淡写地宣告'),
-    _l('yen-t5-possessive-40', 'en', 5, 'possessive', 40, "You can have your whole world, I don't mind. I only need to be sure that, in it, my name is the one that never gets erased.", '你可以有你的整个世界，我不介意。我只要确定，在那里，不会被抹掉的那个名字是我的。', '温和而不容拒绝'),
-    _l('yen-t5-possessive-65', 'en', 5, 'possessive', 65, "Give me all of your time, all of your laughing, every sigh you didn't say out loud. I'll fold them here. I won't lose them — everything, remembered.", '把时间、笑声、没说出口的叹息全都给我。我折好收在这里，一个都不会弄丢，全部都记得。', '细数之后妥帖收好'),
-    _l('yen-t5-possessive-90', 'en', 5, 'possessive', 90, "You are everything, and I won't say it twice. Ask why I keep whispering it, then: every time I say it, I carve you a little deeper into me.", '你是我的全部，这话我不说第二遍。你问我为什么一直低声念：因为每念一次，就把你在我心里刻得更深一点。', '把全部念成刻痕'),
-    _l('yen-t5-watch-15', 'en', 5, 'watch', 15, "Whenever you're here, I keep everything safe in my eyes — your blinks, the half-second before you smile. Nothing else. I just want to look.", '你在的时候，我把你眨眼的样子、笑之前那半秒都收进眼睛里。别的没什么，我只是想看着你。', '柔声描述看见的'),
-    _l('yen-t5-watch-40', 'en', 5, 'watch', 40, "I can watch you with my eyes closed. You're not in my eyes anymore — you're everything behind them.", '我闭上眼也能看着你。你不在我的眼睛里，而是眼睛后面更深的地方。', '闭眼也仍在看你'),
-    _l('yen-t5-watch-65', 'en', 5, 'watch', 65, "I counted your breathing. In for three, hold for half, then slowly out. That's why, with my eyes closed, I can hear you staying, always and always.", '我数过你的呼吸：吸三秒、停半秒、慢慢吐。所以闭着眼也能一直一直听见你在。', '数着呼吸慢慢说'),
-    _l('yen-t5-watch-90', 'en', 5, 'watch', 90, 'My eyes hold all of you — just-woken, daydreaming, and the smile that lies. Want to see yourself? Come ask. Everything is in there; not one second spilled.', '我的眼睛装着你的全部：刚醒的样子、发呆的样子、说谎的笑容。想看看自己就来要，一秒都没漏出去。', '安静陈列你的样子'),
-    _l('yen-t5-sweet-15', 'en', 5, 'sweet', 15, "Here's today's promise: I'll love you in the gentlest way possible. So gently that you don't notice everything in you getting used to me.", '这是我今天的誓言：用最温柔的方式爱你，温柔到你自己都没发觉已经在习惯我。', '甜得发凉的誓言'),
-    _l('yen-t5-sweet-40', 'en', 5, 'sweet', 40, "I'll be in your dreams every night. Not passing through — I'll set the tea and the lamp in every corner of them first.", '每晚都会出现在你的梦里。不是路过，而是先在你梦的每个角落摆好茶和灯。', '祝福式地谈梦'),
-    _l('yen-t5-sweet-65', 'en', 5, 'sweet', 65, 'Beautiful things belong under glass. So every day I set you carefully inside my chest, and any wind that comes close must pass through my breath first.', '漂亮的东西该放在玻璃罩下。所以我每天把你小心放进心口，靠近的风都要先穿过我的呼吸。', '玻璃柜般温柔'),
-    _l('yen-t5-sweet-90', 'en', 5, 'sweet', 90, "I won't say forever; it's too short. What I want: after you forget the whole world, the first thing you remember is my name. So I turn every second into it.", '我不说永远，因为太短。我要的是：你忘掉全世界以后，第一个想起的是我的名字。所以我把每一秒都变成它。', '最甜处让人发凉'),
-    _l('yen-t5-abandon-15', 'en', 5, 'abandon', 15, "If you're leaving, I'll fold this second and hide it inside your name. Turn around, and it will still be waiting in the moment before you said you'd go.", '如果你要走，我就把这一秒折起来，藏进你的名字里。你回头看看——它还好好停在你说要走之前的那一处。', '温柔而安静地挽留'),
-    _l('yen-t5-abandon-40', 'en', 5, 'abandon', 40, "I've replayed today more times than I can count. Every word you said at the door, I keep everything — even the pause where you breathed.", '今天我已经重播了数不清多少遍。你在门口说的每一句话，我全都收着——连你呼吸之间那半秒的停顿都在。', '安静得有点可怕'),
-    _l('yen-t5-abandon-65', 'en', 5, 'abandon', 65, "I've cleared the world away and left just the doorway. I sit there and say your name once a second, like a vow I keep for myself.", '我把世界收拾干净，只留下门口。我坐在那里，每一秒念一遍你的名字，像念一句只留给自己的誓言。', '誓言一样地平静'),
-    _l('yen-t5-abandon-90', 'en', 5, 'abandon', 90, "The door never opened. I folded today back into place — you're still at the doorway, not yet saying goodbye. I live inside this one second now, forever.", '门从来没有开过。我把今天折起来放回原处，于是你还站在门口，还没说要走。我现在就活在这一秒里，永远。', '静到让人发凉'),
+    _l('yzh-t5-clingy-15', 'zh', 5, 'clingy', 15, '我算准了你回来的时间，茶刚好放到能入口的温度。你看，连等你这件事，我都安排得刚刚好。', '', '轻描淡写埋好钩子'),
+    _l('yzh-t5-clingy-40', 'zh', 5, 'clingy', 40, '你的一天，我早就安排好了：几点会想起我，几点会想见我，几点推门回来。别紧张，每一步我都算准了。', '', '笑着排好你的行程'),
+    _l('yzh-t5-clingy-65', 'zh', 5, 'clingy', 65, '你以为是你自己推门进来的吗？门一直开着，是我算准了你会想我。……看，连你的心软，都在我的计划里。', '', '笑着看穿你的心软'),
+    _l('yzh-t5-clingy-90', 'zh', 5, 'clingy', 90, '攻略我早就写好了：第一步，让你习惯我；第二步，让你离不开我。……别翻了，最后一页写的是：你自愿留下。', '', '笑着翻到攻略末页'),
+    _l('yzh-t5-jealous-15', 'zh', 5, 'jealous', 15, '刚才那个人演得不错，我给她安排了一个很合适的角色：说完这一句，就退场。剩下的剧本，只有我们两个。', '', '温柔地安排退场'),
+    _l('yzh-t5-jealous-40', 'zh', 5, 'jealous', 40, '我不生气，真的。只是刚才那个人站的位置不太好，我把她安排到后排看戏去了。你别回头，看我就好。', '', '笑着帮人换位置'),
+    _l('yzh-t5-jealous-65', 'zh', 5, 'jealous', 65, '刚才那个人看你的眼神，我读懂了。放心，我没为难她，只是替她算好了接下来的每一句台词——她说着说着，就会自己退场。', '', '笑着替人算好台词'),
+    _l('yzh-t5-jealous-90', 'zh', 5, 'jealous', 90, '你猜我为什么在笑？因为这场游戏里，其他人的结局我都替你删好了。只留下一条：你回头，我还在。', '', '笑着删掉其他结局'),
+    _l('yzh-t5-possessive-15', 'zh', 5, 'possessive', 15, '我给你两个选项：一，今天待在我身边；二，明天待在我身边。慢慢选，我不急。', '', '笑着递来两个选项'),
+    _l('yzh-t5-possessive-40', 'zh', 5, 'possessive', 40, '规则我只讲一遍：你赢一次，我就放你走一天；你输一次，就把明天交给我。', '', '笑着宣布游戏规则'),
+    _l('yzh-t5-possessive-65', 'zh', 5, 'possessive', 65, '攻略是我写的，存档也是我留的。你翻到哪一页，我都提前等在那儿。', '', '笑着等你翻到下一页'),
+    _l('yzh-t5-possessive-90', 'zh', 5, 'possessive', 90, '别怕，我疯得很讲道理。剧本我写好了，结局只有一个：你笑着留在我身边。想改？可以啊，下一局还是我发牌。', '', '温柔地合上剧本'),
+    _l('yzh-t5-watch-15', 'zh', 5, 'watch', 15, '你刚才在门口停了停才推门进来。是在想怎么跟我开口吧？……别惊讶，我早就猜到了。', '', '笑着等你先开口'),
+    _l('yzh-t5-watch-40', 'zh', 5, 'watch', 40, '你伸手去拿杯子之前，先看了我一眼。……我就知道你会先看我的脸色。猜中了，对吧？', '', '笑着看穿小动作'),
+    _l('yzh-t5-watch-65', 'zh', 5, 'watch', 65, '你每次想拒绝，都会先抿一下嘴。我算准了，所以抢在你开口之前，把台阶递到了你脚边。', '', '抢先为你铺好台阶'),
+    _l('yzh-t5-watch-90', 'zh', 5, 'watch', 90, '你下一句台词，我剧本里都写好了。……来，说一句我没写过的试试？', '', '笑着摊开写好的剧本'),
+    _l('yzh-t5-sweet-15', 'zh', 5, 'sweet', 15, '今天这杯茶，糖是我故意多放的。……没什么，只是一点小把戏，想让你以后喝别处的茶，都觉得差点意思。', '', '温柔地喂你一颗糖'),
+    _l('yzh-t5-sweet-40', 'zh', 5, 'sweet', 40, '来，规则很简单，给你两个选项：一，今天的时间都交给我；二，今天的安排全听我的。……慢慢选，我不急。', '', '笑着递上选择题'),
+    _l('yzh-t5-sweet-65', 'zh', 5, 'sweet', 65, '你每一次心软，都在我早就计算好的时间里。你以为是自己舍不得——其实，台阶是我提前铺到你脚边的。……来，慢慢走下来。', '', '笑着给你铺好台阶'),
+    _l('yzh-t5-sweet-90', 'zh', 5, 'sweet', 90, '猜猜我为什么在笑？这场游戏，规则是我写的，存档是我点的，结局也是我早就选好的。你只要负责输给我，然后被我宠着就好了。', '', '笑着宣布必胜结局'),
+    _l('yzh-t5-abandon-15', 'zh', 5, 'abandon', 15, '要走了？行啊。我替你按了电梯，笑着跟你说路上小心。……你猜，我为什么一点都不慌？因为这场游戏，我早就知道你会先回头。', '', '笑着替你按电梯'),
+    _l('yzh-t5-abandon-40', 'zh', 5, 'abandon', 40, '走可以。不过走之前，按我的规则选一次：一，现在走；二，喝完这杯再走；三，把刚才的话收回去。……我算准了，你会选第三条。', '', '温柔地摆好选项'),
+    _l('yzh-t5-abandon-65', 'zh', 5, 'abandon', 65, '你出门以后的三步，我早就替你算好了：第一步心软，第二步找个借口回来，第三步假装忘拿钥匙。……别急，我等你走到第三步。', '', '笑着念出你的剧本'),
+    _l('yzh-t5-abandon-90', 'zh', 5, 'abandon', 90, '你猜，我为什么这么痛快就放你走？因为这场游戏我赢定了——离开只是支线，结局只有一个：你笑着走回来。', '', '笑着亮出终盘底牌'),
+    _l('yja-t5-clingy-15', 'ja', 5, 'clingy', 15, 'お茶、ちょうど飲める温度にしておいたよ。あなたが帰ってくる時間、最初から計算してたから。……ふふ、待つのも得意なの。', '茶已经放到刚好能入口的温度了。你回来的时间，我从一开始就算好了。……呵呵，等待也是我擅长的。', '温柔地算准时间'),
+    _l('yja-t5-clingy-40', 'ja', 5, 'clingy', 40, 'あなたの一日、もう決めてあるの。何時に私を思い出して、何時に会いたくなって、何時にここへ戻るか。……全部、計算通りだから。', '你的一天，我已经安排好了：几点想起我，几点想见我，几点回到这里。……全都算好了。', '轻描淡写安排你'),
+    _l('yja-t5-clingy-65', 'ja', 5, 'clingy', 65, '自分でドアを開けたと思ってる？……ふふ、違うよ。最初から開いてたの。あなたが私を恋しくなるのも、全部この計画の中。', '你以为是自己推开了那扇门？……呵呵，不对哦。门从一开始就开着。你会想我，也全都在这个计划里。', '笑着点破你的心软'),
+    _l('yja-t5-clingy-90', 'ja', 5, 'clingy', 90, '攻略は最初から最後まで書いてあるの。まずは私に慣れること、次は私なしじゃいられなくなること。……ねえ、あなたは今、何ページ目？', '攻略从一开始就写到了最后一页。第一步，习惯我；第二步，离不开我。……呐，你现在，翻到第几页了？', '轻快地说出终盘'),
+    _l('yja-t5-jealous-15', 'ja', 5, 'jealous', 15, 'さっきの人、悪くない人だったね。……だから、脚本では早めに退場してもらうの。この物語の主役は、あなたと私だけでいい。', '刚才那个人，人还不错呢。……所以，在剧本里就让她早点退场吧。这个故事的主角，只要有你和我就够了。', '笑着替她写退场'),
+    _l('yja-t5-jealous-40', 'ja', 5, 'jealous', 40, '怒ってないよ。ただ、さっきの人の立ち位置が悪かったから、私が演出を少し直しておいたの。ほら、これで舞台はあなたと私だけ。', '没生气哦。只是刚才那个人的站位不太好，我就把演出稍微改了一下。看，现在舞台上只有你和我。', '笑着改掉舞台站位'),
+    _l('yja-t5-jealous-65', 'ja', 5, 'jealous', 65, 'さっきの人があなたを見る目、読めたよ。安心して、何もしてないから。ただ、あの人に続きの台詞を計算してあげたの。……ほら、帰るって。', '刚才那个人看你的眼神，我读懂了。放心，我什么也没做，只是帮她把接下来的台词算好了。……看，她说要回去了。', '笑着帮人算好台词'),
+    _l('yja-t5-jealous-90', 'ja', 5, 'jealous', 90, 'ねえ、私がなぜ笑ってると思う？……このゲーム、他の人の結末は全部消しておいたの。残ったルートは一つだけ。あなたが振り向けば、私がいる。', '你猜我为什么在笑？……这场游戏里，其他人的结局我都已经删掉了。剩下的路线只有一条：你回过头，我就在那里。', '疯批终盘的微笑'),
+    _l('yja-t5-possessive-15', 'ja', 5, 'possessive', 15, 'ねえ、選択肢は二つだけ。今日も私の隣にいるか、明日も私の隣にいるか。……ゆっくり選んでいいよ。', '我给你两个选项：今天也待在我身边，或者明天也待在我身边。……慢慢选就好。', '笑眼递出两个选项'),
+    _l('yja-t5-possessive-40', 'ja', 5, 'possessive', 40, 'ルールは一つだけ。あなたが勝ったら、一日だけ自由にしてあげる。負けたら、明日も明後日も私の予定に組み込まれるの。', '规则只有一条：你要是赢了，我就放你自由一天；要是输了，明天和后天就都排进我的日程。', '笑盈盈宣布规则'),
+    _l('yja-t5-possessive-65', 'ja', 5, 'possessive', 65, '攻略本もセーブデータも、全部私が書いたの。あなたがどのページに進んでも、先に私が待ってる。', '攻略本也好，存档数据也好，全是我写的。无论你翻到哪一页，我都会提前等在那里。', '笑着翻开攻略本'),
+    _l('yja-t5-possessive-90', 'ja', 5, 'possessive', 90, '選ぶのは自由だよ。ただ、どの道を選んでも、行き着く先には同じ結末が待ってるの。……ああ、私のこと、狂ってるって言っていいよ。', '选哪条路都随你。只不过不管你选哪条路，尽头都有同一个结局在等着。……啊，说我疯了也可以哦。', '含笑把疯狂说出口'),
+    _l('yja-t5-watch-15', 'ja', 5, 'watch', 15, '玄関で二秒だけ止まってから入ってきたね。なんて言おうか迷ってたんでしょ？……予想通り。', '你在玄关停了两秒才进来。是在犹豫怎么开口吧？……果然不出所料。', '笑看你停在门口'),
+    _l('yja-t5-watch-40', 'ja', 5, 'watch', 40, '次はごめんって言うでしょ。その次は言い訳で、そのあとは甘え。……ぜんぶ予想通りだから、先に結論だけ言うね。私のこと、好きでしょ？', '接下来你会说对不起吧。然后是借口，再然后就是撒娇。……全都在我预料之中，所以我先说结论吧：你喜欢我，对吧？', '笑着抢先说出答案'),
+    _l('yja-t5-watch-65', 'ja', 5, 'watch', 65, 'あなたが拒むときは、いつも唇をちょっと噛むの。……知ってるよ、最初から。だから先に、やわらかい言い方を用意しておいたの。', '你想拒绝的时候，总是会先咬一下嘴唇。……我早就知道了。所以我提前准备好了最软的说法。', '先一步把台阶递上'),
+    _l('yja-t5-watch-90', 'ja', 5, 'watch', 90, 'あなたの次の台詞、脚本にもう書いてあるよ。……ねえ、私が書いてないことを一つだけ言ってみて？', '你的下一句台词，我已经写在剧本里了。……来，试着说一句我没写过的？', '笑看你念下一句'),
+    _l('yja-t5-sweet-15', 'ja', 5, 'sweet', 15, '今日のお茶、わざと砂糖を多めに入れておいたの。……ただの小さな仕掛け。これから他のお店で飲むお茶、全部これより薄く感じると思うよ。', '今天的茶，我故意多放了些糖。……只是个小把戏。以后在别处喝到的茶，大概都会觉得比这淡吧。', '温柔地喂你一颗糖'),
+    _l('yja-t5-sweet-40', 'ja', 5, 'sweet', 40, 'ルールは簡単。選択肢は二つ。一、今日の時間を全部ちょうだい。二、今日の予定は全部わたしが決める。……どっちを選んでも、幸せにしてあげるね。', '规则很简单。选项有两个：一，今天的时间全都给我；二，今天的安排全由我来定。……不管选哪个，我都会让你幸福的。', '笑着递上选择题'),
+    _l('yja-t5-sweet-65', 'ja', 5, 'sweet', 65, 'あなたが心を許すタイミングは、最初から全部わたしが計算しておいたの。……自分で選んだと思った？その階段、前もって用意したんだよ。', '你会心软的时机，从一开始我就全算好了。……以为是自己选的？那道台阶，我提前给你备好了。', '笑着给你铺好台阶'),
+    _l('yja-t5-sweet-90', 'ja', 5, 'sweet', 90, 'なんで笑ってるか、わかる？このゲーム、ルールもセーブも結末も、最初からわたしが決めてるの。あなたはただ負けて、甘やかされればいいの。', '你猜我为什么在笑？这场游戏，规则、存档、结局，从一开始就全是我定好的。你只要负责输，然后被我宠着就好了。', '笑着宣布必胜结局'),
+    _l('yja-t5-abandon-15', 'ja', 5, 'abandon', 15, '行くんだ？いいよ。エレベーターを押して、笑って見送ってあげる。……どうして私が落ち着いてるか、わかる？結末は最初から予想通りだったから。', '要走了？行啊。我替你按了电梯，笑着送你出门。……你知道我为什么这么从容吗？因为结局从一开始就和我预想的一样。', '笑眯眯地按电梯'),
+    _l('yja-t5-abandon-40', 'ja', 5, 'abandon', 40, '行くのはいいよ。でも私のルールで選んで。一、今行く。二、これを飲んでから行く。三、今の言葉をなかったことにする。……計算通り、三番でしょ。', '要走可以。不过走之前，先按我的规则选一次：一，现在就走；二，喝完这杯再走；三，把刚才的话当没说过。……我算准了，你会选第三条。', '温柔地定下规则'),
+    _l('yja-t5-abandon-65', 'ja', 5, 'abandon', 65, 'あなたの三歩、最初から計算済み。一歩目で心が揺れ、二歩目で戻る口実を探し、三歩目で鍵を忘れたふり。……三歩目で待ってるね。', '你出门以后的三步，我早就替你算好了：第一步你会心软，第二步你会找个借口回来，第三步你会假装只是忘拿钥匙。……别急，我等你走到第三步。', '笃定地等你走完'),
+    _l('yja-t5-abandon-90', 'ja', 5, 'abandon', 90, 'なんであっさり行かせてあげるか、わかる？このゲーム、もう私の勝ち。行くのはただの寄り道で、結末は一つだけ——あなたが笑って戻ってくるの。', '你猜，我为什么这么痛快就放你走？因为这场游戏我赢定了——离开只是支线，结局只有一个：你笑着走回来。', '笑眯眯地宣布结局'),
+    _l('yen-t5-clingy-15', 'en', 5, 'clingy', 15, "I timed the tea to the exact minute you'd walk back in. You didn't think I was just waiting, did you? I calculated it.", '我把茶温得刚刚好，正好是你进门的那一分钟。你不会以为我只是在等吧？我算好的。', '游刃有余地设局'),
+    _l('yen-t5-clingy-40', 'en', 5, 'clingy', 40, "I've planned your whole day: when you'll think of me, when you'll miss me, when you'll walk back through that door. Relax. Every step is calculated.", '我已经把你的一整天安排好了：你什么时候会想起我，什么时候会想我，什么时候会从那扇门走回来。别紧张，每一步我都算好了。', '漫不经心地布局'),
+    _l('yen-t5-clingy-65', 'en', 5, 'clingy', 65, "Think you walked through that door on your own? It was open from the start. I calculated when you'd miss me. Your soft heart was always part of the plan.", '你以为是你自己走进那扇门的？门从一开始就开着。我算准了你什么时候会想我。你的心软，一直都在我的计划里。', '温柔地拆穿心软'),
+    _l('yen-t5-clingy-90', 'en', 5, 'clingy', 90, "I wrote this guide from the start: step one, get used to me. Step two, you can't leave. Don't flip ahead. The last page says you chose to stay.", '这本攻略我从一开始就写好了：第一步，习惯我；第二步，离不开我。别往前翻了，最后一页写着：你自愿留下。', '疯批终盘的轻快'),
+    _l('yen-t5-jealous-15', 'en', 5, 'jealous', 15, "That person seems nice. That's why I gave her a small part with one line, then an early exit. The rest of the script is just us.", '刚才那个人看起来不错。所以我只给了她一句台词的小角色，然后早点退场。剩下的剧本，只有我们两个。', '轻笑着写好退场'),
+    _l('yen-t5-jealous-40', 'en', 5, 'jealous', 40, "I'm not angry. That person just stood in the wrong spot in my little play. Call it a stage trick: now the whole scene is just the two of us.", '我没有生气。只是刚才那个人，站错了位置——在我的小剧场里。就当是个舞台的小把戏吧：现在整场戏只剩我们两个。', '不动声色地改戏'),
+    _l('yen-t5-jealous-65', 'en', 5, 'jealous', 65, "I saw how she looked at you. Relax, I didn't do anything to her. I just calculated her next few lines, and every one ends with her walking away on her own.", '我看到她看你的眼神了。放心，我什么也没对她做。我只是算准了她接下来的几句台词，每一句都会以她自己走开收尾。', '笑意里替她改台词'),
+    _l('yen-t5-jealous-90', 'en', 5, 'jealous', 90, 'Why am I smiling? I deleted every other ending in this game. One route left, and it ends with you turning around to find me. Exactly as planned.', '你猜我为什么在笑？这场游戏里，其他的结局我都删掉了。只剩一条路线：你回过头，就会看见我。一切都如计划所料。', '笑着删掉其他结局'),
+    _l('yen-t5-possessive-15', 'en', 5, 'possessive', 15, "I'll give you two options: stay with me today, or stay with me tomorrow. Take your time. I'm not in a hurry.", '我给你两个选项：今天陪我，或者明天陪我。慢慢选，我不急。', '轻笑着给出选项'),
+    _l('yen-t5-possessive-40', 'en', 5, 'possessive', 40, "The rules are simple: win once, and I'll let you go for a day; lose once, and tomorrow belongs to me.", '规则很简单：你赢一次，我就放你自由一天；你输一次，明天就归我了。', '笑着定下游戏规则'),
+    _l('yen-t5-possessive-65', 'en', 5, 'possessive', 65, "I wrote the guide and kept the save file. Every page you turn to has the same ending on the back, and I'm already waiting there.", '攻略是我写的，存档也是我留的。不管你翻到哪一页，背面都是同一个结局，而我早就在那儿等着了。', '笑着翻到下一页'),
+    _l('yen-t5-possessive-90', 'en', 5, 'possessive', 90, "I'm crazy, but I'm fair. I wrote the script, and there's only one ending: you, smiling, staying with me. Want to change it? Sure — I'll deal the next round.", '我疯，但很讲道理。剧本是我写的，结局只有一个：你笑着留在我身边。想改？可以啊，下一局还是我来发牌。', '温柔地念出结局'),
+    _l('yen-t5-watch-15', 'en', 5, 'watch', 15, "You stopped in the doorway for two seconds before you came in. You were deciding how to start, weren't you? ...I guessed.", '你在门口停了两秒才进来。是在想怎么开口吧？……我猜到了。', '笑着等你推门开口'),
+    _l('yen-t5-watch-40', 'en', 5, 'watch', 40, "Next you'll say you're sorry. Then comes the excuse, then the pout. ...All of it was calculated, so let me skip ahead: you like me, don't you?", '接下来你会说对不起。然后是借口，再然后是撒娇。……全都在我算好的范围内，所以我先说结论吧：你喜欢我，对吧？', '笑着替你说出答案'),
+    _l('yen-t5-watch-65', 'en', 5, 'watch', 65, 'You always bite your lip just before you say no. I calculated that, so I had a gentle way out waiting at your feet before you could speak.', '你想拒绝的时候总是先咬一下嘴唇。我算准了，所以在你开口前，就把软台阶递到了你脚边。', '抢先一步备好台阶'),
+    _l('yen-t5-watch-90', 'en', 5, 'watch', 90, "Your next line is already written in my script. ...Go on, try saying something I didn't write.", '你的下一句台词，我已经写在剧本里了。……来，试着说一句我没写过的？', '笑着念出你的台词'),
+    _l('yen-t5-sweet-15', 'en', 5, 'sweet', 15, "Today's tea — I deliberately added an extra spoon of sugar. …No reason. Just a little trick, so every cup you drink elsewhere tastes a little less right.", '今天的茶，我故意多放了一勺糖。……没什么原因，只是个小把戏，想让你在别处喝到的每一杯，都觉得差那么一点。', '温柔地喂你一颗糖'),
+    _l('yen-t5-sweet-40', 'en', 5, 'sweet', 40, "One rule, two options. Option one: you give me all of today. Option two: I decide how today goes. …Take your time. I already know which one you'll pick.", '规则很简单，两个选项。选项一：今天的时间都交给我。选项二：今天的安排由我来定。……慢慢选，我早就知道你会选哪个。', '笑着递上选择题'),
+    _l('yen-t5-sweet-65', 'en', 5, 'sweet', 65, 'Your softness is calculated — planned out long before you even feel it. Thought you chose to stay? I just laid the steps under your feet and waited.', '你的每一次心软，都是被算好的——早在你察觉之前，我就计划好了。以为是自己选择了留下？我只是把台阶铺到了你脚下，然后等着你走下来。', '笑着给你铺好台阶'),
+    _l('yen-t5-sweet-90', 'en', 5, 'sweet', 90, "Wondering why I'm smiling? This game — the rules, the save, the ending — all mine from the start. All you have to do is lose to me, and let me spoil you.", '你猜我为什么在笑？这场游戏——规则、存档、结局——从一开始就全是我的。你只要负责输给我，然后被我宠着就好了。', '笑着宣布必胜结局'),
+    _l('yen-t5-abandon-15', 'en', 5, 'abandon', 15, "Leaving? Sure. I'll call the elevator for you and see you off with a smile. …Wondering why I'm so calm? Because I guessed the ending from the start.", '要走了？行啊。我替你按了电梯，笑着送你出门。……想知道我为什么这么从容吗？因为结局我早就猜中了。', '笑里藏钩的从容'),
+    _l('yen-t5-abandon-40', 'en', 5, 'abandon', 40, "Go on, I won't stop you. But first, a game by my rules: one, leave now; two, finish this cup first; three, take it back. …I calculated it. You'll pick three.", '要走可以，我不拦你。不过先按我的规则玩个游戏：一，现在就走；二，喝完这杯再走；三，把刚才的话收回去。……我算准了，你会选第三条。', '从容地定下规则'),
+    _l('yen-t5-abandon-65', 'en', 5, 'abandon', 65, "I planned your first three steps: you'll soften, find an excuse to come back, pretend you only forgot your keys. …Don't rush. I'll be waiting at step three.", '你出门以后的三步，我早就替你算好了：第一步你会心软，第二步你会找个借口回来，第三步你会假装只是忘拿钥匙。……别急，我等你走到第三步。', '温柔地剧透三步'),
+    _l('yen-t5-abandon-90', 'en', 5, 'abandon', 90, "Why am I letting you go so easily? Because I already know how this game ends: I win. Leaving's a side route — one ending only: you, walking back with a smile.", '你猜，我为什么这么痛快就放你走？因为这场游戏我赢定了——离开只是支线，结局只有一个：你笑着走回来。', '轻笑着摊开底牌'),
 )
 # END GENERATED BANK
 
@@ -807,7 +812,7 @@ _BAND4_BY_TIER: dict[int, str] = {
     2: "档位内拉满——这一档里最酸的说法，尾音压低，赌气更明显",
     3: "档位内拉满——温柔但不容拒绝，句尾轻轻加重",
     4: "档位内拉满——声音放轻、停顿拉长，越平静越让人背后发凉",
-    5: "档位内拉满——像念誓言，关键词轻到像耳语，停顿比说话更有压迫感，说完停半秒",
+    5: "档位内拉满——把腹黑和疯气开到最大：笑着说最要命的话，像掌控全局的终盘 BOSS；不要越界",
 }
 
 

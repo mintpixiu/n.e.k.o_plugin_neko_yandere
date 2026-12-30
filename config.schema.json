@@ -10,7 +10,7 @@
         "default_tier": {
           "type": "integer",
           "title": "默认档位",
-          "description": "当前生效的档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 / 4 极限·黑化 / 5 MAX·病娇全开。",
+          "description": "当前生效的档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 / 4 极限·黑化 / 5 MAX·疯批病娇。",
           "minimum": 1,
           "maximum": 5,
           "default": 2,
@@ -21,10 +21,10 @@
             "ko": "기본 단계"
           },
           "x-description-i18n": {
-            "zh-CN": "当前生效的档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 / 4 极限·黑化 / 5 MAX·病娇全开。",
-            "en": "The active tier: 1 Mild · Clingy / 2 Moderate · Jealous / 3 Heavy · Possessive / 4 Extreme · Darkening / 5 MAX · Full Yandere.",
-            "ja": "現在の段階：1 軽度・甘え / 2 中度・嫉妬 / 3 重度・独占 / 4 極限・黒化 / 5 MAX・ヤンデレ全開。",
-            "ko": "현재 적용되는 단계: 1 경도·응석 / 2 중도·질투 / 3 중증·점유 / 4 극한·흑화 / 5 MAX·얀데레 전개."
+            "zh-CN": "当前生效的档位：1 轻度·撒娇 / 2 中度·吃醋 / 3 重度·占有 / 4 极限·黑化 / 5 MAX·疯批病娇。",
+            "en": "The active tier: 1 Mild · Clingy / 2 Moderate · Jealous / 3 Heavy · Possessive / 4 Extreme · Darkening / 5 MAX · Unhinged Yandere.",
+            "ja": "現在の段階：1 軽度・甘え / 2 中度・嫉妬 / 3 重度・独占 / 4 極限・黒化 / 5 MAX・狂気ヤンデレ。",
+            "ko": "현재 적용되는 단계: 1 경도·응석 / 2 중도·질투 / 3 중증·점유 / 4 극한·흑화 / 5 MAX·광기 얀데레."
           }
         },
         "tier1_weight": {
@@ -110,7 +110,7 @@
         "tier5_weight": {
           "type": "integer",
           "title": "第 5 档进度条",
-          "description": "第 5 档（MAX·病娇全开）自己的 0-100 进度条：只在该档位内部调节轻重，不会越出内容边界。",
+          "description": "第 5 档（MAX·疯批病娇）自己的 0-100 进度条：只在该档位内部调节轻重，不会越出内容边界。",
           "minimum": 0,
           "maximum": 100,
           "default": 80,
@@ -121,10 +121,10 @@
             "ko": "5단계 바"
           },
           "x-description-i18n": {
-            "zh-CN": "第 5 档（MAX·病娇全开）自己的 0-100 进度条：只在该档位内部调节轻重，不会越出内容边界。",
-            "en": "Tier 5's own 0-100 bar (MAX · Full Yandere): it only adjusts the tone inside this tier and never crosses the content boundary.",
-            "ja": "第 5 段階（MAX・ヤンデレ全開）専用の 0〜100 バー。この段階の中の強弱だけを調整し、内容の一線は越えません。",
-            "ko": "5단계(MAX·얀데레 전개) 전용 0~100 바. 이 단계 안의 강약만 조절하며 내용 경계를 넘지 않습니다."
+            "zh-CN": "第 5 档（MAX·疯批病娇）自己的 0-100 进度条：只在该档位内部调节轻重，不会越出内容边界。",
+            "en": "Tier 5's own 0-100 bar (MAX · Unhinged Yandere): it only adjusts the tone inside this tier and never crosses the content boundary.",
+            "ja": "第 5 段階（MAX・狂気ヤンデレ）専用の 0〜100 バー。この段階の中の強弱だけを調整し、内容の一線は越えません。",
+            "ko": "5단계(MAX·광기 얀데레) 전용 0~100 바. 이 단계 안의 강약만 조절하며 내용 경계를 넘지 않습니다."
           }
         },
         "default_language": {
