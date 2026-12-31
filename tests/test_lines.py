@@ -102,22 +102,28 @@ def test_vocabulary_and_tiers() -> None:
 
 def test_bank_totals() -> None:
     counts = lines.counts()
-    assert counts["total"] == 360
+    assert counts["total"] == 408
     assert counts["total"] == len(lines.LINES)
-    assert counts["by_language"] == {"zh": 120, "ja": 120, "en": 120}
-    assert counts["by_tier"] == {"1": 72, "2": 72, "3": 72, "4": 72, "5": 72}
-    assert counts["by_mood"] == {mood: 60 for mood in lines.MOODS}
+    assert counts["by_language"] == {"zh": 136, "ja": 136, "en": 136}
+    assert counts["by_tier"] == {"1": 72, "2": 72, "3": 72, "4": 72, "5": 120}
+    assert counts["by_mood"] == {
+        "clingy": 60,
+        "jealous": 60,
+        "possessive": 84,
+        "watch": 60,
+        "sweet": 60,
+        "abandon": 84,
+    }
     for tier in lines.TIERS:
         for lang in lines.LANGUAGES:
-            assert len([line for line in lines.LINES if line.tier == tier and line.lang == lang]) == 24
+            expected = 40 if tier == 5 else 24
+            assert len([line for line in lines.LINES if line.tier == tier and line.lang == lang]) == expected
 
 
 def test_bank_grid_is_complete() -> None:
-    seen: set[tuple[int, str, str, int]] = set()
-    for line in lines.LINES:
-        key = (line.tier, line.lang, line.mood, line.heat)
-        assert key not in seen, f"duplicate grid cell {key}"
-        seen.add(key)
+    from collections import Counter
+
+    counts = Counter((line.tier, line.lang, line.mood, line.heat) for line in lines.LINES)
     expected = {
         (tier, lang, mood, heat)
         for tier in lines.TIERS
@@ -125,17 +131,24 @@ def test_bank_grid_is_complete() -> None:
         for mood in lines.MOODS
         for heat in HEATS
     }
-    assert seen == expected
+    assert set(counts) == expected
+    for key, count in counts.items():
+        tier, _lang, mood, _heat = key
+        if tier == 5 and mood in {"possessive", "abandon"}:
+            # MAX possessive/abandon carry 3 lines per cell (1 base + 2 extra).
+            assert count == 3, key
+        else:
+            assert count == 1, key
 
 
 def test_ids_are_stable_and_unique() -> None:
     ids: set[str] = set()
     for line in lines.LINES:
-        pattern = rf"^y{line.lang}-t{line.tier}-{line.mood}-{line.heat}$"
+        pattern = rf"^y{line.lang}-t{line.tier}-{line.mood}-{line.heat}(?:-\d+)?$"
         assert re.fullmatch(pattern, line.id), line.id
         assert line.id not in ids, f"duplicate id {line.id}"
         ids.add(line.id)
-    assert len(ids) == 360
+    assert len(ids) == 408
 
 
 def test_text_quality_and_safety() -> None:
@@ -207,6 +220,21 @@ def test_selector_avoids_immediate_repeats() -> None:
     assert len(selector.recent_ids) <= 12
 
 
+def test_selector_rotates_instead_of_random_repeats() -> None:
+    # tier 1 abandon has 4 zh lines: the first four picks must be distinct and
+    # the fifth wraps to the least-recently-used line (the first one).
+    small = lines.YandereSelector(rng=random.Random(21))
+    ids = [small.select(language="zh", mood="abandon", tier=1, weight=100).id for _ in range(5)]
+    assert len(set(ids[:4])) == 4, ids
+    assert ids[4] == ids[0], ids
+
+    # MAX abandon has 12 zh lines: a full cycle must use all 12 before repeating.
+    big = lines.YandereSelector(rng=random.Random(22))
+    ids = [big.select(language="zh", mood="abandon", tier=5, weight=100).id for _ in range(13)]
+    assert len(set(ids[:12])) == 12, ids
+    assert ids[12] == ids[0], ids
+
+
 def test_bundle_keeps_one_language_and_returns_count() -> None:
     selector = lines.YandereSelector(rng=random.Random(5))
     bundle = selector.select_bundle(
@@ -261,6 +289,10 @@ def test_normalize_helpers() -> None:
     assert lines.clamp_pause(0) == 1
     assert lines.clamp_pause(9999) == 720
     assert lines.infer_mood("你刚才在看谁") == "jealous"
+    assert lines.infer_mood("控制欲强一点") == "possessive"
+    assert lines.infer_mood("把我占为己有") == "possessive"
+    assert lines.infer_mood("我要走了") == "abandon"
+    assert lines.normalize_mood("控制欲") == "possessive"
     assert lines.infer_mood("") == "auto"
 
 
@@ -382,10 +414,10 @@ def test_tier_one_stays_normal() -> None:
 
 def test_tier_five_is_unhinged_and_scheming() -> None:
     tier_five = [line for line in lines.LINES if line.tier == 5]
-    assert len(tier_five) == 72
+    assert len(tier_five) == 120
     # The strongest band (heat 90) must all carry the MAX-tier (疯批腹黑) signature.
     top = [line for line in tier_five if line.heat == 90]
-    assert len(top) == 18
+    assert len(top) == 30
     for line in top:
         markers = TIER_SIGNATURES[5][line.lang]
         assert any(_has_marker(line, marker) for marker in markers), line.id
@@ -409,6 +441,7 @@ def test_delivery_prompt_contains_boundaries_and_the_line() -> None:
     assert "语言要求" in prompt
     assert "表演方式" in prompt
     assert "病态" in lines.YANDERE_RULES
+    assert "不要重复你上一轮说过的句子" in prompt
 
     top = next(item for item in lines.LINES if item.tier == 5 and item.heat == 90 and item.lang == "zh")
     top_prompt = lines.delivery_prompt(top, tier=5, weight=100)
@@ -423,6 +456,16 @@ def test_delivery_prompt_contains_boundaries_and_the_line() -> None:
     assert extra.text in bundle_prompt
     assert lines.YANDERE_RULES in bundle_prompt
     assert "{MASTER_NAME}" in bundle_prompt
+
+
+def test_possessive_prompt_emphasises_control_and_devotion() -> None:
+    line = next(item for item in lines.LINES if item.tier == 5 and item.mood == "possessive")
+    prompt = lines.delivery_prompt(line, tier=5, weight=100)
+    assert "占有与控制" in prompt
+    assert "占为己有" in prompt
+    assert "深爱到发疯" in prompt
+    assert "不威胁" in prompt
+    assert "不要重复你上一轮说过的句子" in prompt
 
 
 def test_payload_shape() -> None:
@@ -442,17 +485,23 @@ def test_payload_shape() -> None:
 
 def test_library_summary_filters() -> None:
     data = lines.library_summary()
-    assert data["total"] == 360
+    assert data["total"] == 408
     assert len(data["samples"]) <= 4
 
     japanese = lines.library_summary(language="ja")
-    assert japanese["filtered"] == 120
+    assert japanese["filtered"] == 136
 
     top = lines.library_summary(tier=5)
-    assert top["filtered"] == 72
+    assert top["filtered"] == 120
 
     watch = lines.library_summary(mood="watch")
     assert watch["filtered"] == 60
+
+    possessive = lines.library_summary(mood="possessive")
+    assert possessive["filtered"] == 84
+
+    abandon = lines.library_summary(mood="abandon")
+    assert abandon["filtered"] == 84
 
     combo = lines.library_summary(language="en", tier=4, mood="sweet")
     assert combo["filtered"] == 4
@@ -460,9 +509,10 @@ def test_library_summary_filters() -> None:
 
 
 def test_iter_lines() -> None:
-    assert len(list(lines.iter_lines(language="zh"))) == 120
+    assert len(list(lines.iter_lines(language="zh"))) == 136
     assert len(list(lines.iter_lines(tier=3))) == 72
-    assert len(list(lines.iter_lines(mood="possessive"))) == 60
+    assert len(list(lines.iter_lines(mood="possessive"))) == 84
+    assert len(list(lines.iter_lines(mood="abandon"))) == 84
     assert len(list(lines.iter_lines(language="en", tier=2, mood="clingy"))) == 4
 
 
@@ -470,11 +520,16 @@ def test_abandon_mood_is_fully_authored() -> None:
     assert "abandon" in lines.MOODS
     assert lines.MOOD_LABELS["abandon"]
     abandon = [line for line in lines.LINES if line.mood == "abandon"]
-    assert len(abandon) == 60
+    assert len(abandon) == 84
     for tier in lines.TIERS:
         for lang in lines.LANGUAGES:
             cell = [line for line in abandon if line.tier == tier and line.lang == lang]
-            assert sorted(line.heat for line in cell) == sorted(HEATS)
+            if tier == 5:
+                assert len(cell) == 12, (tier, lang)
+                for heat in HEATS:
+                    assert sum(1 for line in cell if line.heat == heat) == 3, (tier, lang, heat)
+            else:
+                assert sorted(line.heat for line in cell) == sorted(HEATS)
     for line in abandon:
         for higher in range(line.tier + 1, 6):
             for marker in TIER_EXCLUSIVE[higher][line.lang]:

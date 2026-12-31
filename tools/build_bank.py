@@ -40,10 +40,20 @@ def load_lines() -> list[dict]:
         assert data.get("tier") == tier, f"{path}: tier mismatch"
         lines = data.get("lines")
         assert isinstance(lines, list), f"{path}: lines missing"
-        assert len(lines) == len(LANGUAGES) * len(MOODS) * len(HEATS), (
-            f"{path}: expected 60 lines, got {len(lines)}"
-        )
+        expected_combos = {
+            (lang, mood, heat)
+            for lang in LANGUAGES
+            for mood in MOODS
+            for heat in HEATS
+        }
+        # Tiers 1-4 hold exactly the 3x6x4 grid; MAX (tier 5) also carries extra
+        # lines in the possessive and abandon moods (more variety / less repeats).
+        if tier != 5:
+            assert len(lines) == len(expected_combos), (
+                f"{path}: expected {len(expected_combos)} lines, got {len(lines)}"
+            )
         seen: set[tuple] = set()
+        texts: list[str] = []
         for item in lines:
             lang = item.get("lang")
             mood = item.get("mood")
@@ -55,9 +65,9 @@ def load_lines() -> list[dict]:
             assert lang in LANGUAGES, f"{path}: bad lang {lang!r}"
             assert mood in MOODS, f"{path}: bad mood {mood!r}"
             assert heat in HEATS, f"{path}: bad heat {heat!r}"
-            assert key not in seen, f"{path}: duplicate combo {key}"
             seen.add(key)
             assert text, f"{path}: empty text {key}"
+            texts.append(text)
             if lang != "zh":
                 assert meaning, f"{path}: missing meaning {key}"
             for banned in BANNED:
@@ -67,6 +77,10 @@ def load_lines() -> list[dict]:
                 "lang": lang, "tier": tier, "mood": mood, "heat": heat,
                 "text": text, "meaning": meaning, "tone": tone,
             })
+        assert seen >= expected_combos, (
+            f"{path}: missing combos {sorted(expected_combos - seen)}"
+        )
+        assert len(texts) == len(set(texts)), f"{path}: duplicate texts"
     lang_order = {code: index for index, code in enumerate(LANGUAGES)}
     mood_order = {code: index for index, code in enumerate(MOODS)}
     rows.sort(key=lambda row: (
@@ -80,8 +94,12 @@ def load_lines() -> list[dict]:
 
 def render(rows: list[dict]) -> str:
     out = [BEGIN, "LINES: tuple[YandereLine, ...] = ("]
+    occurrence: dict[tuple, int] = {}
     for row in rows:
-        line_id = f"y{row['lang']}-t{row['tier']}-{row['mood']}-{row['heat']}"
+        base = f"y{row['lang']}-t{row['tier']}-{row['mood']}-{row['heat']}"
+        key = (row["lang"], row["tier"], row["mood"], row["heat"])
+        occurrence[key] = occurrence.get(key, 0) + 1
+        line_id = base if occurrence[key] == 1 else f"{base}-{occurrence[key]}"
         out.append(
             "    _l("
             f"{line_id!r}, {row['lang']!r}, {row['tier']}, {row['mood']!r}, "

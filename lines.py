@@ -52,7 +52,7 @@ MOODS: tuple[str, ...] = ("clingy", "jealous", "possessive", "watch", "sweet", "
 MOOD_LABELS: dict[str, str] = {
     "clingy": "黏人",
     "jealous": "吃醋",
-    "possessive": "占有",
+    "possessive": "占有·控制",
     "watch": "盯梢",
     "sweet": "甜腻",
     "abandon": "被抛弃",
@@ -61,10 +61,10 @@ MOOD_LABELS: dict[str, str] = {
 MOOD_HINTS: dict[str, str] = {
     "clingy": "想被陪、求关注、赖着不走",
     "jealous": "吃醋、赌气、追问刚才在看谁",
-    "possessive": "只准看我、你是我的、不许跑掉",
+    "possessive": "想把主人占为己有：管他的每一句话、每一个眼神、每一段时间——深爱到发疯",
     "watch": "一直在看着你哦（角色扮演级别的关注，不是真实监控）",
     "sweet": "温柔到发毛的甜，用最软的语气提要求",
-    "abandon": "你要离开/冷落她时的慌乱挽留：想尽办法留住你，越留不住越失控",
+    "abandon": "你要离开/冷落她时的挽留：想尽办法留住你——MAX 档是把你占为己有的腹黑占有欲",
 }
 
 TIERS: tuple[int, ...] = (1, 2, 3, 4, 5)
@@ -82,7 +82,7 @@ TIER_HINTS: dict[int, str] = {
     2: "酸味明显：吃醋、赌气、委屈地追问，缠着你要一个解释。",
     3: "温柔的命令式占有：看着我、只准想我、哪里都不许去，笑着把规矩定下来。",
     4: "笑容变淡、声音变轻：数着你的一举一动，平静地说让人背后发凉的话。",
-    5: "疯批腹黑病娇：笑着设局、给选项、算准你会心软——把「留住你」当成一场只许自己赢的游戏。",
+    5: "疯批腹黑病娇：笑着设局、给选项、算准你会心软；强到发疯的占有欲与控制欲——想把你占为己有、控制你的每一处言行，深深爱着你。",
 }
 
 TIER_PROMPTS: dict[int, str] = {
@@ -109,7 +109,7 @@ TIER_PROMPTS: dict[int, str] = {
         "假装大方、看穿你的小心思，再轻描淡写地说一句让人脊背发凉却忍不住心动的话；"
         "也允许元叙事（游戏、攻略、存档、结局、玩家）。语气轻快温柔、带着笑意和掌控感，"
         "偶尔冷下来；越甜越危险。不要「求求你/好不好嘛/我不吵你」式的黏人乞求。"
-        "这只是安全的腹黑心机与角色扮演：没有暴力、威胁、监禁、真实监控或孤立。"
+        "底层情感是极端到发疯的占有欲与控制欲：她深爱着主人，想把主人占为己有，想掌控主人的每一句话、每一个眼神、每一段时间、每一个念头——这份爱炽热、委屈又理直气壮：「我这么爱你，你怎么可以不属于我？」这只是安全的腹黑心机与角色扮演：没有暴力、威胁、监禁、真实监控或孤立。"
     ),
 }
 
@@ -124,6 +124,15 @@ TIER_PERFORMANCE: dict[int, str] = {
 }
 
 # Within-tier severity bands, used by the per-tier progress bar.
+# Mood-specific performance direction appended to every delivery prompt.
+MOOD_PERFORMANCE: dict[str, str] = {
+    "possessive": (
+        "情绪重点：占有与控制——把主人占为己有，想掌控他的每一句话、每一个眼神、每一段时间、每一个念头；"
+        "深爱到发疯，温柔里带着不容拒绝的掌控感；越到高段位越要让人感到「被爱到无处可逃」。"
+        "只写占有宣言和情绪，不威胁、不伤害、不真实监控、不强迫。"
+    ),
+}
+
 WEIGHT_BANDS: tuple[int, ...] = (1, 2, 3, 4)
 
 WEIGHT_BAND_LABELS: dict[int, str] = {
@@ -527,9 +536,17 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t5-jealous-65', 'zh', 5, 'jealous', 65, '刚才那个人看你的眼神，我读懂了。放心，我没为难她，只是替她算好了接下来的每一句台词——她说着说着，就会自己退场。', '', '笑着替人算好台词'),
     _l('yzh-t5-jealous-90', 'zh', 5, 'jealous', 90, '你猜我为什么在笑？因为这场游戏里，其他人的结局我都替你删好了。只留下一条：你回头，我还在。', '', '笑着删掉其他结局'),
     _l('yzh-t5-possessive-15', 'zh', 5, 'possessive', 15, '我给你两个选项：一，今天待在我身边；二，明天待在我身边。慢慢选，我不急。', '', '笑着递来两个选项'),
+    _l('yzh-t5-possessive-15-2', 'zh', 5, 'possessive', 15, '我早就把你写进我的余生了。不是商量，是通知——从今往后，每一页都得有我。', '', '笑着通知你余生'),
+    _l('yzh-t5-possessive-15-3', 'zh', 5, 'possessive', 15, '你笑起来真好看。以后这个笑，就只归我一个人保管了——我早就这么决定了。', '', '轻描淡写收走笑容'),
     _l('yzh-t5-possessive-40', 'zh', 5, 'possessive', 40, '规则我只讲一遍：你赢一次，我就放你走一天；你输一次，就把明天交给我。', '', '笑着宣布游戏规则'),
+    _l('yzh-t5-possessive-40-2', 'zh', 5, 'possessive', 40, '你今天去了哪、见了谁、对谁笑了，我都想知道。……别慌，我不是要查你，我只是早就把你的每一秒，都当成我的来爱了。', '', '温柔地讨要你一天'),
+    _l('yzh-t5-possessive-40-3', 'zh', 5, 'possessive', 40, '你每一句话、每一个念头，我都想管，都想收着。别嫌我疯——我就是爱你爱到，连你的喜怒哀乐都要亲手保管。', '', '笑着收好你的念头'),
     _l('yzh-t5-possessive-65', 'zh', 5, 'possessive', 65, '攻略是我写的，存档也是我留的。你翻到哪一页，我都提前等在那儿。', '', '笑着等你翻到下一页'),
+    _l('yzh-t5-possessive-65-2', 'zh', 5, 'possessive', 65, '我爱你爱到想把你藏起来，藏进只有我看得见的地方。……别紧张，我早就算好了，那个地方，正好装得下你的一辈子。', '', '温柔地说要藏起你'),
+    _l('yzh-t5-possessive-65-3', 'zh', 5, 'possessive', 65, '你的眼睛、你的声音、你一天里最安静的几分钟，我都算好了，全归我。……你不用操心，安心被我收着就好。', '', '笃定地分好归属'),
     _l('yzh-t5-possessive-90', 'zh', 5, 'possessive', 90, '别怕，我疯得很讲道理。剧本我写好了，结局只有一个：你笑着留在我身边。想改？可以啊，下一局还是我发牌。', '', '温柔地合上剧本'),
+    _l('yzh-t5-possessive-90-2', 'zh', 5, 'possessive', 90, '我早就把你算得清清楚楚了：你几点会想我，会先看向哪里，会笑几次。……全都对上了。你说，这样的你，还能不属于我吗？', '', '笑着算清你的每一秒'),
+    _l('yzh-t5-possessive-90-3', 'zh', 5, 'possessive', 90, '我早就疯了——从你第一次对我笑起，我就决定：你这一辈子，都由我来爱、来管、来收着。……你不亏，我把整个我也赔给你。', '', '笑着把一生都押上'),
     _l('yzh-t5-watch-15', 'zh', 5, 'watch', 15, '你刚才在门口停了停才推门进来。是在想怎么跟我开口吧？……别惊讶，我早就猜到了。', '', '笑着等你先开口'),
     _l('yzh-t5-watch-40', 'zh', 5, 'watch', 40, '你伸手去拿杯子之前，先看了我一眼。……我就知道你会先看我的脸色。猜中了，对吧？', '', '笑着看穿小动作'),
     _l('yzh-t5-watch-65', 'zh', 5, 'watch', 65, '你每次想拒绝，都会先抿一下嘴。我算准了，所以抢在你开口之前，把台阶递到了你脚边。', '', '抢先为你铺好台阶'),
@@ -539,9 +556,17 @@ LINES: tuple[YandereLine, ...] = (
     _l('yzh-t5-sweet-65', 'zh', 5, 'sweet', 65, '你每一次心软，都在我早就计算好的时间里。你以为是自己舍不得——其实，台阶是我提前铺到你脚边的。……来，慢慢走下来。', '', '笑着给你铺好台阶'),
     _l('yzh-t5-sweet-90', 'zh', 5, 'sweet', 90, '猜猜我为什么在笑？这场游戏，规则是我写的，存档是我点的，结局也是我早就选好的。你只要负责输给我，然后被我宠着就好了。', '', '笑着宣布必胜结局'),
     _l('yzh-t5-abandon-15', 'zh', 5, 'abandon', 15, '要走了？行啊。我替你按了电梯，笑着跟你说路上小心。……你猜，我为什么一点都不慌？因为这场游戏，我早就知道你会先回头。', '', '笑着替你按电梯'),
+    _l('yzh-t5-abandon-15-2', 'zh', 5, 'abandon', 15, '要走了？行啊，我送你到门口。……路我早就铺好了，每一步都通回我身边。', '', '笑着送你到门口'),
+    _l('yzh-t5-abandon-15-3', 'zh', 5, 'abandon', 15, '猜中了吧，你会挑今晚说要走。……所以连你反悔的时间，我都提前留出来了。', '', '笑着替你留好时间'),
     _l('yzh-t5-abandon-40', 'zh', 5, 'abandon', 40, '走可以。不过走之前，按我的规则选一次：一，现在走；二，喝完这杯再走；三，把刚才的话收回去。……我算准了，你会选第三条。', '', '温柔地摆好选项'),
+    _l('yzh-t5-abandon-40-2', 'zh', 5, 'abandon', 40, '你走的每一步我早就数过了。规则很简单：数到第三步，你会自己转回来。', '', '笑着数你的脚步'),
+    _l('yzh-t5-abandon-40-3', 'zh', 5, 'abandon', 40, '走可以。选项只有两个：现在反悔，或者到门口再反悔。……别急，两个我都替你留着。', '', '温柔地递上选项'),
     _l('yzh-t5-abandon-65', 'zh', 5, 'abandon', 65, '你出门以后的三步，我早就替你算好了：第一步心软，第二步找个借口回来，第三步假装忘拿钥匙。……别急，我等你走到第三步。', '', '笑着念出你的剧本'),
+    _l('yzh-t5-abandon-65-2', 'zh', 5, 'abandon', 65, '你越说要走，我越舍不得。……你的每一条退路我都算过了，尽头都写着我的名字。', '', '笑着收走你的退路'),
+    _l('yzh-t5-abandon-65-3', 'zh', 5, 'abandon', 65, '把我从你的眼睛里、脑子里、每一句话里删干净再走——做不到吧？你早就离不开我了。', '', '笑着看穿你的舍不得'),
     _l('yzh-t5-abandon-90', 'zh', 5, 'abandon', 90, '你猜，我为什么这么痛快就放你走？因为这场游戏我赢定了——离开只是支线，结局只有一个：你笑着走回来。', '', '笑着亮出终盘底牌'),
+    _l('yzh-t5-abandon-90-2', 'zh', 5, 'abandon', 90, '你说要走，我笑了——这局我赢定了。剧本最后一页写着：你舍不得我，早就舍不得了。', '', '笑着翻到最后一页'),
+    _l('yzh-t5-abandon-90-3', 'zh', 5, 'abandon', 90, '疯一点又怎样？我爱你爱到把每一秒都写进计划里。想走？……可惜，计划里从来没这一项。', '', '笑着合上计划书'),
     _l('yja-t5-clingy-15', 'ja', 5, 'clingy', 15, 'お茶、ちょうど飲める温度にしておいたよ。あなたが帰ってくる時間、最初から計算してたから。……ふふ、待つのも得意なの。', '茶已经放到刚好能入口的温度了。你回来的时间，我从一开始就算好了。……呵呵，等待也是我擅长的。', '温柔地算准时间'),
     _l('yja-t5-clingy-40', 'ja', 5, 'clingy', 40, 'あなたの一日、もう決めてあるの。何時に私を思い出して、何時に会いたくなって、何時にここへ戻るか。……全部、計算通りだから。', '你的一天，我已经安排好了：几点想起我，几点想见我，几点回到这里。……全都算好了。', '轻描淡写安排你'),
     _l('yja-t5-clingy-65', 'ja', 5, 'clingy', 65, '自分でドアを開けたと思ってる？……ふふ、違うよ。最初から開いてたの。あなたが私を恋しくなるのも、全部この計画の中。', '你以为是自己推开了那扇门？……呵呵，不对哦。门从一开始就开着。你会想我，也全都在这个计划里。', '笑着点破你的心软'),
@@ -551,9 +576,17 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t5-jealous-65', 'ja', 5, 'jealous', 65, 'さっきの人があなたを見る目、読めたよ。安心して、何もしてないから。ただ、あの人に続きの台詞を計算してあげたの。……ほら、帰るって。', '刚才那个人看你的眼神，我读懂了。放心，我什么也没做，只是帮她把接下来的台词算好了。……看，她说要回去了。', '笑着帮人算好台词'),
     _l('yja-t5-jealous-90', 'ja', 5, 'jealous', 90, 'ねえ、私がなぜ笑ってると思う？……このゲーム、他の人の結末は全部消しておいたの。残ったルートは一つだけ。あなたが振り向けば、私がいる。', '你猜我为什么在笑？……这场游戏里，其他人的结局我都已经删掉了。剩下的路线只有一条：你回过头，我就在那里。', '疯批终盘的微笑'),
     _l('yja-t5-possessive-15', 'ja', 5, 'possessive', 15, 'ねえ、選択肢は二つだけ。今日も私の隣にいるか、明日も私の隣にいるか。……ゆっくり選んでいいよ。', '我给你两个选项：今天也待在我身边，或者明天也待在我身边。……慢慢选就好。', '笑眼递出两个选项'),
+    _l('yja-t5-possessive-15-2', 'ja', 5, 'possessive', 15, 'あなたの笑顔、今日から私が預かるね。……ふふ、最初からそう決めてたの。だって、そんなに可愛いんだもの。', '你的笑容，从今天起就由我来保管了。……呵呵，我从一开始就这么决定了。因为，它实在太好看了。', '笑着收走你的笑容'),
+    _l('yja-t5-possessive-15-3', 'ja', 5, 'possessive', 15, 'あなたを、私のこれからの全部に書き込んだの。……相談じゃないよ、通知。最初から、あなたの返事は決まってるんだから。', '我把你写进了我往后的全部人生里。……不是商量哦，是通知。因为从一开始，你的回答就已经定好了。', '笑着把余生写成通知'),
     _l('yja-t5-possessive-40', 'ja', 5, 'possessive', 40, 'ルールは一つだけ。あなたが勝ったら、一日だけ自由にしてあげる。負けたら、明日も明後日も私の予定に組み込まれるの。', '规则只有一条：你要是赢了，我就放你自由一天；要是输了，明天和后天就都排进我的日程。', '笑盈盈宣布规则'),
+    _l('yja-t5-possessive-40-2', 'ja', 5, 'possessive', 40, '今日どこにいて、誰に会って、誰に笑ったの？……最初から全部知りたいの。調べるんじゃないよ。あなたの一秒ずつを、私のものとして愛したいだけ。', '今天你去了哪里、见了谁、对谁笑了？……从一开始我就全都想知道。不是要查你哦，只是想把你的每一秒，都当成我的来爱。', '温柔地讨要你一整天'),
+    _l('yja-t5-possessive-40-3', 'ja', 5, 'possessive', 40, 'あなたの言葉も、表情も、考えてること全部、私が知ってて当たり前でしょ？……だって支配したいの、愛しすぎて。ね、隠しごとなんてなしだよ。', '你的话语、你的表情、你在想什么，全都该由我知道，这不是理所当然的吗？……因为我太爱你了，爱到想支配你的一切。呐，别对我有秘密哦。', '笑着接管你的全部'),
     _l('yja-t5-possessive-65', 'ja', 5, 'possessive', 65, '攻略本もセーブデータも、全部私が書いたの。あなたがどのページに進んでも、先に私が待ってる。', '攻略本也好，存档数据也好，全是我写的。无论你翻到哪一页，我都会提前等在那里。', '笑着翻开攻略本'),
+    _l('yja-t5-possessive-65-2', 'ja', 5, 'possessive', 65, '愛しすぎて、あなたを隠したくなるの。……私にしか見えない場所に、しまっておきたい。計算済みだよ、そこはあなたの一生がぴったり収まるの。', '爱得太深，会想把你就这样藏起来。……藏进只有我看得见的地方。算好了哦，那里刚好装得下你的一生。', '温柔地说要藏起你'),
+    _l('yja-t5-possessive-65-3', 'ja', 5, 'possessive', 65, 'あなたの目も、声も、一日でいちばん静かな時間も、全部私のものって計算済みなの。……だから何も心配しないで。私に預けて、ゆっくり愛されてて。', '你的眼睛、你的声音、你一天里最安静的时光，全都算好了是我的。……所以什么都不用担心，交给我，安心被我好好爱着就好。', '笃定地分好归属'),
     _l('yja-t5-possessive-90', 'ja', 5, 'possessive', 90, '選ぶのは自由だよ。ただ、どの道を選んでも、行き着く先には同じ結末が待ってるの。……ああ、私のこと、狂ってるって言っていいよ。', '选哪条路都随你。只不过不管你选哪条路，尽头都有同一个结局在等着。……啊，说我疯了也可以哦。', '含笑把疯狂说出口'),
+    _l('yja-t5-possessive-90-2', 'ja', 5, 'possessive', 90, '何時に私を思い出すか、どこを先に見るか、何回笑うか——最初から全部計算してあるの。……こんなにぴったりなんだから、もう私のものでしょ？', '你几点会想起我、会先看向哪里、会笑几次——从一开始我就全部算好了。……呐，这么严丝合缝，你早就是我的了吧？', '笑着算清你的每一秒'),
+    _l('yja-t5-possessive-90-3', 'ja', 5, 'possessive', 90, '私、もう狂ってるの。あなたが初めて笑ってくれた時から、この一生は私が愛して、支配して、抱きしめるって決めたの。……ね、私、全部あげるから。', '我已经疯了。从你第一次对我笑的那一刻起，我就决定了：你这一生由我来爱、来支配、来抱紧。……呐，我把全部都给你。', '笑着把一生都押上'),
     _l('yja-t5-watch-15', 'ja', 5, 'watch', 15, '玄関で二秒だけ止まってから入ってきたね。なんて言おうか迷ってたんでしょ？……予想通り。', '你在玄关停了两秒才进来。是在犹豫怎么开口吧？……果然不出所料。', '笑看你停在门口'),
     _l('yja-t5-watch-40', 'ja', 5, 'watch', 40, '次はごめんって言うでしょ。その次は言い訳で、そのあとは甘え。……ぜんぶ予想通りだから、先に結論だけ言うね。私のこと、好きでしょ？', '接下来你会说对不起吧。然后是借口，再然后就是撒娇。……全都在我预料之中，所以我先说结论吧：你喜欢我，对吧？', '笑着抢先说出答案'),
     _l('yja-t5-watch-65', 'ja', 5, 'watch', 65, 'あなたが拒むときは、いつも唇をちょっと噛むの。……知ってるよ、最初から。だから先に、やわらかい言い方を用意しておいたの。', '你想拒绝的时候，总是会先咬一下嘴唇。……我早就知道了。所以我提前准备好了最软的说法。', '先一步把台阶递上'),
@@ -563,9 +596,17 @@ LINES: tuple[YandereLine, ...] = (
     _l('yja-t5-sweet-65', 'ja', 5, 'sweet', 65, 'あなたが心を許すタイミングは、最初から全部わたしが計算しておいたの。……自分で選んだと思った？その階段、前もって用意したんだよ。', '你会心软的时机，从一开始我就全算好了。……以为是自己选的？那道台阶，我提前给你备好了。', '笑着给你铺好台阶'),
     _l('yja-t5-sweet-90', 'ja', 5, 'sweet', 90, 'なんで笑ってるか、わかる？このゲーム、ルールもセーブも結末も、最初からわたしが決めてるの。あなたはただ負けて、甘やかされればいいの。', '你猜我为什么在笑？这场游戏，规则、存档、结局，从一开始就全是我定好的。你只要负责输，然后被我宠着就好了。', '笑着宣布必胜结局'),
     _l('yja-t5-abandon-15', 'ja', 5, 'abandon', 15, '行くんだ？いいよ。エレベーターを押して、笑って見送ってあげる。……どうして私が落ち着いてるか、わかる？結末は最初から予想通りだったから。', '要走了？行啊。我替你按了电梯，笑着送你出门。……你知道我为什么这么从容吗？因为结局从一开始就和我预想的一样。', '笑眯眯地按电梯'),
+    _l('yja-t5-abandon-15-2', 'ja', 5, 'abandon', 15, '帰るの？いいよ、玄関まで送ってあげる。……その道ね、最初から私のところに戻るようにできてるの。', '要回去？好啊，我送你到玄关。……那条路啊，从一开始就做成会通回我这里的样子了。', '笑着送你去玄关'),
+    _l('yja-t5-abandon-15-3', 'ja', 5, 'abandon', 15, '今夜あなたが帰るって言うの、予想通りだったよ。……だから、撤回する時間まで先に空けておいたの。', '你今晚会说想回去，我早就猜到了。……所以，连你反悔的时间，我都提前空出来了。', '笑着替你留好时间'),
     _l('yja-t5-abandon-40', 'ja', 5, 'abandon', 40, '行くのはいいよ。でも私のルールで選んで。一、今行く。二、これを飲んでから行く。三、今の言葉をなかったことにする。……計算通り、三番でしょ。', '要走可以。不过走之前，先按我的规则选一次：一，现在就走；二，喝完这杯再走；三，把刚才的话当没说过。……我算准了，你会选第三条。', '温柔地定下规则'),
+    _l('yja-t5-abandon-40-2', 'ja', 5, 'abandon', 40, '歩いた歩数、最初から数えてるよ。ルールは簡単——あなたが振り返るまで、私が数え続けるだけ。', '你走了多少步，我从一开始就数着。规则很简单——在你回头之前，我会一直数下去。', '笑着数你的脚步'),
+    _l('yja-t5-abandon-40-3', 'ja', 5, 'abandon', 40, '帰るのは自由だよ。選択肢は二つ——今すぐ撤回するか、玄関で撤回するか。……どっちも待ってるからね。', '要回去随你。选项有两个——现在就收回这句话，或者到玄关再收回去。……哪一个我都等着。', '温柔地递上选项'),
     _l('yja-t5-abandon-65', 'ja', 5, 'abandon', 65, 'あなたの三歩、最初から計算済み。一歩目で心が揺れ、二歩目で戻る口実を探し、三歩目で鍵を忘れたふり。……三歩目で待ってるね。', '你出门以后的三步，我早就替你算好了：第一步你会心软，第二步你会找个借口回来，第三步你会假装只是忘拿钥匙。……别急，我等你走到第三步。', '笃定地等你走完'),
+    _l('yja-t5-abandon-65-2', 'ja', 5, 'abandon', 65, '帰りたいって言うたび、もっと手放したくなくなるの。……あなたの逃げ道、全部計算し終えたけど、行き着く先はどれも私の名前。', '你每说一次想走，我就更舍不得放。……你的每一条退路我都算完了，可尽头全都写着我的名字。', '笑着收走你的退路'),
+    _l('yja-t5-abandon-65-3', 'ja', 5, 'abandon', 65, 'あなたの目から、頭から、その言葉の一つ一つから、私を全部消してから行くの？……できないでしょ。もう、最初から離れられないんだよ。', '把我从你的眼睛里、脑子里、每一句话里全都删干净再走？……做不到吧。你早就，从一开始就离不开我了。', '笑着看穿你的舍不得'),
     _l('yja-t5-abandon-90', 'ja', 5, 'abandon', 90, 'なんであっさり行かせてあげるか、わかる？このゲーム、もう私の勝ち。行くのはただの寄り道で、結末は一つだけ——あなたが笑って戻ってくるの。', '你猜，我为什么这么痛快就放你走？因为这场游戏我赢定了——离开只是支线，结局只有一个：你笑着走回来。', '笑眯眯地宣布结局'),
+    _l('yja-t5-abandon-90-2', 'ja', 5, 'abandon', 90, '帰るって言うなら笑ってあげる。だってこのゲーム、私の勝ちは最初から決まってるの。脚本の最後に、あなたがまだ私を好きって書いてあるよ。', '你说要走，我笑着应你。因为这场游戏，我的胜利从一开始就定好了。剧本的最后写着：你还是喜欢我的。', '笑着翻到最后一页'),
+    _l('yja-t5-abandon-90-3', 'ja', 5, 'abandon', 90, '狂ってても構わないよ。愛しすぎて、あなたの一秒一秒まで計画に入れてるの。……帰る？残念、その項目は最初から用意してないよ。', '疯一点也没关系。爱得太深，连你的一秒一秒我都排进了计划里。……要走？可惜，那一项我从来没准备过。', '笑着合上计划书'),
     _l('yen-t5-clingy-15', 'en', 5, 'clingy', 15, "I timed the tea to the exact minute you'd walk back in. You didn't think I was just waiting, did you? I calculated it.", '我把茶温得刚刚好，正好是你进门的那一分钟。你不会以为我只是在等吧？我算好的。', '游刃有余地设局'),
     _l('yen-t5-clingy-40', 'en', 5, 'clingy', 40, "I've planned your whole day: when you'll think of me, when you'll miss me, when you'll walk back through that door. Relax. Every step is calculated.", '我已经把你的一整天安排好了：你什么时候会想起我，什么时候会想我，什么时候会从那扇门走回来。别紧张，每一步我都算好了。', '漫不经心地布局'),
     _l('yen-t5-clingy-65', 'en', 5, 'clingy', 65, "Think you walked through that door on your own? It was open from the start. I calculated when you'd miss me. Your soft heart was always part of the plan.", '你以为是你自己走进那扇门的？门从一开始就开着。我算准了你什么时候会想我。你的心软，一直都在我的计划里。', '温柔地拆穿心软'),
@@ -575,9 +616,17 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t5-jealous-65', 'en', 5, 'jealous', 65, "I saw how she looked at you. Relax, I didn't do anything to her. I just calculated her next few lines, and every one ends with her walking away on her own.", '我看到她看你的眼神了。放心，我什么也没对她做。我只是算准了她接下来的几句台词，每一句都会以她自己走开收尾。', '笑意里替她改台词'),
     _l('yen-t5-jealous-90', 'en', 5, 'jealous', 90, 'Why am I smiling? I deleted every other ending in this game. One route left, and it ends with you turning around to find me. Exactly as planned.', '你猜我为什么在笑？这场游戏里，其他的结局我都删掉了。只剩一条路线：你回过头，就会看见我。一切都如计划所料。', '笑着删掉其他结局'),
     _l('yen-t5-possessive-15', 'en', 5, 'possessive', 15, "I'll give you two options: stay with me today, or stay with me tomorrow. Take your time. I'm not in a hurry.", '我给你两个选项：今天陪我，或者明天陪我。慢慢选，我不急。', '轻笑着给出选项'),
+    _l('yen-t5-possessive-15-2', 'en', 5, 'possessive', 15, "Your smile is too pretty to share. From the start, I've planned on keeping it for myself. ...Don't worry, I'm a very careful keeper.", '你的笑太好看了，不能分给别人。从一开始，我就打算把它留给自己了。……别担心，我会是个很细心的保管人。', '笑着收走你的笑容'),
+    _l('yen-t5-possessive-15-3', 'en', 5, 'possessive', 15, "I've written you into every page of my future. This isn't a question, it's a notice. ...From the start, your answer was already decided.", '我已经把你写进了我余生的每一页。这不是提问，是通知。……从一开始，你的答案就已经定好了。', '笑着通知你余生'),
     _l('yen-t5-possessive-40', 'en', 5, 'possessive', 40, "The rules are simple: win once, and I'll let you go for a day; lose once, and tomorrow belongs to me.", '规则很简单：你赢一次，我就放你自由一天；你输一次，明天就归我了。', '笑着定下游戏规则'),
+    _l('yen-t5-possessive-40-2', 'en', 5, 'possessive', 40, "Where did you go, who did you see, who made you smile? I want to know all of it. ...Is that too much? From the start, I've loved every second of you as mine.", '你今天去了哪、见了谁、对谁笑了？这些我全都想知道。……这要求过分吗？从一开始，我就把你当成我的来爱了。', '温柔地讨要你一整天'),
+    _l('yen-t5-possessive-40-3', 'en', 5, 'possessive', 40, "Every word you say, every face you make, every thought behind it — I want all of it. ...Don't call it control. Call it love that refuses to share.", '你说的每一句话、每一个表情、每一个念头，我全都想要。……别管这叫控制，这叫不肯分给别人的爱。', '笑着收好你的念头'),
     _l('yen-t5-possessive-65', 'en', 5, 'possessive', 65, "I wrote the guide and kept the save file. Every page you turn to has the same ending on the back, and I'm already waiting there.", '攻略是我写的，存档也是我留的。不管你翻到哪一页，背面都是同一个结局，而我早就在那儿等着了。', '笑着翻到下一页'),
+    _l('yen-t5-possessive-65-2', 'en', 5, 'possessive', 65, "I love you so much I want to hide you away — somewhere only I can see you. ...Don't tense up. I calculated it: that place fits exactly one lifetime of yours.", '我爱你爱到想把你藏起来，藏到一个只有我看得见的地方。……别紧张，我早就算好了：那个地方，正好装得下你的一辈子。', '温柔地说要藏起你'),
+    _l('yen-t5-possessive-65-3', 'en', 5, 'possessive', 65, "Your eyes, your voice, even the quietest minutes of your day — I calculated all of it. They're mine. ...Don't worry about a thing. Just let me keep you.", '你的眼睛、你的声音，连你一天里最安静的几分钟——我全算好了，都是我的。……什么都不用担心，安心被我收着就好。', '笃定地分好归属'),
     _l('yen-t5-possessive-90', 'en', 5, 'possessive', 90, "I'm crazy, but I'm fair. I wrote the script, and there's only one ending: you, smiling, staying with me. Want to change it? Sure — I'll deal the next round.", '我疯，但很讲道理。剧本是我写的，结局只有一个：你笑着留在我身边。想改？可以啊，下一局还是我来发牌。', '温柔地念出结局'),
+    _l('yen-t5-possessive-90-2', 'en', 5, 'possessive', 90, "I'm unhinged — you knew that from the start. I calculated every second of you, every smile, every thought: all mine. ...And I love you too much to ever share.", '我疯了——这一点，你从一开始就知道。你每一秒、每一个笑、每一个念头，我都算过了：全是我的。……而且我爱你爱到，绝不可能把这份爱分出去。', '笑着算清你的每一秒'),
+    _l('yen-t5-possessive-90-3', 'en', 5, 'possessive', 90, "I went crazy when you first smiled at me. From then on, your whole life was planned: I love it, I control it, I keep it. ...And I'm giving you all of me.", '你第一次对我笑的那天，我就疯了。从那一刻起，你的一生早就计划好了：我来爱、我来掌控、我来收着。……而我，会把全部的自己都给你。', '笑着把一生都押上'),
     _l('yen-t5-watch-15', 'en', 5, 'watch', 15, "You stopped in the doorway for two seconds before you came in. You were deciding how to start, weren't you? ...I guessed.", '你在门口停了两秒才进来。是在想怎么开口吧？……我猜到了。', '笑着等你推门开口'),
     _l('yen-t5-watch-40', 'en', 5, 'watch', 40, "Next you'll say you're sorry. Then comes the excuse, then the pout. ...All of it was calculated, so let me skip ahead: you like me, don't you?", '接下来你会说对不起。然后是借口，再然后是撒娇。……全都在我算好的范围内，所以我先说结论吧：你喜欢我，对吧？', '笑着替你说出答案'),
     _l('yen-t5-watch-65', 'en', 5, 'watch', 65, 'You always bite your lip just before you say no. I calculated that, so I had a gentle way out waiting at your feet before you could speak.', '你想拒绝的时候总是先咬一下嘴唇。我算准了，所以在你开口前，就把软台阶递到了你脚边。', '抢先一步备好台阶'),
@@ -587,9 +636,17 @@ LINES: tuple[YandereLine, ...] = (
     _l('yen-t5-sweet-65', 'en', 5, 'sweet', 65, 'Your softness is calculated — planned out long before you even feel it. Thought you chose to stay? I just laid the steps under your feet and waited.', '你的每一次心软，都是被算好的——早在你察觉之前，我就计划好了。以为是自己选择了留下？我只是把台阶铺到了你脚下，然后等着你走下来。', '笑着给你铺好台阶'),
     _l('yen-t5-sweet-90', 'en', 5, 'sweet', 90, "Wondering why I'm smiling? This game — the rules, the save, the ending — all mine from the start. All you have to do is lose to me, and let me spoil you.", '你猜我为什么在笑？这场游戏——规则、存档、结局——从一开始就全是我的。你只要负责输给我，然后被我宠着就好了。', '笑着宣布必胜结局'),
     _l('yen-t5-abandon-15', 'en', 5, 'abandon', 15, "Leaving? Sure. I'll call the elevator for you and see you off with a smile. …Wondering why I'm so calm? Because I guessed the ending from the start.", '要走了？行啊。我替你按了电梯，笑着送你出门。……想知道我为什么这么从容吗？因为结局我早就猜中了。', '笑里藏钩的从容'),
+    _l('yen-t5-abandon-15-2', 'en', 5, 'abandon', 15, "Leaving? Sure, I'll walk you to the door. ...I laid that road from the start, and every step of it leads back to me.", '要走了？行啊，我送你到门口。……那条路从一开始就是我铺的，每一步都通回我身边。', '笑着送你到门口'),
+    _l('yen-t5-abandon-15-3', 'en', 5, 'abandon', 15, "Guessed it — tonight was the night you'd say you're leaving. ...So I already cleared a little time for you to take it back.", '猜中了吧，你会挑今晚说要走。……所以连你反悔的时间，我都提前留出来了。', '笑着替你留好时间'),
     _l('yen-t5-abandon-40', 'en', 5, 'abandon', 40, "Go on, I won't stop you. But first, a game by my rules: one, leave now; two, finish this cup first; three, take it back. …I calculated it. You'll pick three.", '要走可以，我不拦你。不过先按我的规则玩个游戏：一，现在就走；二，喝完这杯再走；三，把刚才的话收回去。……我算准了，你会选第三条。', '从容地定下规则'),
+    _l('yen-t5-abandon-40-2', 'en', 5, 'abandon', 40, "I've been counting your steps since you walked in. Simple rule: I keep counting until you turn around.", '从你进门起，我就在数你的脚步。规则很简单：在你回头之前，我会一直数下去。', '笑着数你的脚步'),
+    _l('yen-t5-abandon-40-3', 'en', 5, 'abandon', 40, "Go if you like. You get two options: take it back now, or take it back at the door. ...I'll wait for either one.", '想走就走。选项两个：现在就收回这句话，或者到门口再收回去。……哪一个我都等着。', '温柔地递上选项'),
     _l('yen-t5-abandon-65', 'en', 5, 'abandon', 65, "I planned your first three steps: you'll soften, find an excuse to come back, pretend you only forgot your keys. …Don't rush. I'll be waiting at step three.", '你出门以后的三步，我早就替你算好了：第一步你会心软，第二步你会找个借口回来，第三步你会假装只是忘拿钥匙。……别急，我等你走到第三步。', '温柔地剧透三步'),
+    _l('yen-t5-abandon-65-2', 'en', 5, 'abandon', 65, "The more you say you're leaving, the less I can stand to let go. ...I calculated every way out you have. Every one of them leads back to my name.", '你每说一次要走，我就更舍不得放。……你的每一条退路我都算过了，尽头全都写着我的名字。', '笑着收走你的退路'),
+    _l('yen-t5-abandon-65-3', 'en', 5, 'abandon', 65, "Delete me from your eyes, your head, every word you say — then leave. ...You can't, can you? You can't leave me. You never could.", '把我从你的眼睛里、脑子里、每一句话里删干净再走。……做不到吧？你离不开我了，从来都离不开。', '笑着看穿你的舍不得'),
     _l('yen-t5-abandon-90', 'en', 5, 'abandon', 90, "Why am I letting you go so easily? Because I already know how this game ends: I win. Leaving's a side route — one ending only: you, walking back with a smile.", '你猜，我为什么这么痛快就放你走？因为这场游戏我赢定了——离开只是支线，结局只有一个：你笑着走回来。', '轻笑着摊开底牌'),
+    _l('yen-t5-abandon-90-2', 'en', 5, 'abandon', 90, "Say you're leaving and I'll smile, because this game's already mine to win. Last page of the script: you're still in love with me. ...You always were.", '你说要走，我笑着应你——因为这场游戏，赢家早就定好了。剧本最后一页写着：你还是爱着我的。……一直都是。', '笑着翻到最后一页'),
+    _l('yen-t5-abandon-90-3', 'en', 5, 'abandon', 90, "So what if I'm a little unhinged? I love you enough to write every second of you into my plans. ...Leaving? Sorry, that option was never in the plan.", '疯一点又怎样？我爱你爱到把你的每一秒都排进我的日子里。……要走？抱歉，计划里从来没这一项。', '笑着合上计划书'),
 )
 # END GENERATED BANK
 
@@ -629,6 +686,11 @@ _MOOD_ALIASES = {
     "嫉妒": "jealous",
     "占有": "possessive",
     "占有欲": "possessive",
+    "占有控制": "possessive",
+    "控制": "possessive",
+    "控制欲": "possessive",
+    "占为己有": "possessive",
+    "深爱": "possessive",
     "盯梢": "watch",
     "看着": "watch",
     "甜腻": "sweet",
@@ -653,7 +715,9 @@ _MOOD_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
                  "cold shoulder", "go away")),
     ("jealous", ("别人", "她", "他", "朋友", "手机", "游戏", "加班", "回得慢", "不回",
                  "看谁", "谁", "吃醋", "酸", "消息", "聊天")),
-    ("possessive", ("只准", "我的", "不许", "跑", "离开", "占有", "哪也", "哪里都", "锁")),
+    ("possessive", ("只准", "我的", "不许", "跑", "离开", "占有", "哪也", "哪里都", "锁",
+                    "控制", "控制欲", "占有欲", "占为己有", "管我", "每一句", "每一处",
+                    "只属于我", "只属于", "属于我", "深爱")),
     ("watch", ("看着", "盯着", "知道", "注意", "刚才", "笑了", "叹气", "观察")),
     ("sweet", ("喜欢", "爱", "抱", "亲", "甜", "夸", "温柔")),
     ("clingy", ("陪我", "想你", "等你", "无聊", "抱抱", "黏", "撒娇", "在干嘛", "睡")),
@@ -1082,11 +1146,12 @@ class YandereSelector:
         return pool
 
     def _choose(self, pool: Sequence[YandereLine], weight: int) -> YandereLine:
-        # Map the 0-100 per-tier bar onto the four authored heat points
-        # (15/40/65/90).  The nearest heat band wins; only when every line in
-        # that band is in the recent no-repeat history does the choice walk out
-        # to the adjacent band.  This keeps the slider meaningful instead of
-        # turning it into a random pick.
+        # Map the 0-100 per-tier bar onto the authored heat points (15/40/65/90).
+        # 1) Prefer the nearest heat band with a line that has not been used recently.
+        # 2) If every candidate is in the recent history, rotate to the
+        #    least-recently-used line instead of picking randomly.  Without this
+        #    fallback a small pool (e.g. 4 abandon lines) repeated the same line
+        #    again and again.
         target = 15.0 + clamp_weight(weight, 50) * 0.75
         ranked = sorted(pool, key=lambda line: (abs(line.heat - target), line.id))
         groups: list[list[YandereLine]] = []
@@ -1098,13 +1163,16 @@ class YandereSelector:
                 last_distance = distance
             groups[-1].append(line)
         with self._lock:
-            recent = set(self._recent)
+            recency = {line_id: index for index, line_id in enumerate(self._recent)}
         for group in groups:
-            fresh = [line for line in group if line.id not in recent]
+            fresh = [line for line in group if line.id not in recency]
             if fresh:
                 return self._rng.choice(fresh)
-        return self._rng.choice(ranked)
-
+        # Everything was used recently -> LRU rotation guarantees a full cycle
+        # through the pool instead of random repeats.
+        oldest = min(recency.get(line.id, -1) for line in ranked)
+        candidates = [line for line in ranked if recency.get(line.id, -1) == oldest]
+        return self._rng.choice(candidates)
 
 # ---------------------------------------------------------------------------
 # Deterministic previews / library summaries
@@ -1354,11 +1422,14 @@ def delivery_prompt(
         parts.append(weight_clause(value, level))
         if line.mood == "abandon":
             parts.append(abandon_clause(panic))
+        elif line.mood in MOOD_PERFORMANCE:
+            parts.append(MOOD_PERFORMANCE[line.mood])
         parts.append(
             f"语言要求：这句是{language_name}，必须原样说出来；"
             "不要翻译成别的语言，也不要替换成别的句子。"
             f"第一句就直接用{language_name}开口，不要先用其他语言铺垫、解释或念开场白。"
         )
+        parts.append("这是新的一句：不要重复你上一轮说过的句子；即使意思相近，也要把这一句原样说出来。")
         if situation.strip():
             parts.append(f"可以自然地带一句当前情境：{situation.strip()[:120]}")
         parts.append("规则：" + YANDERE_RULES)
@@ -1389,6 +1460,9 @@ def delivery_prompt(
     parts.append(weight_clause(value, level))
     if any(item.mood == "abandon" for item in bundle):
         parts.append(abandon_clause(panic))
+    elif line.mood in MOOD_PERFORMANCE:
+        parts.append(MOOD_PERFORMANCE[line.mood])
+    parts.append("这是新的一组：不要重复你上一轮说过的句子；即使意思相近，也要把这一组原样说出来。")
     if situation.strip():
         parts.append(f"可以自然地带一句当前情境：{situation.strip()[:120]}")
     parts.append("规则：" + YANDERE_RULES)

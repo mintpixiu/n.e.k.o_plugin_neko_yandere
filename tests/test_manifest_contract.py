@@ -393,7 +393,7 @@ def test_tool_and_entry_result_contract() -> None:
     assert set(lines.LANGUAGES) == {"zh", "ja", "en"}
     assert all(count > 0 for count in lines.counts()["by_language"].values())
     assert set(lines.MOODS) == {"clingy", "jealous", "possessive", "watch", "sweet", "abandon"}
-    assert lines.counts()["total"] == 360
+    assert lines.counts()["total"] == 408
 
 
 def test_sdk_permissions_are_declared() -> None:
